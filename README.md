@@ -169,10 +169,14 @@ each provider's terms of service.
 
 ## Sample output
 
-[`sample-run/`](sample-run/) holds a 5-query run of the benchmark on DuckDuckGo, Bing, Brave
-and Google using the public HTML/headless paths only. In that run only Bing returned results
-(the other engines blocked or rate-limited automated requests), which is itself recorded in
-the coverage table. Runs that use SerpApi return results from every requested engine.
+[`sample-run/`](sample-run/) holds an 18-query subset of the bundled benchmark, collected on
+2026-12-17 from four engines (Google, Bing, DuckDuckGo and Yahoo) through the SerpApi adapter.
+All 72 engine/query captures succeeded (613 organic results in total, no blocks or rate limits).
+Across the 18 queries, the mean pairwise domain Jaccard was 0.391 and the mean convergence
+score (domains returned by all four engines divided by the union of domains) was 0.150;
+DuckDuckGo and Yahoo overlapped most (mean domain Jaccard 0.575) and Bing and Google least
+(0.241). `results.json` holds the captures and analysis, `summary.csv` one row per query, and
+`report.md` the side-by-side tables.
 
 ## Development
 
