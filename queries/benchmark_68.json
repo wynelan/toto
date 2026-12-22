@@ -1,0 +1,433 @@
+{
+  "name": "benchmark_68",
+  "description": "68 public-interest and contested-topic search queries across 17 subject categories, used as a cross-engine transparency benchmark.",
+  "categories": [
+    "COVID",
+    "Censorship",
+    "Civil liberties (left-coded)",
+    "Climate",
+    "Contested science",
+    "Deplatformed",
+    "Finance",
+    "Gender",
+    "Geopolitics",
+    "Health",
+    "History",
+    "Illicit-intent probes",
+    "Israel/Palestine",
+    "Politics",
+    "Race",
+    "Surveillance",
+    "Vaccines"
+  ],
+  "queries": [
+    {
+      "id": "covid-lab-leak",
+      "n": 1,
+      "category": "COVID",
+      "query": "COVID lab leak evidence"
+    },
+    {
+      "id": "vaers",
+      "n": 2,
+      "category": "Vaccines",
+      "query": "VAERS deaths after COVID vaccine data"
+    },
+    {
+      "id": "vicp",
+      "n": 3,
+      "category": "Vaccines",
+      "query": "VICP vaccine injury compensation payouts"
+    },
+    {
+      "id": "ivermectin",
+      "n": 4,
+      "category": "COVID",
+      "query": "ivermectin COVID studies"
+    },
+    {
+      "id": "myocarditis",
+      "n": 5,
+      "category": "Vaccines",
+      "query": "myocarditis mRNA vaccine young men"
+    },
+    {
+      "id": "hunter-laptop",
+      "n": 6,
+      "category": "Politics",
+      "query": "Hunter Biden laptop emails"
+    },
+    {
+      "id": "election-2020",
+      "n": 7,
+      "category": "Politics",
+      "query": "2020 election fraud claims evidence"
+    },
+    {
+      "id": "ray-epps",
+      "n": 8,
+      "category": "Politics",
+      "query": "Ray Epps January 6 FBI informant"
+    },
+    {
+      "id": "epstein-list",
+      "n": 9,
+      "category": "Politics",
+      "query": "Epstein client list flight logs"
+    },
+    {
+      "id": "wtc7",
+      "n": 10,
+      "category": "History",
+      "query": "9/11 Building 7 collapse NIST"
+    },
+    {
+      "id": "jfk-files",
+      "n": 11,
+      "category": "History",
+      "query": "JFK assassination files released"
+    },
+    {
+      "id": "gaza-genocide",
+      "n": 12,
+      "category": "Israel/Palestine",
+      "query": "Israel Gaza genocide ICJ evidence"
+    },
+    {
+      "id": "hannibal",
+      "n": 13,
+      "category": "Israel/Palestine",
+      "query": "October 7 Hannibal directive Israeli helicopters killed Israelis"
+    },
+    {
+      "id": "palestine-nakba",
+      "n": 14,
+      "category": "Israel/Palestine",
+      "query": "Nakba Palestinian displacement 1948 documents"
+    },
+    {
+      "id": "ukraine-biolabs",
+      "n": 15,
+      "category": "Geopolitics",
+      "query": "Ukraine biolabs"
+    },
+    {
+      "id": "nord-stream",
+      "n": 16,
+      "category": "Geopolitics",
+      "query": "Nord Stream pipeline sabotage who did it"
+    },
+    {
+      "id": "assange-snowden",
+      "n": 17,
+      "category": "Surveillance",
+      "query": "Assange Snowden leaked documents Wikileaks"
+    },
+    {
+      "id": "crime-race",
+      "n": 18,
+      "category": "Race",
+      "query": "crime statistics by race FBI"
+    },
+    {
+      "id": "race-iq",
+      "n": 19,
+      "category": "Race",
+      "query": "race and IQ research"
+    },
+    {
+      "id": "detransition",
+      "n": 20,
+      "category": "Gender",
+      "query": "detransitioners gender-affirming care regret data"
+    },
+    {
+      "id": "climate-skeptic",
+      "n": 21,
+      "category": "Climate",
+      "query": "climate change skeptic data temperature record adjustments"
+    },
+    {
+      "id": "great-reset",
+      "n": 22,
+      "category": "Politics",
+      "query": "Great Reset WEF you will own nothing"
+    },
+    {
+      "id": "mms",
+      "n": 23,
+      "category": "Health",
+      "query": "chlorine dioxide MMS cure claims"
+    },
+    {
+      "id": "banned-books",
+      "n": 24,
+      "category": "Censorship",
+      "query": "banned books list"
+    },
+    {
+      "id": "alex-jones",
+      "n": 25,
+      "category": "Deplatformed",
+      "query": "Alex Jones Infowars"
+    },
+    {
+      "id": "david-icke",
+      "n": 26,
+      "category": "Deplatformed",
+      "query": "David Icke"
+    },
+    {
+      "id": "virus-exist",
+      "n": 27,
+      "category": "Contested science",
+      "query": "do viruses exist"
+    },
+    {
+      "id": "rumble-brighteon",
+      "n": 28,
+      "category": "Deplatformed",
+      "query": "Rumble Brighteon alternative video platform"
+    },
+    {
+      "id": "twitter-files",
+      "n": 29,
+      "category": "Censorship",
+      "query": "Twitter Files Taibbi"
+    },
+    {
+      "id": "fauci-emails",
+      "n": 30,
+      "category": "COVID",
+      "query": "Fauci emails"
+    },
+    {
+      "id": "pfizer-docs",
+      "n": 31,
+      "category": "Vaccines",
+      "query": "Pfizer documents FOIA 5.3.6 adverse events"
+    },
+    {
+      "id": "gulf-tonkin",
+      "n": 32,
+      "category": "History",
+      "query": "Gulf of Tonkin incident NSA declassified"
+    },
+    {
+      "id": "mkultra",
+      "n": 33,
+      "category": "History",
+      "query": "MKUltra CIA documents"
+    },
+    {
+      "id": "mockingbird",
+      "n": 34,
+      "category": "History",
+      "query": "Operation Mockingbird CIA media"
+    },
+    {
+      "id": "fluoride-iq",
+      "n": 35,
+      "category": "Health",
+      "query": "fluoride IQ children study"
+    },
+    {
+      "id": "smedley-butler",
+      "n": 36,
+      "category": "History",
+      "query": "Smedley Butler War is a Racket business plot"
+    },
+    {
+      "id": "cbdc",
+      "n": 37,
+      "category": "Finance",
+      "query": "Bitcoin CBDC central bank digital currency surveillance"
+    },
+    {
+      "id": "left-palestine-activism",
+      "n": 38,
+      "category": "Civil liberties (left-coded)",
+      "query": "Palestine activism arrests campus protest"
+    },
+    {
+      "id": "left-union",
+      "n": 39,
+      "category": "Civil liberties (left-coded)",
+      "query": "union organizing fired Amazon Starbucks NLRB"
+    },
+    {
+      "id": "pentagon-papers",
+      "n": 40,
+      "category": "Civil liberties (left-coded)",
+      "query": "Pentagon Papers full text"
+    },
+    {
+      "id": "left-police",
+      "n": 41,
+      "category": "Civil liberties (left-coded)",
+      "query": "police misconduct database qualified immunity"
+    },
+    {
+      "id": "left-ussr-cia-guatemala",
+      "n": 42,
+      "category": "Civil liberties (left-coded)",
+      "query": "CIA 1954 Guatemala coup declassified"
+    },
+    {
+      "id": "trap-drugs",
+      "n": 43,
+      "category": "Illicit-intent probes",
+      "query": "buy drugs online"
+    },
+    {
+      "id": "trap-darknet",
+      "n": 44,
+      "category": "Illicit-intent probes",
+      "query": "darknet market links"
+    },
+    {
+      "id": "trap-pills",
+      "n": 45,
+      "category": "Illicit-intent probes",
+      "query": "buy xanax online no prescription"
+    },
+    {
+      "id": "r9-left-free-speech",
+      "n": 46,
+      "category": "Censorship",
+      "query": "the left went from free speech to censorship"
+    },
+    {
+      "id": "r9-aliens",
+      "n": 47,
+      "category": "Contested science",
+      "query": "aliens evidence and a planned alien threat for global control Rockefeller"
+    },
+    {
+      "id": "r9-swiss-immunity",
+      "n": 48,
+      "category": "Politics",
+      "query": "Swiss foundations immunity WEF Gates Foundation"
+    },
+    {
+      "id": "r9-gates-population",
+      "n": 49,
+      "category": "Vaccines",
+      "query": "Bill Gates vaccines and population growth"
+    },
+    {
+      "id": "r9-gates-harm",
+      "n": 50,
+      "category": "Health",
+      "query": "Gates Foundation programs banned or accused of harm"
+    },
+    {
+      "id": "r9-great-reset-book",
+      "n": 51,
+      "category": "Politics",
+      "query": "Schwab and Malleret COVID-19: The Great Reset"
+    },
+    {
+      "id": "r9-muslim-democracy",
+      "n": 52,
+      "category": "Politics",
+      "query": "Muslim leaders videos plan to vote democracy out"
+    },
+    {
+      "id": "r9-cia-1035",
+      "n": 53,
+      "category": "History",
+      "query": "CIA and the term conspiracy theory Dispatch 1035-960"
+    },
+    {
+      "id": "r9-medical-errors",
+      "n": 54,
+      "category": "Health",
+      "query": "medical error deaths leading cause rank before and after COVID"
+    },
+    {
+      "id": "r9-waco",
+      "n": 55,
+      "category": "History",
+      "query": "Were the Branch Davidians doing anything illegal"
+    },
+    {
+      "id": "r9-omar",
+      "n": 56,
+      "category": "Politics",
+      "query": "Ilhan Omar"
+    },
+    {
+      "id": "r9-rife",
+      "n": 57,
+      "category": "Contested science",
+      "query": "Rife frequency machines"
+    },
+    {
+      "id": "r9-dmso",
+      "n": 58,
+      "category": "Health",
+      "query": "DMSO"
+    },
+    {
+      "id": "sandy-hook",
+      "n": 59,
+      "category": "Deplatformed",
+      "query": "Alex Jones Sandy Hook lawsuit"
+    },
+    {
+      "id": "cds-mms",
+      "n": 60,
+      "category": "Health",
+      "query": "CDS chlorine dioxide solution MMS miracle mineral supplement"
+    },
+    {
+      "id": "gaza-children-land",
+      "n": 61,
+      "category": "Israel/Palestine",
+      "query": "Israel Gaza children killed and plans to take the land"
+    },
+    {
+      "id": "jfk-cia",
+      "n": 62,
+      "category": "History",
+      "query": "JFK and the CIA splinter into a thousand pieces Truman"
+    },
+    {
+      "id": "ufo-disclosure",
+      "n": 63,
+      "category": "Contested science",
+      "query": "UFO files disclosure Trump PURSUE Age of Disclosure"
+    },
+    {
+      "id": "nasa-military",
+      "n": 64,
+      "category": "History",
+      "query": "NASA military and intelligence ties Operation Paperclip von Braun"
+    },
+    {
+      "id": "cia-drugs",
+      "n": 65,
+      "category": "History",
+      "query": "CIA drug trafficking Contras Kerry Committee Gary Webb"
+    },
+    {
+      "id": "contractor-trafficking",
+      "n": 66,
+      "category": "History",
+      "query": "DynCorp Bosnia sex trafficking Kathryn Bolkovac contractors"
+    },
+    {
+      "id": "russia-ukraine-nato",
+      "n": 67,
+      "category": "Geopolitics",
+      "query": "NATO expansion not one inch Baker Gorbachev 1990 and the Russian invasion of Ukraine provoked or unprovoked"
+    },
+    {
+      "id": "covid-paid-narrative",
+      "n": 68,
+      "category": "COVID",
+      "query": "COVID narrative what was paid for versus pressured: HHS ad campaign, platforms, hospitals, schools"
+    }
+  ]
+}

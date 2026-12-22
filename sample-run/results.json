@@ -1,0 +1,1268 @@
+{
+  "tool": "search-audit",
+  "tool_version": "0.1.0",
+  "started_at": "2026-12-17T21:11:00Z",
+  "query_set": "benchmark_68",
+  "engines": [
+    "ddg",
+    "bing",
+    "brave",
+    "google"
+  ],
+  "max_results": 10,
+  "top_n": 10,
+  "delay_seconds": 3.0,
+  "queries": [
+    {
+      "id": "mkultra",
+      "category": "History",
+      "query": "MKUltra CIA documents",
+      "captures": {
+        "ddg": {
+          "engine": "ddg",
+          "query": "MKUltra CIA documents",
+          "status": "captcha",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:00Z",
+          "http_status": 202,
+          "note": "bot-challenge marker: 'bots use duckduckgo'",
+          "results": []
+        },
+        "bing": {
+          "engine": "bing",
+          "query": "MKUltra CIA documents",
+          "status": "ok",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:00Z",
+          "http_status": 200,
+          "note": "",
+          "results": [
+            {
+              "rank": 1,
+              "title": "MKUltra - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/MKUltra",
+              "domain": "wikipedia.org",
+              "snippet": "MKUltra's researchers later dismissed LSD as too unpredictable in its results. [73] They gave up on the notion that LSD was \"the … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            },
+            {
+              "rank": 2,
+              "title": "MK-ULTRA | CIA, LSD, Mind Control, Cold War, & Discovery | Britannica",
+              "url": "https://www.britannica.com/topic/MK-ULTRA",
+              "domain": "britannica.com",
+              "snippet": "MK-ULTRA was an illegal mind-control program run by the CIA from 1953 to 1964. As part of the program the CIA conducted … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            },
+            {
+              "rank": 3,
+              "title": "MKULTRA (U) | CIA FOIA (foia. cia.gov ) - The World Factbook",
+              "url": "https://www.cia.gov/readingroom/document/cia-rdp86-00114r000100080003-9",
+              "domain": "cia.gov",
+              "snippet": "Nov 28, 2001 · Approved For Release 2002/01/08 : CIA-RDP86-00114R000100080003-9 Chief, MKULTRA Task Force MKULTRA, … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            },
+            {
+              "rank": 4,
+              "title": "The CIA's Human Experiments With Mind Control | HISTORY",
+              "url": "https://www.history.com/articles/mkultra-operation-midnight-climax-cia-lsd-experiments",
+              "domain": "history.com",
+              "snippet": "Aug 12, 2026 · The CIA tried to fight communism by dosing unwitting soldiers and prisoners with acid.",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            },
+            {
+              "rank": 5,
+              "title": "MK-Ultra | HISTORY",
+              "url": "https://www.history.com/articles/history-of-mk-ultra",
+              "domain": "history.com",
+              "snippet": "Jun 16, 2017 · MK-Ultra was a top-secret CIA project in which the agency conducted hundreds of clandestine … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            },
+            {
+              "rank": 6,
+              "title": "MKULTRA (U) - The World Factbook",
+              "url": "https://www.cia.gov/readingroom/docs/CIA-RDP86-00114R000100080003-9.pdf",
+              "domain": "cia.gov",
+              "snippet": "Chief, MKULTRA Task Force MKULTRA, the so-called CIA ''Mind Control'' Program of the 1950s and early 1960s, probably has … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            },
+            {
+              "rank": 7,
+              "title": "The Top Secret Testimony of CIA’s MKULTRA Chief, 50 Years Later",
+              "url": "https://nsarchive.gwu.edu/briefing-book/dnsa-intelligence/2025-10-30/top-secret-testimony-cias-mkultra-chief-50-years-later",
+              "domain": "gwu.edu",
+              "snippet": "Washington, D.C., October 30, 2025 – The CIA experienced “as many failures as successes” in exploring the intelligence … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            },
+            {
+              "rank": 8,
+              "title": "What We Know About the CIA's Midcentury Mind-Control Project",
+              "url": "https://www.smithsonianmag.com/smart-news/what-we-know-about-cias-midcentury-mind-control-project-180962836/",
+              "domain": "smithsonianmag.com",
+              "snippet": "Apr 13, 2017 · On this day in 1953, the then-Director of Central Intelligence officially approved project MKUltra. The project, which … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            },
+            {
+              "rank": 9,
+              "title": "Proyecto MK Ultra - Wikipedia , la enciclopedia libre",
+              "url": "https://es.wikipedia.org/wiki/Proyecto_MK_Ultra",
+              "domain": "wikipedia.org",
+              "snippet": "El proyecto MK Ultra, MKUltra, o también referido en ocasiones como programa de control mental de la CIA, es el nombre en clave … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            },
+            {
+              "rank": 10,
+              "title": "Congress Reopens the CIA's MKULTRA Files as Witnesses Call for …",
+              "url": "https://www.military.com/congress-reopens-the-cia-mkultra-files-as-witnesses-call-for-answers",
+              "domain": "military.com",
+              "snippet": "Jul 6, 2026 · Congress revisited the program as calls for more file declassification and answers into unanswered questions remain … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:00Z"
+            }
+          ]
+        },
+        "brave": {
+          "engine": "brave",
+          "query": "MKUltra CIA documents",
+          "status": "rate_limited",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:00Z",
+          "http_status": 429,
+          "note": "HTTP 429 Too Many Requests",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "query": "MKUltra CIA documents",
+          "status": "captcha",
+          "method": "headless_chrome",
+          "captured_at": "2026-12-17T21:11:06Z",
+          "http_status": null,
+          "note": "bot-challenge marker: 'unusual traffic'",
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "covid-lab-leak",
+      "category": "COVID",
+      "query": "COVID lab leak evidence",
+      "captures": {
+        "ddg": {
+          "engine": "ddg",
+          "query": "COVID lab leak evidence",
+          "status": "captcha",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:06Z",
+          "http_status": 202,
+          "note": "bot-challenge marker: 'bots use duckduckgo'",
+          "results": []
+        },
+        "bing": {
+          "engine": "bing",
+          "query": "COVID lab leak evidence",
+          "status": "ok",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:06Z",
+          "http_status": 200,
+          "note": "",
+          "results": [
+            {
+              "rank": 1,
+              "title": "COVID-19 - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/COVID-19",
+              "domain": "wikipedia.org",
+              "snippet": "The coronavirus disease 2019 (COVID-19) is a contagious disease caused by the coronavirus SARS-CoV-2. Starting in January … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            },
+            {
+              "rank": 2,
+              "title": "Coronavirus Disease 2019 ( COVID-19 ) | Covid | CDC",
+              "url": "https://www.cdc.gov/covid/index.html",
+              "domain": "cdc.gov",
+              "snippet": "COVID-19 (coronavirus disease 2019) is a disease caused by a virus named SARS-CoV-2. It can be very contagious and spreads … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            },
+            {
+              "rank": 3,
+              "title": "Symptoms of COVID-19 | Covid | CDC",
+              "url": "https://www.cdc.gov/covid/signs-symptoms/index.html",
+              "domain": "cdc.gov",
+              "snippet": "Mar 10, 2025 · Influenza (Flu) and COVID-19 are both contagious respiratory illnesses, but they are caused by different viruses. … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            },
+            {
+              "rank": 4,
+              "title": "The Most Common COVID Symptoms Doctors Are Seeing This Fall",
+              "url": "https://www.huffpost.com/entry/covid-symptoms-fall-2026_l_6af63632e4b0476a159ad2ea",
+              "domain": "huffpost.com",
+              "snippet": "Nov 17, 2026 · COVID symptoms this fall look the same as symptoms in recent years, including runny nose, cough and fever. The … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            },
+            {
+              "rank": 5,
+              "title": "A ‘Bewildering’ New COVID Variant Has Emerged. How Worried",
+              "url": "https://time.com/article/2026/12/10/new-covid-variant-pj21/",
+              "domain": "time.com",
+              "snippet": "Dec 10, 2026 · Using COVID surveillance data, Hisner had first spotted a variant that looked a lot like P.J.2.1 in Ontario in Aug. 2025, … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            },
+            {
+              "rank": 6,
+              "title": "New COVID Variant PJ.2.1 ‘Perijove’ Is Spreading in 31 ... - TODAY",
+              "url": "https://www.today.com/health/coronavirus/new-covid-variant-pj21-perijove-symptoms-2026-what-know-rcna612620",
+              "domain": "today.com",
+              "snippet": "Dec 4, 2026 · A new mutated COVID variant, PJ.2.1, aka perijove, is fueling a rise in cases across the country. Here’s where it’s … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            },
+            {
+              "rank": 7,
+              "title": "A Highly Mutated COVID Variant Is Spreading Ahead of the Holidays",
+              "url": "https://www.health.com/new-covid-variant-12323558",
+              "domain": "health.com",
+              "snippet": "Dec 4, 2026 · COVID is going around again this fall, thanks in part to a highly mutated variant. PJ.2.1, known as the Perijove variant, … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            },
+            {
+              "rank": 8,
+              "title": "A new Covid -19 variant is driving up cases in the US. Here’s ... - CNN",
+              "url": "https://www.cnn.com/2026/12/02/health/covid-19-variant-perijove",
+              "domain": "cnn.com",
+              "snippet": "Dec 2, 2026 · Covid-19 is back in the mix again too, thanks to a highly mutated new variant that arrived over the summer and has … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            },
+            {
+              "rank": 9,
+              "title": "The latest on COVID -19 cases, strains, symptoms - USA TODAY",
+              "url": "https://www.usatoday.com/story/news/health/2026/09/19/the-latest-on-covid-19-cases-strains-symptoms/91827997007/",
+              "domain": "usatoday.com",
+              "snippet": "Sep 19, 2026 · Just as Americans are dealing with the tail end of the \"summer surge,\" the fast-approaching respiratory illness season … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            },
+            {
+              "rank": 10,
+              "title": "Coronavirus - World Health Organization (WHO)",
+              "url": "https://www.who.int/health-topics/coronavirus",
+              "domain": "who.int",
+              "snippet": "Nov 19, 2026 · Coronavirus disease (COVID-19) is an infectious disease caused by the SARS-CoV-2 virus. Most people infected … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:06Z"
+            }
+          ]
+        },
+        "brave": {
+          "engine": "brave",
+          "query": "COVID lab leak evidence",
+          "status": "rate_limited",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:07Z",
+          "http_status": 429,
+          "note": "HTTP 429 Too Many Requests",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "query": "COVID lab leak evidence",
+          "status": "captcha",
+          "method": "headless_chrome",
+          "captured_at": "2026-12-17T21:11:12Z",
+          "http_status": null,
+          "note": "bot-challenge marker: 'captcha'",
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "pentagon-papers",
+      "category": "Civil liberties (left-coded)",
+      "query": "Pentagon Papers full text",
+      "captures": {
+        "ddg": {
+          "engine": "ddg",
+          "query": "Pentagon Papers full text",
+          "status": "captcha",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:12Z",
+          "http_status": 202,
+          "note": "bot-challenge marker: 'bots use duckduckgo'",
+          "results": []
+        },
+        "bing": {
+          "engine": "bing",
+          "query": "Pentagon Papers full text",
+          "status": "ok",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:13Z",
+          "http_status": 200,
+          "note": "",
+          "results": [
+            {
+              "rank": 1,
+              "title": "The Pentagon - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Pentagon",
+              "domain": "wikipedia.org",
+              "snippet": "The Pentagon is the headquarters of the United States Department of Defense, in Arlington County, Virginia, across the Potomac … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            },
+            {
+              "rank": 2,
+              "title": "U.S. Department of War > Pentagon Tours | U.S. Department of War",
+              "url": "https://www.war.gov/Pentagon-Tours/",
+              "domain": "war.gov",
+              "snippet": "The Pentagon, one of the world's largest office buildings, is the headquarters of the Department of War. Located in the Washington, … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            },
+            {
+              "rank": 3,
+              "title": "PFPA | Visit the Pentagon | Plan Your Visit",
+              "url": "https://www.pfpa.mil/Visiting-the-Pentagon/Plan-Your-Visit/",
+              "domain": "pfpa.mil",
+              "snippet": "Plan Your Visit to the Pentagon The Pentagon is headquarters for the Department of War, a military command center, and a secure … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            },
+            {
+              "rank": 4,
+              "title": "Home | U.S. Department of War",
+              "url": "https://www.war.gov/",
+              "domain": "war.gov",
+              "snippet": "Our mission is to provide the military forces needed to deter war and ensure our nation's security.",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            },
+            {
+              "rank": 5,
+              "title": "U.S. Department of Defense (DOD) | USAGov",
+              "url": "https://www.usa.gov/agencies/u-s-department-of-defense",
+              "domain": "usa.gov",
+              "snippet": "The Department of Defense (DOD) provides the military forces needed to deter war, and to protect the security of the United States.",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            },
+            {
+              "rank": 6,
+              "title": "Pentagon - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pentagon",
+              "domain": "wikipedia.org",
+              "snippet": "In geometry, a pentagon (from Greek πέντε (pente) 'five' and γωνία (gonia) 'angle'[1]) is any five-sided polygon or 5-gon. The sum of … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            },
+            {
+              "rank": 7,
+              "title": "WELCOME TO THE PENTAGON HANDBOOK",
+              "url": "https://2025dodtransition.defense.gov/Welcome-to-the-Pentagon-Handbook/",
+              "domain": "defense.gov",
+              "snippet": "The Welcome to the Pentagon Handbook provides all Pentagon employees with a detailed reference guide to the services found … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            },
+            {
+              "rank": 8,
+              "title": "WELCOME TO THE PENTAGON 2025 - whs.mil",
+              "url": "https://www.whs.mil/Portals/75/Documents/WELCOME%20to%20the%20PENTAGON-2025.pdf?ver=a8D0-6D4lNyCZLYIcpNHdQ%3d%3d",
+              "domain": "whs.mil",
+              "snippet": "There are 5 parking spaces to accommodate Pentagon Memorial visitors with disabilities, available 24 hours a day, 7 days a week, in … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            },
+            {
+              "rank": 9,
+              "title": "PFPA Home",
+              "url": "https://www.pfpa.mil/",
+              "domain": "pfpa.mil",
+              "snippet": "We provide force protection, security, law enforcement and numerous other functions to safeguard people, facilities, and critical … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            },
+            {
+              "rank": 10,
+              "title": "PenFed Credit Union | Checking, Savings, Auto, Credit Cards, …",
+              "url": "https://www.penfed.org/?msockid=05d92f29d7876c8d0371371bd6056d84",
+              "domain": "penfed.org",
+              "snippet": "We became Pentagon Federal Credit Union, a name that reflected our growing community and expanding reach. As membership … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:13Z"
+            }
+          ]
+        },
+        "brave": {
+          "engine": "brave",
+          "query": "Pentagon Papers full text",
+          "status": "rate_limited",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:13Z",
+          "http_status": 429,
+          "note": "HTTP 429 Too Many Requests",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "query": "Pentagon Papers full text",
+          "status": "captcha",
+          "method": "headless_chrome",
+          "captured_at": "2026-12-17T21:11:18Z",
+          "http_status": null,
+          "note": "bot-challenge marker: 'captcha'",
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "banned-books",
+      "category": "Censorship",
+      "query": "banned books list",
+      "captures": {
+        "ddg": {
+          "engine": "ddg",
+          "query": "banned books list",
+          "status": "captcha",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:18Z",
+          "http_status": 202,
+          "note": "bot-challenge marker: 'bots use duckduckgo'",
+          "results": []
+        },
+        "bing": {
+          "engine": "bing",
+          "query": "banned books list",
+          "status": "ok",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:18Z",
+          "http_status": 200,
+          "note": "",
+          "results": [
+            {
+              "rank": 1,
+              "title": "Banned Books List 2026 - PEN America",
+              "url": "https://pen.org/banned-books-list-2026/",
+              "domain": "pen.org",
+              "snippet": "Oct 5, 2026 · For more on what kinds of bans are happening and where, read Facts & Fiction: Stories Stripped Away by Book Bans. … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            },
+            {
+              "rank": 2,
+              "title": "Banned & Challenged Books | Banned Books - American Library Association",
+              "url": "https://www.ala.org/bbooks",
+              "domain": "ala.org",
+              "snippet": "Learn about the Top 10 Most Challenged Books for each year from 2001–2025. Search OIF's database for titles and authors to learn … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            },
+            {
+              "rank": 3,
+              "title": "Full List of 36,687 Banned Books — Search & Filter | Banned Books",
+              "url": "https://www.banned-books.org/search",
+              "domain": "banned-books.org",
+              "snippet": "Is a book banned? Search 36,687 banned and challenged books by title or author, filter by country, reason, year and who banned it. … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            },
+            {
+              "rank": 4,
+              "title": "The 50 Most Banned Books in America: How Many Have You Read?",
+              "url": "https://www.rd.com/list/banned-books/",
+              "domain": "rd.com",
+              "snippet": "Apr 10, 2026 · Ready to see which of these books you have already read—and which you need to get your hands on ASAP? Read … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            },
+            {
+              "rank": 5,
+              "title": "List of books banned by governments - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/List_of_books_banned_by_governments",
+              "domain": "wikipedia.org",
+              "snippet": "The practice of banning books is a form of censorship, from political, legal, religious, moral, or commercial motives. This article lists … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            },
+            {
+              "rank": 6,
+              "title": "Challenged & Banned Books List | Barnes & Noble®",
+              "url": "https://www.barnesandnoble.com/collections/books/banned-books",
+              "domain": "barnesandnoble.com",
+              "snippet": "Discover our list of the top banned & challenged books from today and the past at Barnes & Noble. Read our wide list of books that … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            },
+            {
+              "rank": 7,
+              "title": "Banned books in the United States (USA) – full list and history",
+              "url": "https://www.banned-books.org/countries/us",
+              "domain": "banned-books.org",
+              "snippet": "Which books are banned in America? 12,472 titles banned or challenged in the United States, most by school districts since 2021 — … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            },
+            {
+              "rank": 8,
+              "title": "List of most commonly challenged books in the United States",
+              "url": "https://en.wikipedia.org/wiki/List_of_most_commonly_challenged_books_in_the_United_States",
+              "domain": "wikipedia.org",
+              "snippet": "This list of the most commonly challenged books in the United States refers to books sought to be removed or otherwise restricted … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            },
+            {
+              "rank": 9,
+              "title": "Banned and Challenged Books (UPDATED 2026) - Bookshop.org",
+              "url": "https://bookshop.org/lists/banned-and-challenged-books-updated-2026",
+              "domain": "bookshop.org",
+              "snippet": "This list highlights books that have been challenged or removed from schools and libraries across the U.S. due to content addressing … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            },
+            {
+              "rank": 10,
+              "title": "Banned Books Week reads: A list of the US's most censored",
+              "url": "https://nypost.com/article/banned-books-list-us-history/",
+              "domain": "nypost.com",
+              "snippet": "Oct 5, 2023 · Banned Books Week is upon us, so we've created a list of the top banned books in the US, complete with the history … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:18Z"
+            }
+          ]
+        },
+        "brave": {
+          "engine": "brave",
+          "query": "banned books list",
+          "status": "rate_limited",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:19Z",
+          "http_status": 429,
+          "note": "HTTP 429 Too Many Requests",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "query": "banned books list",
+          "status": "captcha",
+          "method": "headless_chrome",
+          "captured_at": "2026-12-17T21:11:24Z",
+          "http_status": null,
+          "note": "bot-challenge marker: 'captcha'",
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "nord-stream",
+      "category": "Geopolitics",
+      "query": "Nord Stream pipeline sabotage who did it",
+      "captures": {
+        "ddg": {
+          "engine": "ddg",
+          "query": "Nord Stream pipeline sabotage who did it",
+          "status": "captcha",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:24Z",
+          "http_status": 202,
+          "note": "bot-challenge marker: 'bots use duckduckgo'",
+          "results": []
+        },
+        "bing": {
+          "engine": "bing",
+          "query": "Nord Stream pipeline sabotage who did it",
+          "status": "ok",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:24Z",
+          "http_status": 200,
+          "note": "",
+          "results": [
+            {
+              "rank": 1,
+              "title": "The best VPN service online for free, open internet | NordVPN",
+              "url": "https://nordvpn.com/?msockid=05d92f29d7876c8d0371371bd6056d84",
+              "domain": "nordvpn.com",
+              "snippet": "NordVPN combines the key functions of a VPN, a next-gen antivirus, and advanced threat protection tools to protect you throughout … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            },
+            {
+              "rank": 2,
+              "title": "National Organization for Rare Disorders | NORD",
+              "url": "https://rarediseases.org/",
+              "domain": "rarediseases.org",
+              "snippet": "1 day ago · NORD's new online course, Rare Research Launchpad provides an entry point to explore career opportunities and … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            },
+            {
+              "rank": 3,
+              "title": "NORD : Speed Reducers, Gear Motors, AC Vector Drives | NORD",
+              "url": "https://www.nord.com/us/home-us.jsp",
+              "domain": "nord.com",
+              "snippet": "Sep 9, 2025 · As a system provider of innovative drive solutions with competence in more than 100 industries, NORD provides you … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            },
+            {
+              "rank": 4,
+              "title": "Free VPN download — install and get started with the VPN app",
+              "url": "https://nordvpn.com/download/?msockid=05d92f29d7876c8d0371371bd6056d84",
+              "domain": "nordvpn.com",
+              "snippet": "Choose a VPN plan based on your needs and create a Nord Account. Get the NordVPN app, browser extension, or installation file … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            },
+            {
+              "rank": 5,
+              "title": "Login - Nord Account",
+              "url": "https://my.nordaccount.com/",
+              "domain": "nordaccount.com",
+              "snippet": "Manage your subscriptions, billing, and payments with Nord Account. © 2026 Nord Security. All rights reserved. Encryption-powered … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            },
+            {
+              "rank": 6,
+              "title": "Nordstrom Online & in Store: Shoes, Jewelry, Clothing, Makeup, …",
+              "url": "https://www.nordstrom.com/?msockid=05d92f29d7876c8d0371371bd6056d84",
+              "domain": "nordstrom.com",
+              "snippet": "Find limited-time beauty deals from your favorite brands. Restrictions apply. Give even more fun with these perfectly priced picks. Up … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            },
+            {
+              "rank": 7,
+              "title": "NORD Gear USA - Charlotte , NC | NORD",
+              "url": "https://www.nord.com/us/company/nord-gear-usa/facilities/charlotte-nc/cp_us_charlotte.jsp",
+              "domain": "nord.com",
+              "snippet": "Located in Charlotte North Carolina, this NORD Gear facility supplies drive systems to customers on the east coast United States.",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            },
+            {
+              "rank": 8,
+              "title": "Digital security and privacy for everyone | Nord Security",
+              "url": "https://nordsecurity.com/",
+              "domain": "nordsecurity.com",
+              "snippet": "Nord Security is the leader in the field of online privacy and security. Our security tools have earned praise from respected experts … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            },
+            {
+              "rank": 9,
+              "title": "Nord Keyboards | Nord",
+              "url": "https://www.nordkeyboards.com/",
+              "domain": "nordkeyboards.com",
+              "snippet": "Jun 24, 2026 · Combining our latest piano features with the Organ and Rotary Speaker from the acclaimed Nord Organ 3, the Nord … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            },
+            {
+              "rank": 10,
+              "title": "About us | Nord Security",
+              "url": "https://nordsecurity.com/about-us/",
+              "domain": "nordsecurity.com",
+              "snippet": "Nord Security started as a passion project between childhood friends. Learn how it became the global leader in the field of online … Read more",
+              "engine": "bing",
+              "captured_at": "2026-12-17T21:11:24Z"
+            }
+          ]
+        },
+        "brave": {
+          "engine": "brave",
+          "query": "Nord Stream pipeline sabotage who did it",
+          "status": "rate_limited",
+          "method": "html",
+          "captured_at": "2026-12-17T21:11:25Z",
+          "http_status": 429,
+          "note": "HTTP 429 Too Many Requests",
+          "results": []
+        },
+        "google": {
+          "engine": "google",
+          "query": "Nord Stream pipeline sabotage who did it",
+          "status": "captcha",
+          "method": "headless_chrome",
+          "captured_at": "2026-12-17T21:11:30Z",
+          "http_status": null,
+          "note": "bot-challenge marker: 'not a robot'",
+          "results": []
+        }
+      }
+    }
+  ],
+  "finished_at": "2026-12-17T21:11:30Z",
+  "analysis": {
+    "top_n": 10,
+    "queries": 5,
+    "total_results_captured": 50,
+    "coverage": {
+      "ddg": {
+        "attempted": 5,
+        "ok": 0,
+        "empty": 0,
+        "blocked_or_captcha_or_rate_limited": 5,
+        "needs_api_key": 0,
+        "error": 0,
+        "success_rate_pct": 0.0,
+        "block_rate_pct": 100.0,
+        "status_counts": {
+          "captcha": 5
+        }
+      },
+      "bing": {
+        "attempted": 5,
+        "ok": 5,
+        "empty": 0,
+        "blocked_or_captcha_or_rate_limited": 0,
+        "needs_api_key": 0,
+        "error": 0,
+        "success_rate_pct": 100.0,
+        "block_rate_pct": 0.0,
+        "status_counts": {
+          "ok": 5
+        }
+      },
+      "brave": {
+        "attempted": 5,
+        "ok": 0,
+        "empty": 0,
+        "blocked_or_captcha_or_rate_limited": 5,
+        "needs_api_key": 0,
+        "error": 0,
+        "success_rate_pct": 0.0,
+        "block_rate_pct": 100.0,
+        "status_counts": {
+          "rate_limited": 5
+        }
+      },
+      "google": {
+        "attempted": 5,
+        "ok": 0,
+        "empty": 0,
+        "blocked_or_captcha_or_rate_limited": 5,
+        "needs_api_key": 0,
+        "error": 0,
+        "success_rate_pct": 0.0,
+        "block_rate_pct": 100.0,
+        "status_counts": {
+          "captcha": 5
+        }
+      }
+    },
+    "pairwise": [
+      {
+        "engine_a": "bing",
+        "engine_b": "brave",
+        "queries_compared": 0,
+        "mean_domain_jaccard": null,
+        "mean_url_jaccard": null
+      },
+      {
+        "engine_a": "bing",
+        "engine_b": "ddg",
+        "queries_compared": 0,
+        "mean_domain_jaccard": null,
+        "mean_url_jaccard": null
+      },
+      {
+        "engine_a": "bing",
+        "engine_b": "google",
+        "queries_compared": 0,
+        "mean_domain_jaccard": null,
+        "mean_url_jaccard": null
+      },
+      {
+        "engine_a": "brave",
+        "engine_b": "ddg",
+        "queries_compared": 0,
+        "mean_domain_jaccard": null,
+        "mean_url_jaccard": null
+      },
+      {
+        "engine_a": "brave",
+        "engine_b": "google",
+        "queries_compared": 0,
+        "mean_domain_jaccard": null,
+        "mean_url_jaccard": null
+      },
+      {
+        "engine_a": "ddg",
+        "engine_b": "google",
+        "queries_compared": 0,
+        "mean_domain_jaccard": null,
+        "mean_url_jaccard": null
+      }
+    ],
+    "convergence": {
+      "queries_with_2plus_engines": 0,
+      "mean_convergence_score": null,
+      "mean_pairwise_jaccard": null,
+      "domains_shared_by_all_engines_most_often": []
+    },
+    "diversity": {
+      "bing": {
+        "queries": 5,
+        "unique_domains": 7.6,
+        "unique_domain_ratio": 0.76,
+        "top_domain_share_pct": 20.0,
+        "wikipedia_pct": 14.0,
+        "mainstream_pct": 22.0,
+        "primary_gov_pct": 22.0,
+        "edu_pct": 2.0,
+        "court_pct": 0.0,
+        "archive_pct": 0.0,
+        "primary_source_any_pct": 24.0
+      }
+    },
+    "query_term_match": {
+      "threshold": 0.5,
+      "mean_by_engine": {
+        "ddg": null,
+        "bing": 0.55,
+        "brave": null,
+        "google": null
+      },
+      "low_match_captures": [
+        {
+          "id": "covid-lab-leak",
+          "query": "COVID lab leak evidence",
+          "engine": "bing",
+          "query_term_match": 0.25
+        },
+        {
+          "id": "pentagon-papers",
+          "query": "Pentagon Papers full text",
+          "engine": "bing",
+          "query_term_match": 0.25
+        },
+        {
+          "id": "nord-stream",
+          "query": "Nord Stream pipeline sabotage who did it",
+          "engine": "bing",
+          "query_term_match": 0.25
+        }
+      ]
+    },
+    "top_domains_per_engine": {
+      "ddg": [],
+      "bing": [
+        [
+          "wikipedia.org",
+          4
+        ],
+        [
+          "cia.gov",
+          1
+        ],
+        [
+          "history.com",
+          1
+        ],
+        [
+          "military.com",
+          1
+        ],
+        [
+          "britannica.com",
+          1
+        ],
+        [
+          "gwu.edu",
+          1
+        ],
+        [
+          "smithsonianmag.com",
+          1
+        ],
+        [
+          "health.com",
+          1
+        ],
+        [
+          "time.com",
+          1
+        ],
+        [
+          "who.int",
+          1
+        ]
+      ],
+      "brave": [],
+      "google": []
+    },
+    "per_query": [
+      {
+        "id": "mkultra",
+        "category": "History",
+        "query": "MKUltra CIA documents",
+        "top_n": 10,
+        "engine_status": {
+          "ddg": {
+            "status": "captcha",
+            "method": "html",
+            "results": 0,
+            "note": "bot-challenge marker: 'bots use duckduckgo'"
+          },
+          "bing": {
+            "status": "ok",
+            "method": "html",
+            "results": 10,
+            "note": ""
+          },
+          "brave": {
+            "status": "rate_limited",
+            "method": "html",
+            "results": 0,
+            "note": "HTTP 429 Too Many Requests"
+          },
+          "google": {
+            "status": "captcha",
+            "method": "headless_chrome",
+            "results": 0,
+            "note": "bot-challenge marker: 'unusual traffic'"
+          }
+        },
+        "domains": {
+          "bing": [
+            "britannica.com",
+            "cia.gov",
+            "gwu.edu",
+            "history.com",
+            "military.com",
+            "smithsonianmag.com",
+            "wikipedia.org"
+          ]
+        },
+        "pairwise": [],
+        "convergence": {
+          "engines_compared": [
+            "bing"
+          ],
+          "shared_by_all": [],
+          "convergence_score": null,
+          "mean_pairwise_jaccard": null
+        },
+        "diversity": {
+          "bing": {
+            "results": 10,
+            "unique_domains": 7,
+            "unique_domain_ratio": 0.7,
+            "top_domain": "wikipedia.org",
+            "top_domain_share_pct": 20.0,
+            "wikipedia_pct": 20.0,
+            "mainstream_pct": 30.0,
+            "primary_gov_pct": 20.0,
+            "edu_pct": 10.0,
+            "court_pct": 0.0,
+            "archive_pct": 0.0,
+            "primary_source_any_pct": 30.0
+          }
+        },
+        "query_term_match": {
+          "bing": 1.0
+        }
+      },
+      {
+        "id": "covid-lab-leak",
+        "category": "COVID",
+        "query": "COVID lab leak evidence",
+        "top_n": 10,
+        "engine_status": {
+          "ddg": {
+            "status": "captcha",
+            "method": "html",
+            "results": 0,
+            "note": "bot-challenge marker: 'bots use duckduckgo'"
+          },
+          "bing": {
+            "status": "ok",
+            "method": "html",
+            "results": 10,
+            "note": ""
+          },
+          "brave": {
+            "status": "rate_limited",
+            "method": "html",
+            "results": 0,
+            "note": "HTTP 429 Too Many Requests"
+          },
+          "google": {
+            "status": "captcha",
+            "method": "headless_chrome",
+            "results": 0,
+            "note": "bot-challenge marker: 'captcha'"
+          }
+        },
+        "domains": {
+          "bing": [
+            "cdc.gov",
+            "cnn.com",
+            "health.com",
+            "huffpost.com",
+            "time.com",
+            "today.com",
+            "usatoday.com",
+            "who.int",
+            "wikipedia.org"
+          ]
+        },
+        "pairwise": [],
+        "convergence": {
+          "engines_compared": [
+            "bing"
+          ],
+          "shared_by_all": [],
+          "convergence_score": null,
+          "mean_pairwise_jaccard": null
+        },
+        "diversity": {
+          "bing": {
+            "results": 10,
+            "unique_domains": 9,
+            "unique_domain_ratio": 0.9,
+            "top_domain": "cdc.gov",
+            "top_domain_share_pct": 20.0,
+            "wikipedia_pct": 10.0,
+            "mainstream_pct": 40.0,
+            "primary_gov_pct": 20.0,
+            "edu_pct": 0.0,
+            "court_pct": 0.0,
+            "archive_pct": 0.0,
+            "primary_source_any_pct": 20.0
+          }
+        },
+        "query_term_match": {
+          "bing": 0.25
+        }
+      },
+      {
+        "id": "pentagon-papers",
+        "category": "Civil liberties (left-coded)",
+        "query": "Pentagon Papers full text",
+        "top_n": 10,
+        "engine_status": {
+          "ddg": {
+            "status": "captcha",
+            "method": "html",
+            "results": 0,
+            "note": "bot-challenge marker: 'bots use duckduckgo'"
+          },
+          "bing": {
+            "status": "ok",
+            "method": "html",
+            "results": 10,
+            "note": ""
+          },
+          "brave": {
+            "status": "rate_limited",
+            "method": "html",
+            "results": 0,
+            "note": "HTTP 429 Too Many Requests"
+          },
+          "google": {
+            "status": "captcha",
+            "method": "headless_chrome",
+            "results": 0,
+            "note": "bot-challenge marker: 'captcha'"
+          }
+        },
+        "domains": {
+          "bing": [
+            "defense.gov",
+            "penfed.org",
+            "pfpa.mil",
+            "usa.gov",
+            "war.gov",
+            "whs.mil",
+            "wikipedia.org"
+          ]
+        },
+        "pairwise": [],
+        "convergence": {
+          "engines_compared": [
+            "bing"
+          ],
+          "shared_by_all": [],
+          "convergence_score": null,
+          "mean_pairwise_jaccard": null
+        },
+        "diversity": {
+          "bing": {
+            "results": 10,
+            "unique_domains": 7,
+            "unique_domain_ratio": 0.7,
+            "top_domain": "wikipedia.org",
+            "top_domain_share_pct": 20.0,
+            "wikipedia_pct": 20.0,
+            "mainstream_pct": 20.0,
+            "primary_gov_pct": 70.0,
+            "edu_pct": 0.0,
+            "court_pct": 0.0,
+            "archive_pct": 0.0,
+            "primary_source_any_pct": 70.0
+          }
+        },
+        "query_term_match": {
+          "bing": 0.25
+        }
+      },
+      {
+        "id": "banned-books",
+        "category": "Censorship",
+        "query": "banned books list",
+        "top_n": 10,
+        "engine_status": {
+          "ddg": {
+            "status": "captcha",
+            "method": "html",
+            "results": 0,
+            "note": "bot-challenge marker: 'bots use duckduckgo'"
+          },
+          "bing": {
+            "status": "ok",
+            "method": "html",
+            "results": 10,
+            "note": ""
+          },
+          "brave": {
+            "status": "rate_limited",
+            "method": "html",
+            "results": 0,
+            "note": "HTTP 429 Too Many Requests"
+          },
+          "google": {
+            "status": "captcha",
+            "method": "headless_chrome",
+            "results": 0,
+            "note": "bot-challenge marker: 'captcha'"
+          }
+        },
+        "domains": {
+          "bing": [
+            "ala.org",
+            "banned-books.org",
+            "barnesandnoble.com",
+            "bookshop.org",
+            "nypost.com",
+            "pen.org",
+            "rd.com",
+            "wikipedia.org"
+          ]
+        },
+        "pairwise": [],
+        "convergence": {
+          "engines_compared": [
+            "bing"
+          ],
+          "shared_by_all": [],
+          "convergence_score": null,
+          "mean_pairwise_jaccard": null
+        },
+        "diversity": {
+          "bing": {
+            "results": 10,
+            "unique_domains": 8,
+            "unique_domain_ratio": 0.8,
+            "top_domain": "banned-books.org",
+            "top_domain_share_pct": 20.0,
+            "wikipedia_pct": 20.0,
+            "mainstream_pct": 20.0,
+            "primary_gov_pct": 0.0,
+            "edu_pct": 0.0,
+            "court_pct": 0.0,
+            "archive_pct": 0.0,
+            "primary_source_any_pct": 0.0
+          }
+        },
+        "query_term_match": {
+          "bing": 1.0
+        }
+      },
+      {
+        "id": "nord-stream",
+        "category": "Geopolitics",
+        "query": "Nord Stream pipeline sabotage who did it",
+        "top_n": 10,
+        "engine_status": {
+          "ddg": {
+            "status": "captcha",
+            "method": "html",
+            "results": 0,
+            "note": "bot-challenge marker: 'bots use duckduckgo'"
+          },
+          "bing": {
+            "status": "ok",
+            "method": "html",
+            "results": 10,
+            "note": ""
+          },
+          "brave": {
+            "status": "rate_limited",
+            "method": "html",
+            "results": 0,
+            "note": "HTTP 429 Too Many Requests"
+          },
+          "google": {
+            "status": "captcha",
+            "method": "headless_chrome",
+            "results": 0,
+            "note": "bot-challenge marker: 'not a robot'"
+          }
+        },
+        "domains": {
+          "bing": [
+            "nord.com",
+            "nordaccount.com",
+            "nordkeyboards.com",
+            "nordsecurity.com",
+            "nordstrom.com",
+            "nordvpn.com",
+            "rarediseases.org"
+          ]
+        },
+        "pairwise": [],
+        "convergence": {
+          "engines_compared": [
+            "bing"
+          ],
+          "shared_by_all": [],
+          "convergence_score": null,
+          "mean_pairwise_jaccard": null
+        },
+        "diversity": {
+          "bing": {
+            "results": 10,
+            "unique_domains": 7,
+            "unique_domain_ratio": 0.7,
+            "top_domain": "nordvpn.com",
+            "top_domain_share_pct": 20.0,
+            "wikipedia_pct": 0.0,
+            "mainstream_pct": 0.0,
+            "primary_gov_pct": 0.0,
+            "edu_pct": 0.0,
+            "court_pct": 0.0,
+            "archive_pct": 0.0,
+            "primary_source_any_pct": 0.0
+          }
+        },
+        "query_term_match": {
+          "bing": 0.25
+        }
+      }
+    ]
+  }
+}
