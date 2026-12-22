@@ -4,7 +4,7 @@ Each collector returns a :class:`Capture` with a ``status`` and a list of
 normalized organic results.  Collection order for every engine:
 
 1. An official / licensed API when the matching environment variable is set
-   (``BRAVE_API_KEY``, ``SERPAPI_KEY``, legacy ``BING_API_KEY``).
+   (``BRAVE_API_KEY``, ``SERPAPI_API_KEY`` / ``SERPAPI_KEY``, legacy ``BING_API_KEY``).
 2. The engine's public HTML results page requested with ``requests``.
 3. (Google only, optional) a headless Chrome ``--dump-dom`` fallback, because
    Google serves a JavaScript challenge to plain HTTP clients.
@@ -240,7 +240,7 @@ def parse_ddg_html(html: str, captured_at: str) -> list[Result]:
 # Bing
 # --------------------------------------------------------------------------- #
 class BingCollector(BaseCollector):
-    """Bing via its public HTML results page, SERPAPI_KEY, or legacy BING_API_KEY."""
+    """Bing via SerpApi (SERPAPI_API_KEY / SERPAPI_KEY), legacy BING_API_KEY, or the public HTML page."""
 
     name = "bing"
 
@@ -324,7 +324,7 @@ def parse_bing_html(html: str, captured_at: str) -> list[Result]:
 # Brave
 # --------------------------------------------------------------------------- #
 class BraveCollector(BaseCollector):
-    """Brave Search via the official API (BRAVE_API_KEY) or the public HTML page."""
+    """Brave Search via the official API (BRAVE_API_KEY), SerpApi, or the public HTML page."""
 
     name = "brave"
 

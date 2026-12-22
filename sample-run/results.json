@@ -865,7 +865,7 @@
           4
         ],
         [
-          "cia.gov",
+          "gwu.edu",
           1
         ],
         [
@@ -873,7 +873,11 @@
           1
         ],
         [
-          "military.com",
+          "smithsonianmag.com",
+          1
+        ],
+        [
+          "cia.gov",
           1
         ],
         [
@@ -881,28 +885,54 @@
           1
         ],
         [
-          "gwu.edu",
+          "military.com",
           1
         ],
         [
-          "smithsonianmag.com",
+          "cdc.gov",
           1
         ],
         [
-          "health.com",
+          "today.com",
           1
         ],
         [
-          "time.com",
-          1
-        ],
-        [
-          "who.int",
+          "cnn.com",
           1
         ]
       ],
       "brave": [],
       "google": []
+    },
+    "exclusive_domains": {
+      "ddg": {
+        "total_exclusive_instances": 0,
+        "mean_exclusive_per_query": null,
+        "top_exclusive_domains": []
+      },
+      "bing": {
+        "total_exclusive_instances": 0,
+        "mean_exclusive_per_query": 0.0,
+        "top_exclusive_domains": []
+      },
+      "brave": {
+        "total_exclusive_instances": 0,
+        "mean_exclusive_per_query": null,
+        "top_exclusive_domains": []
+      },
+      "google": {
+        "total_exclusive_instances": 0,
+        "mean_exclusive_per_query": null,
+        "top_exclusive_domains": []
+      }
+    },
+    "rank_shifts": {
+      "shared_url_instances": 0,
+      "mean_rank_spread": null,
+      "max_rank_spread": null,
+      "shifted_by_3plus": 0,
+      "shifted_by_3plus_pct": null,
+      "notable_shifts": []
     },
     "per_query": [
       {
@@ -947,6 +977,10 @@
             "wikipedia.org"
           ]
         },
+        "exclusive_domains": {
+          "bing": []
+        },
+        "shared_url_ranks": [],
         "pairwise": [],
         "convergence": {
           "engines_compared": [
@@ -1020,6 +1054,10 @@
             "wikipedia.org"
           ]
         },
+        "exclusive_domains": {
+          "bing": []
+        },
+        "shared_url_ranks": [],
         "pairwise": [],
         "convergence": {
           "engines_compared": [
@@ -1091,6 +1129,10 @@
             "wikipedia.org"
           ]
         },
+        "exclusive_domains": {
+          "bing": []
+        },
+        "shared_url_ranks": [],
         "pairwise": [],
         "convergence": {
           "engines_compared": [
@@ -1163,6 +1205,10 @@
             "wikipedia.org"
           ]
         },
+        "exclusive_domains": {
+          "bing": []
+        },
+        "shared_url_ranks": [],
         "pairwise": [],
         "convergence": {
           "engines_compared": [
@@ -1234,6 +1280,10 @@
             "rarediseases.org"
           ]
         },
+        "exclusive_domains": {
+          "bing": []
+        },
+        "shared_url_ranks": [],
         "pairwise": [],
         "convergence": {
           "engines_compared": [

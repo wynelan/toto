@@ -1,4 +1,4 @@
-"""Command-line interface for search-audit."""
+"""Command-line interface for Toto (cross-engine search audit tool)."""
 from __future__ import annotations
 
 import argparse
@@ -88,8 +88,9 @@ def cmd_report(args) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="search-audit",
-                                description="Cross-engine search transparency & convergence audit tool.")
-    p.add_argument("--version", action="version", version=f"search-audit {__version__}")
+                                description="Toto: cross-engine search audit tool. Measures where search engines "
+                                "agree, differ, and which sources dominate.")
+    p.add_argument("--version", action="version", version=f"Toto (search-audit) {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
 
     r = sub.add_parser("run", help="collect results from engines and write a report")

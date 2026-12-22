@@ -1,6 +1,6 @@
-# Search Transparency & Convergence Audit Report
+# Toto — Cross-Engine Search Audit Report
 
-- Tool: `search-audit` v0.1.0
+- Tool: Toto (`search-audit`) v0.1.0
 - Run started: 2026-12-17T21:11:00Z (UTC)
 - Query set: `benchmark_68` (5 queries)
 - Engines requested: ddg, bing, brave, google
@@ -64,15 +64,24 @@ Captures below 0.5:
 | ddg | bing | brave | google |
 |---|---|---|---|
 |  | wikipedia.org (4) |  |  |
-|  | cia.gov (1) |  |  |
-|  | history.com (1) |  |  |
-|  | military.com (1) |  |  |
-|  | britannica.com (1) |  |  |
 |  | gwu.edu (1) |  |  |
+|  | history.com (1) |  |  |
 |  | smithsonianmag.com (1) |  |  |
-|  | health.com (1) |  |  |
-|  | time.com (1) |  |  |
-|  | who.int (1) |  |  |
+|  | cia.gov (1) |  |  |
+|  | britannica.com (1) |  |  |
+|  | military.com (1) |  |  |
+|  | cdc.gov (1) |  |  |
+|  | today.com (1) |  |  |
+|  | cnn.com (1) |  |  |
+
+## 5b. Exclusive domains surfaced by one engine and omitted by others
+
+| Engine | Total exclusive instances | Mean exclusive domains / query | Top exclusive domains |
+|---|---:|---:|---|
+| ddg | 0 | n/a | - |
+| bing | 0 | 0.000 | - |
+| brave | 0 | n/a | - |
+| google | 0 | n/a | - |
 
 ## 6. Per-query summary
 

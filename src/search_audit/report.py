@@ -72,9 +72,9 @@ def render_markdown(run: dict, analysis: dict) -> str:
     engines = run["engines"]
     n = analysis["top_n"]
     L = []
-    L.append("# Search Transparency & Convergence Audit Report")
+    L.append("# Toto — Cross-Engine Search Audit Report")
     L.append("")
-    L.append(f"- Tool: `search-audit` v{run.get('tool_version', __version__)}")
+    L.append(f"- Tool: Toto (`search-audit`) v{run.get('tool_version', __version__)}")
     L.append(f"- Run started: {run.get('started_at', 'n/a')} (UTC)")
     L.append(f"- Query set: `{run.get('query_set', 'n/a')}` ({analysis['queries']} queries)")
     L.append(f"- Engines requested: {', '.join(engines)}")
@@ -174,7 +174,7 @@ def render_markdown(run: dict, analysis: dict) -> str:
 
     rs = analysis.get("rank_shifts")
     if rs and rs.get("shared_url_instances"):
-        L.append("## 5c. Rank differences for shared URLs (burial / rank shifts)")
+        L.append("## 5c. Rank differences for shared URLs (rank shifts)")
         L.append("")
         L.append(f"- Shared URL instances across 2+ engines: {rs['shared_url_instances']}")
         L.append(f"- Mean rank spread (max rank - min rank): {_fmt(rs['mean_rank_spread'])}")
