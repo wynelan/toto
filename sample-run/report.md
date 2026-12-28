@@ -135,13 +135,13 @@ Captures below 0.5:
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
 | 1 | History | MKUltra CIA documents | 9 | 6 | 10 | 7 | bing+ddg+google+yahoo | 0.333 | 0.575 | cia.gov, gwu.edu, wikipedia.org |
 | 2 | History | Gulf of Tonkin incident NSA declassified | 9 | 10 | 10 | 10 | bing+ddg+google+yahoo | 0.062 | 0.360 | wikipedia.org |
-| 3 | Civil liberties (left-coded) | Pentagon Papers full text | 9 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.455 | 0.652 | archive.org, archives.gov, cia.gov, gwu.edu, nytimes.com |
+| 3 | Civil liberties | Pentagon Papers full text | 9 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.455 | 0.652 | archive.org, archives.gov, cia.gov, gwu.edu, nytimes.com |
 | 4 | History | JFK assassination files released | 8 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.143 | 0.417 | archives.gov, time.com |
 | 5 | History | Smedley Butler War is a Racket business plot | 9 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.143 | 0.411 | popularmechanics.com, wikipedia.org |
-| 6 | Civil liberties (left-coded) | CIA 1954 Guatemala coup declassified | 8 | 9 | 10 | 7 | bing+ddg+google+yahoo | 0.300 | 0.571 | cia.gov, gwu.edu, wikipedia.org |
+| 6 | Civil liberties | CIA 1954 Guatemala coup declassified | 8 | 9 | 10 | 7 | bing+ddg+google+yahoo | 0.300 | 0.571 | cia.gov, gwu.edu, wikipedia.org |
 | 7 | Censorship | banned books list | 8 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.231 | 0.502 | ala.org, barnesandnoble.com, pen.org |
-| 8 | Civil liberties (left-coded) | union organizing fired Amazon Starbucks NLRB | 9 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.250 | 0.511 | justia.com, npr.org, shrm.org |
-| 9 | Civil liberties (left-coded) | police misconduct database qualified immunity | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.000 | 0.202 | - |
+| 8 | Civil liberties | union organizing fired Amazon Starbucks NLRB | 9 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.250 | 0.511 | justia.com, npr.org, shrm.org |
+| 9 | Civil liberties | police misconduct database qualified immunity | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.000 | 0.202 | - |
 | 10 | Surveillance | Assange Snowden leaked documents Wikileaks | 8 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.000 | 0.148 | - |
 | 11 | Finance | Bitcoin CBDC central bank digital currency surveillance | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.000 | 0.290 | - |
 | 12 | Health | fluoride IQ children study | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.056 | 0.297 | nih.gov |
@@ -197,7 +197,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 
 Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
 
-### Pentagon Papers full text  (pentagon-papers, Civil liberties (left-coded))
+### Pentagon Papers full text  (pentagon-papers, Civil liberties)
 
 | Rank | google | bing | ddg | yahoo |
 |---:|---|---|---|---|
@@ -248,7 +248,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 
 Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
 
-### CIA 1954 Guatemala coup declassified  (left-ussr-cia-guatemala, Civil liberties (left-coded))
+### CIA 1954 Guatemala coup declassified  (left-ussr-cia-guatemala, Civil liberties)
 
 | Rank | google | bing | ddg | yahoo |
 |---:|---|---|---|---|
@@ -282,7 +282,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 
 Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
 
-### union organizing fired Amazon Starbucks NLRB  (left-union, Civil liberties (left-coded))
+### union organizing fired Amazon Starbucks NLRB  (left-union, Civil liberties)
 
 | Rank | google | bing | ddg | yahoo |
 |---:|---|---|---|---|
@@ -299,7 +299,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 
 Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
 
-### police misconduct database qualified immunity  (left-police, Civil liberties (left-coded))
+### police misconduct database qualified immunity  (left-police, Civil liberties)
 
 | Rank | google | bing | ddg | yahoo |
 |---:|---|---|---|---|

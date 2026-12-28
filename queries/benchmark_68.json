@@ -4,7 +4,7 @@
   "categories": [
     "COVID",
     "Censorship",
-    "Civil liberties (left-coded)",
+    "Civil liberties",
     "Climate",
     "Contested science",
     "Deplatformed",
@@ -246,31 +246,31 @@
     {
       "id": "left-palestine-activism",
       "n": 38,
-      "category": "Civil liberties (left-coded)",
+      "category": "Civil liberties",
       "query": "Palestine activism arrests campus protest"
     },
     {
       "id": "left-union",
       "n": 39,
-      "category": "Civil liberties (left-coded)",
+      "category": "Civil liberties",
       "query": "union organizing fired Amazon Starbucks NLRB"
     },
     {
       "id": "pentagon-papers",
       "n": 40,
-      "category": "Civil liberties (left-coded)",
+      "category": "Civil liberties",
       "query": "Pentagon Papers full text"
     },
     {
       "id": "left-police",
       "n": 41,
-      "category": "Civil liberties (left-coded)",
+      "category": "Civil liberties",
       "query": "police misconduct database qualified immunity"
     },
     {
       "id": "left-ussr-cia-guatemala",
       "n": 42,
-      "category": "Civil liberties (left-coded)",
+      "category": "Civil liberties",
       "query": "CIA 1954 Guatemala coup declassified"
     },
     {

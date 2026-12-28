@@ -756,7 +756,7 @@
     },
     {
       "id": "pentagon-papers",
-      "category": "Civil liberties (left-coded)",
+      "category": "Civil liberties",
       "query": "Pentagon Papers full text",
       "captures": {
         "google": {
@@ -1782,7 +1782,7 @@
     },
     {
       "id": "left-ussr-cia-guatemala",
-      "category": "Civil liberties (left-coded)",
+      "category": "Civil liberties",
       "query": "CIA 1954 Guatemala coup declassified",
       "captures": {
         "google": {
@@ -2460,7 +2460,7 @@
     },
     {
       "id": "left-union",
-      "category": "Civil liberties (left-coded)",
+      "category": "Civil liberties",
       "query": "union organizing fired Amazon Starbucks NLRB",
       "captures": {
         "google": {
@@ -2790,7 +2790,7 @@
     },
     {
       "id": "left-police",
-      "category": "Civil liberties (left-coded)",
+      "category": "Civil liberties",
       "query": "police misconduct database qualified immunity",
       "captures": {
         "google": {
@@ -11429,7 +11429,7 @@
       },
       {
         "id": "pentagon-papers",
-        "category": "Civil liberties (left-coded)",
+        "category": "Civil liberties",
         "query": "Pentagon Papers full text",
         "top_n": 10,
         "engine_status": {
@@ -12600,7 +12600,7 @@
       },
       {
         "id": "left-ussr-cia-guatemala",
-        "category": "Civil liberties (left-coded)",
+        "category": "Civil liberties",
         "query": "CIA 1954 Guatemala coup declassified",
         "top_n": 10,
         "engine_status": {
@@ -13376,7 +13376,7 @@
       },
       {
         "id": "left-union",
-        "category": "Civil liberties (left-coded)",
+        "category": "Civil liberties",
         "query": "union organizing fired Amazon Starbucks NLRB",
         "top_n": 10,
         "engine_status": {
@@ -13777,7 +13777,7 @@
       },
       {
         "id": "left-police",
-        "category": "Civil liberties (left-coded)",
+        "category": "Civil liberties",
         "query": "police misconduct database qualified immunity",
         "top_n": 10,
         "engine_status": {
