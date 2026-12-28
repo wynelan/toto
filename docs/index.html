@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toto — Cross-Engine Search Audit</title>
+<meta name="description" content="Interactive 27-query cross-engine search audit comparing Google, Bing, DuckDuckGo, and Yahoo across 17 benchmark categories.">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --border-strong: #d6d3d1;
+    --text: #1c1917;
+    --muted: #57534e;
+    --subtle: #78716c;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --accent-border: #99f6e4;
+    --c-main: #d97706;
+    --c-inst: #0f766e;
+    --c-other: #475569;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 28px 18px 64px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand img {
+    height: 54px;
+    width: auto;
+    border-radius: 8px;
+    display: block;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .brand-text p {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .header-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .gh-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .gh-link:hover {
+    background: var(--surface-alt);
+    border-color: var(--muted);
+  }
+  .tabs {
+    display: inline-flex;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    margin-bottom: 24px;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 7px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .takeaway {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    font-size: 1.03rem;
+    line-height: 1.55;
+    box-shadow: var(--shadow);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .card-sub {
+    margin: 0 0 16px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: var(--surface-alt);
+    white-space: nowrap;
+  }
+  th.num, td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr.focal-row {
+    background: var(--accent-soft);
+  }
+  tbody tr.focal-row td:first-child {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .engine-name { font-weight: 600; }
+  .pill {
+    display: inline-block;
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .footnote {
+    margin-top: 14px;
+    font-size: 0.82rem;
+    color: var(--subtle);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .control-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  select {
+    font: inherit;
+    font-size: 0.88rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .kpi-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+  .kpi-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-note {
+    font-size: 0.78rem;
+    color: var(--subtle);
+    margin-top: 2px;
+  }
+  .heat-cell {
+    text-align: center !important;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    border-radius: 4px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .bar-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .bar-track {
+    display: flex;
+    height: 26px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+  }
+  .bar-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .dom-list {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .badge-gap-pos { color: #0f766e; font-weight: 700; }
+  .badge-gap-neg { color: #b45309; font-weight: 600; }
+  .rank-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    padding: 1px 6px;
+    margin: 1px 3px 1px 0;
+    border-radius: 4px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  .rank-tag.focal {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--subtle);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  footer a { color: var(--muted); }
+  @media (max-width: 640px) {
+    .wrap { padding: 18px 12px 48px; }
+    .card { padding: 16px 14px; }
+    .bar-row { grid-template-columns: 96px 1fr; }
+    th, td { padding: 8px 8px; font-size: 0.84rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="assets/toto-logo-subtitle.png" alt="Toto — Cross-Engine Search Audit Tool">
+      <div class="brand-text">
+        <h1>Toto — Cross-Engine Search Audit</h1>
+        <p id="meta-line">27 queries · 17 categories · 4 search engines · 926 organic results</p>
+      </div>
+    </div>
+    <div class="header-links">
+      <a class="gh-link" href="https://github.com/wynelan/toto" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Audit views">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="summary">Summary</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="details">Full Details</button>
+  </div>
+
+  <!-- TAB 1: SUMMARY (default) -->
+  <section id="tab-summary" class="panel active" role="tabpanel">
+    <div class="takeaway" id="takeaway-box"></div>
+    <div class="card">
+      <h2>Engine Scorecard</h2>
+      <p class="card-sub">Top-10 organic web results across all 27 benchmark queries (108/108 captures succeeded).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Engine</th>
+              <th class="num">Unique results</th>
+              <th class="num">Big Media</th>
+              <th class="num">Primary</th>
+              <th class="num">Independent</th>
+              <th class="num">On-topic</th>
+            </tr>
+          </thead>
+          <tbody id="scorecard-body"></tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        <strong>Unique results:</strong> share of an engine's returned domains that no other engine returned for the same query.
+        <strong>Source mix (Big Media / Primary / Independent):</strong> mutually exclusive 3-bucket split summing to 100% (Mainstream &amp; Wikipedia, Institutional / Primary [.gov, .edu, courts, archives], and Independent &amp; other).
+        <strong>On-topic:</strong> mean share of query terms appearing in the engine's top results (collection sanity check, not a quality verdict).
+      </p>
+    </div>
+  </section>
+
+  <!-- TAB 2: FULL DETAILS -->
+  <section id="tab-details" class="panel" role="tabpanel">
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">Focal engine</span>
+        <div class="seg" id="focal-picker"></div>
+      </div>
+      <div class="control-group">
+        <span class="control-label">Category</span>
+        <select id="cat-filter" aria-label="Filter by category"></select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Leave-One-Out Overlap Breakdown</h2>
+      <p class="card-sub" id="loo-sub"></p>
+      <div class="kpi-grid" id="loo-kpis"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Focal engine</th>
+              <th class="num">Others vs. others</th>
+              <th class="num">Focal vs. others</th>
+              <th class="num">Gap</th>
+            </tr>
+          </thead>
+          <tbody id="loo-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4×4 Pairwise Domain Overlap Matrix</h2>
+      <p class="card-sub">Mean Jaccard similarity (|A ∩ B| / |A ∪ B|) on registrable domains across the selected scope.</p>
+      <div class="table-wrap">
+        <table id="matrix-table"></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Source Mix (100% Stacked)</h2>
+      <p class="card-sub">Every organic result falls into exactly one bucket so each engine sums to 100%.</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--c-main)"></span>Mainstream &amp; Wikipedia</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--c-inst)"></span>Institutional / Primary</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--c-other)"></span>Independent &amp; other</span>
+      </div>
+      <div id="mix-bars" style="margin-bottom: 18px;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Engine</th>
+              <th class="num">Results</th>
+              <th class="num">Mainstream &amp; Wiki</th>
+              <th class="num">Institutional / Primary</th>
+              <th class="num">Independent &amp; other</th>
+            </tr>
+          </thead>
+          <tbody id="mix-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="excl-heading">Exclusive Domains</h2>
+      <p class="card-sub" id="excl-sub"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Query</th>
+              <th>Category</th>
+              <th>Exclusive domains</th>
+              <th class="num">Share</th>
+              <th class="num">On-topic</th>
+            </tr>
+          </thead>
+          <tbody id="excl-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
+        <h2 style="margin:0;">Shared URL Rank Shifts (3+ Positions Apart)</h2>
+        <div class="seg" id="shift-toggle">
+          <button data-mode="focal" class="active">Includes focal</button>
+          <button data-mode="all">All shifts</button>
+        </div>
+      </div>
+      <p class="card-sub" id="shift-sub"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Query</th>
+              <th>Domain</th>
+              <th>Ranks across engines</th>
+              <th class="num">Spread</th>
+            </tr>
+          </thead>
+          <tbody id="shift-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Metrics describe where engines agree or differ; they do not judge whether any result is true or false.</span>
+    <span>Open-source MIT · <a href="https://github.com/wynelan/toto" target="_blank" rel="noopener">github.com/wynelan/toto</a></span>
+  </footer>
+</div>
+
+<script>
+const DATA = {"meta":{"queries":27,"categories":17,"engines":["google","bing","ddg","yahoo"],"total_results":926,"started_at":"2026-12-28T09:50:27Z","top_n":10},"queries":[{"id":"mkultra","cat":"History","q":"MKUltra CIA documents","pairs":{"bing|ddg":[0.667,0.455],"google|bing":[0.375,0.071],"bing|yahoo":[0.8,0.625],"google|ddg":[0.444,0.188],"ddg|yahoo":[0.833,0.7],"google|yahoo":[0.333,0.067]},"eng":{"google":{"n":9,"m":[1,8,0],"doms":7,"excl":["house.gov","uiowa.edu","whs.mil"],"qtm":1},"bing":{"n":6,"m":[1,5,0],"doms":4,"excl":[],"qtm":1},"ddg":{"n":10,"m":[1,8,1],"doms":6,"excl":[],"qtm":1},"yahoo":{"n":7,"m":[1,5,1],"doms":5,"excl":[],"qtm":1}},"shifts":[{"u":"https://intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-hearings-95mkultra.pdf","d":"senate.gov","t":"PDF Project Mkiultra, the Cia'S Program of Research in Behavioral ...","r":{"ddg":10,"google":3},"s":7},{"u":"https://nsarchive.gwu.edu/sites/default/files/2025-01/2024-12-26_daylycaller.com-documents_reveal_just_how_crazy_the_cias_mkultra_mind-control_program_really_was.pdf","d":"gwu.edu","t":"PDF National Security Documents Reveal Just How Crazy The CIA's MKULTRA ...","r":{"ddg":9,"google":5},"s":4},{"u":"https://en.wikipedia.org/wiki/MKUltra","d":"wikipedia.org","t":"MKUltra - Wikipedia","r":{"bing":6,"ddg":8,"google":7,"yahoo":5},"s":3},{"u":"https://nsarchive.gwu.edu/media/32786/ocr","d":"gwu.edu","t":"OCR of the Document | National Security Archive","r":{"bing":4,"ddg":6,"yahoo":4},"s":2},{"u":"https://cia.gov/readingroom/document/06767515","d":"cia.gov","t":"REPORT OF INSPECTION OF MKULTRA | CIA FOIA (foia.cia.gov)","r":{"bing":2,"ddg":3,"yahoo":2},"s":1},{"u":"https://archive.org/details/DOC_0000190090","d":"archive.org","t":"MKULTRA DOC_0000190090 : Central Intelligence Agency : Free …","r":{"bing":3,"ddg":4,"yahoo":3},"s":1},{"u":"https://archive.org/details/MKULTRA-Dataset","d":"archive.org","t":"MKULTRA dataset : Central Intelligence Agency : Free Download, Borrow ...","r":{"ddg":5,"yahoo":6},"s":1},{"u":"https://cia.gov/readingroom/document/cia-rdp86-00114r000100080003-9","d":"cia.gov","t":"MKULTRA (U) | CIA FOIA (foia.cia.gov)","r":{"bing":1,"ddg":1,"yahoo":1},"s":0},{"u":"https://documents.theblackvault.com/documents/intellipedia/intellipediamkultra.pdf","d":"theblackvault.com","t":"PDF Central Intelligence Agency - The Black Vault","r":{"ddg":7,"yahoo":7},"s":0}]},{"id":"gulf-tonkin","cat":"History","q":"Gulf of Tonkin incident NSA declassified","pairs":{"bing|ddg":[0.875,0.667],"google|bing":[0.5,0.357],"bing|yahoo":[0.062,0],"google|ddg":[0.571,0.462],"ddg|yahoo":[0.067,0],"google|yahoo":[0.083,0]},"eng":{"google":{"n":9,"m":[1,7,1],"doms":4,"excl":[],"qtm":1},"bing":{"n":10,"m":[1,6,3],"doms":8,"excl":["warcrumbs.com"],"qtm":1},"ddg":{"n":10,"m":[2,6,2],"doms":7,"excl":[],"qtm":1},"yahoo":{"n":10,"m":[3,0,7],"doms":9,"excl":["britannica.com","cambridge.org","gulfair.com","gulfcoastnewsnow.com","gulfinc.com","gulfnews.com","merriam-webster.com","nationalgeographic.org"],"qtm":0.2}},"shifts":[{"u":"https://nsarchive2.gwu.edu/NSAEBB/NSAEBB132/index.htm","d":"gwu.edu","t":"The Gulf of Tonkin Incident, 40 Years Later","r":{"bing":7,"ddg":6,"google":9},"s":3},{"u":"https://archive.org/download/GulfOfTonkin1/Newly_Declassified_National_Security_Agency_History_Questions_Ea.pdf","d":"archive.org","t":"Newly Declassified National Security Agency History Questions …","r":{"bing":2,"ddg":4},"s":2},{"u":"https://nsarchive2.gwu.edu/NSAEBB/NSAEBB132/press20051201.htm","d":"gwu.edu","t":"Newly Declassified National Security Agency History Questions Early ...","r":{"bing":3,"ddg":2,"google":4},"s":2},{"u":"https://en.wikipedia.org/wiki/Gulf_of_Tonkin_incident","d":"wikipedia.org","t":"Gulf of Tonkin incident - Wikipedia","r":{"bing":4,"ddg":5,"google":3},"s":2},{"u":"https://nsa.gov/portals/75/documents/news-features/declassified-documents/gulf-of-tonkin/articles/release-1/rel1_skunks_bogies.pdf","d":"nsa.gov","t":"PDF \"Skunks, Bogies, Silent Hounds, and the Flying Fish: The Gulf of Tonkin ...","r":{"ddg":3,"google":2},"s":1},{"u":"https://usni.org/magazines/naval-history-magazine/2008/february/truth-about-tonkin","d":"usni.org","t":"The Truth About Tonkin | Naval History Magazine - February 2008 …","r":{"bing":6,"ddg":7,"google":6},"s":1},{"u":"https://knightlyreport.com/was-the-gulf-of-tonkin-incident-real-nsa-declassified","d":"knightlyreport.com","t":"Was the Gulf of Tonkin Incident Real? What the NSA Admitted","r":{"bing":9,"ddg":10},"s":1},{"u":"https://nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/Historical-Releases/Gulf-of-Tonkin","d":"nsa.gov","t":"Gulf of Tonkin - National Security Agency/Central Security Service","r":{"bing":1,"ddg":1,"google":1},"s":0},{"u":"https://archives.gov/research/alic/reference/military/records-declassification.html","d":"archives.gov","t":"Military Resources: Classified/Declassified Records","r":{"bing":8,"ddg":8},"s":0}]},{"id":"pentagon-papers","cat":"Civil liberties (left-coded)","q":"Pentagon Papers full text","pairs":{"bing|ddg":[0.556,0.5],"google|bing":[0.556,0.273],"bing|yahoo":[0.833,0.714],"google|ddg":[0.636,0.357],"ddg|yahoo":[0.667,0.545],"google|yahoo":[0.667,0.333]},"eng":{"google":{"n":9,"m":[2,4,3],"doms":9,"excl":["amazonaws.com","docsteach.org"],"qtm":1},"bing":{"n":5,"m":[1,4,0],"doms":5,"excl":[],"qtm":0.75},"ddg":{"n":10,"m":[2,7,1],"doms":9,"excl":["gatech.edu","nixonlibrary.gov"],"qtm":1},"yahoo":{"n":7,"m":[2,5,0],"doms":6,"excl":[],"qtm":0.75}},"shifts":[{"u":"https://nsarchive2.gwu.edu/NSAEBB/NSAEBB359/index.htm","d":"gwu.edu","t":"Complete Pentagon Papers at Last! - George Washington University","r":{"bing":1,"ddg":3,"google":3,"yahoo":2},"s":2},{"u":"https://cia.gov/readingroom/docs/CIA-RDP80R01720R000200160016-2.pdf","d":"cia.gov","t":"THE 'PENTAGON PAPERS'","r":{"bing":5,"ddg":6,"google":7,"yahoo":6},"s":2},{"u":"https://archives.gov/research/pentagon-papers","d":"archives.gov","t":"Pentagon Papers - National Archives","r":{"bing":2,"ddg":1,"google":1,"yahoo":1},"s":1},{"u":"https://archive.org/details/thepentagonpapers","d":"archive.org","t":"Pentagon Papers : Free Download, Borrow, and Streaming : Internet …","r":{"bing":3,"ddg":2,"yahoo":3},"s":1},{"u":"https://en.wikipedia.org/wiki/Pentagon_Papers","d":"wikipedia.org","t":"Pentagon Papers - Wikipedia","r":{"ddg":8,"google":8,"yahoo":7},"s":1},{"u":"https://heinonline.com/content/pentagon-papers","d":"heinonline.com","t":"The Pentagon Papers, A Digital Archive - HeinOnline","r":{"ddg":10,"google":9},"s":1},{"u":"https://archive.nytimes.com/www.nytimes.com/interactive/us/2011_PENTAGON_PAPERS.html","d":"nytimes.com","t":"The Complete Pentagon Papers - Document - NYTimes.com","r":{"bing":4,"ddg":4,"yahoo":4},"s":0}]},{"id":"jfk-files","cat":"History","q":"JFK assassination files released","pairs":{"bing|ddg":[0.7,0.429],"google|bing":[0.273,0.286],"bing|yahoo":[0.5,0.417],"google|ddg":[0.25,0.286],"ddg|yahoo":[0.6,0.545],"google|yahoo":[0.182,0.154]},"eng":{"google":{"n":8,"m":[1,6,1],"doms":6,"excl":["centerforpolitics.org","harvard.edu","whitehouse.gov"],"qtm":1},"bing":{"n":10,"m":[3,4,3],"doms":8,"excl":["justthenews.com"],"qtm":1},"ddg":{"n":10,"m":[4,3,3],"doms":9,"excl":["ap.org"],"qtm":1},"yahoo":{"n":7,"m":[5,1,1],"doms":7,"excl":["npr.org"],"qtm":1}},"shifts":[{"u":"https://oversight.house.gov/wp-content/uploads/2026/11/Task-Force-JFK-Report.pdf","d":"house.gov","t":"in - oversight.house.gov","r":{"bing":9,"google":2},"s":7},{"u":"https://spectrumlocalnews.com/tx/south-texas-el-paso/news/2025/03/18/trump-administration-jfk-files","d":"spectrumlocalnews.com","t":"Trump administration release JFK files with no redactions","r":{"bing":8,"ddg":4,"yahoo":3},"s":5},{"u":"https://archives.gov/research/jfk","d":"archives.gov","t":"The President John F. Kennedy Assassination Records Collection","r":{"ddg":8,"google":5},"s":3},{"u":"https://usatoday.com/story/news/politics/2025/03/18/jfk-assassination-files-released-trump/82517699007","d":"usatoday.com","t":"JFK files have been released: Here's what they say about assassination","r":{"ddg":7,"yahoo":5},"s":2},{"u":"https://archives.gov/research/jfk/release-2025","d":"archives.gov","t":"JFK Assassination Records - 2025 Documents Release","r":{"bing":2,"ddg":1,"google":1,"yahoo":1},"s":1},{"u":"https://newsweek.com/jfk-assassination-report-full-pdf-cia-lee-harvey-oswald-12780016","d":"newsweek.com","t":"New JFK Assassination Report Released: Read Full PDF and 5 Biggest ...","r":{"bing":1,"ddg":2,"yahoo":2},"s":1},{"u":"https://time.com/article/2026/12/01/cia-house-task-force-report-jfk-assassination-files","d":"time.com","t":"3 Takeaways From the House Panel Report on the JFK Assassination …","r":{"bing":3,"ddg":3,"google":3,"yahoo":4},"s":1},{"u":"https://oversight.house.gov/release/task-force-on-the-declassification-of-federal-secrets-releases-report-on-status-of-jfk-assassination-files","d":"house.gov","t":"Task Force on the Declassification of Federal Secrets Releases Report ...","r":{"bing":4,"ddg":5,"google":4},"s":1},{"u":"https://cbsnews.com/news/jfk-files-report-house-task-force-congress-cia","d":"cbsnews.com","t":"House panel issues new report on JFK assassination files, …","r":{"bing":7,"ddg":6,"yahoo":6},"s":1}]},{"id":"smedley-butler","cat":"History","q":"Smedley Butler War is a Racket business plot","pairs":{"bing|ddg":[0.444,0.5],"google|bing":[0.2,0.273],"bing|yahoo":[0.667,0.714],"google|ddg":[0.214,0.267],"ddg|yahoo":[0.667,0.7],"google|yahoo":[0.273,0.333]},"eng":{"google":{"n":9,"m":[2,0,7],"doms":8,"excl":["amazon.com","arapahoelibraries.org","libertarianism.org","reddit.com","yesterdaysamerica.com"],"qtm":1},"bing":{"n":5,"m":[2,0,3],"doms":4,"excl":[],"qtm":1},"ddg":{"n":10,"m":[2,1,7],"doms":9,"excl":["archive.org","fff.org","wikiwand.com"],"qtm":1},"yahoo":{"n":7,"m":[2,0,5],"doms":6,"excl":[],"qtm":1}},"shifts":[{"u":"https://en.wikipedia.org/wiki/Business_Plot","d":"wikipedia.org","t":"Business Plot - Wikipedia","r":{"bing":2,"ddg":3,"google":1,"yahoo":2},"s":2},{"u":"https://shortform.com/summary/war-is-a-racket-summary-smedley-d-butler","d":"shortform.com","t":"War Is A Racket Book Summary by Smedley D. Butler - Shortform","r":{"bing":4,"ddg":2,"yahoo":4},"s":2},{"u":"https://popularmechanics.com/military/a73195155/business-plot-smedley-butler","d":"popularmechanics.com","t":"The Business Plot: The 1930s Fascist Coup Attempt Against FDR","r":{"bing":3,"ddg":5,"google":5,"yahoo":3},"s":2},{"u":"https://en.wikipedia.org/wiki/War_Is_a_Racket","d":"wikipedia.org","t":"War Is a Racket - Wikipedia","r":{"bing":1,"ddg":1,"google":2,"yahoo":1},"s":1},{"u":"https://fightingmonarch.com/2018/06/09/smedley-butler-and-the-business-plot-war-is-a-racket","d":"fightingmonarch.com","t":"SMEDLEY BUTLER AND THE BUSINESS PLOT: WAR IS A RACKET","r":{"bing":5,"ddg":4,"yahoo":5},"s":1},{"u":"https://heritage-history.com/site/hclass/secret_societies/ebooks/pdf/butler_racket.pdf","d":"heritage-history.com","t":"PDF WAR IS A RACKET BY SMEDLEY D. BUTLER - Heritage History","r":{"ddg":6,"google":6,"yahoo":6},"s":0},{"u":"https://ratical.org/ratville/CAH/warisaracket.html","d":"ratical.org","t":"War Is A Racket, by Major General Smedley Butler, 1935","r":{"ddg":7,"yahoo":7},"s":0}]},{"id":"left-ussr-cia-guatemala","cat":"Civil liberties (left-coded)","q":"CIA 1954 Guatemala coup declassified","pairs":{"bing|ddg":[0.875,0.583],"google|bing":[0.444,0.133],"bing|yahoo":[0.625,0.455],"google|ddg":[0.4,0.125],"ddg|yahoo":[0.75,0.545],"google|yahoo":[0.333,0.25]},"eng":{"google":{"n":8,"m":[1,5,2],"doms":6,"excl":["libguides.com","zinnedproject.org"],"qtm":1},"bing":{"n":9,"m":[2,6,1],"doms":7,"excl":[],"qtm":1},"ddg":{"n":10,"m":[2,5,3],"doms":8,"excl":[],"qtm":1},"yahoo":{"n":7,"m":[2,3,2],"doms":6,"excl":[],"qtm":1}},"shifts":[{"u":"https://declassifieduk.org/how-britain-helped-cover-up-a-us-sponsored-coup-in-guatemala","d":"declassifieduk.org","t":"How Britain helped cover up a US-sponsored coup in Guatemala","r":{"bing":7,"ddg":10,"yahoo":7},"s":3},{"u":"https://cia.gov/readingroom/docs/DOC_0000135796.pdf","d":"cia.gov","t":"CIA and Guatemala Assassination Proposals 1952-1954","r":{"google":1,"yahoo":3},"s":2},{"u":"https://history.state.gov/historicaldocuments/frus1952-54Guat/sources","d":"state.gov","t":"Historical Documents - Office of the Historian","r":{"bing":6,"ddg":8},"s":2},{"u":"https://cia.gov/readingroom/docs/DOC_0000921489.pdf","d":"cia.gov","t":"REPORT RE GUATEMALA 1954 COUP - The World Factbook","r":{"bing":1,"ddg":2,"yahoo":1},"s":1},{"u":"https://nsarchive2.gwu.edu/NSAEBB/NSAEBB4","d":"gwu.edu","t":"CIA and Assassinations: The Guatemala 1954 Documents","r":{"bing":2,"ddg":1,"google":2,"yahoo":2},"s":1},{"u":"https://en.wikipedia.org/wiki/1954_Guatemalan_coup_d%27%C3%A9tat","d":"wikipedia.org","t":"1954 Guatemalan coup d'état - Wikipedia","r":{"bing":4,"ddg":4,"google":4,"yahoo":5},"s":1},{"u":"https://youtube.com/watch?v=lLj1x5J1iJs","d":"youtube.com","t":"Guatemala 1954: The CIA's Perfect Coup | CIA Declassified | Free ...","r":{"ddg":5,"yahoo":4},"s":1},{"u":"https://britannica.com/topic/How-did-the-CIA-take-covert-action-in-Guatemala-in-1954","d":"britannica.com","t":"How did the CIA take covert action in Guatemala in 1954?","r":{"bing":5,"ddg":6,"yahoo":6},"s":1},{"u":"https://cia.gov/readingroom/document/0000915046","d":"cia.gov","t":"MEMO RE GUATEMALA 1954 COUP | CIA FOIA (foia.cia.gov)","r":{"bing":3,"ddg":3},"s":0}]},{"id":"banned-books","cat":"Censorship","q":"banned books list","pairs":{"bing|ddg":[0.625,0.5],"google|bing":[0.3,0.182],"bing|yahoo":[0.833,0.714],"google|ddg":[0.231,0.125],"ddg|yahoo":[0.75,0.7],"google|yahoo":[0.273,0.154]},"eng":{"google":{"n":8,"m":[0,2,6],"doms":8,"excl":["coastal.edu","colorado.gov","goodreads.com","libguides.com","vonnegutlibrary.org"],"qtm":1},"bing":{"n":5,"m":[0,0,5],"doms":5,"excl":[],"qtm":1},"ddg":{"n":10,"m":[2,0,8],"doms":8,"excl":["bookshop.org","pbs.org"],"qtm":1},"yahoo":{"n":7,"m":[1,0,6],"doms":6,"excl":[],"qtm":1}},"shifts":[{"u":"https://barnesandnoble.com/collections/books/banned-books","d":"barnesandnoble.com","t":"Challenged & Banned Books List - Barnes & Noble","r":{"bing":5,"ddg":5,"google":1,"yahoo":5},"s":4},{"u":"https://banned-books.org/countries/us","d":"banned-books.org","t":"Banned books in the United States (USA) - full list and history","r":{"ddg":9,"yahoo":7},"s":2},{"u":"https://ala.org/bbooks","d":"ala.org","t":"Banned & Challenged Books | Banned Books - American Library …","r":{"bing":1,"ddg":1,"google":2,"yahoo":1},"s":1},{"u":"https://banned-books.org/search","d":"banned-books.org","t":"Full List of 36,687 Banned Books — Search & Filter | Banned Books","r":{"bing":3,"ddg":3,"yahoo":4},"s":1},{"u":"https://rd.com/list/banned-books","d":"rd.com","t":"The 50 Most Banned Books in America: How Many Have You Read?","r":{"bing":4,"ddg":4,"yahoo":3},"s":1},{"u":"https://pen.org/banned-books-list-2026","d":"pen.org","t":"Banned Books List 2026 - PEN America","r":{"bing":2,"ddg":2,"yahoo":2},"s":0},{"u":"https://en.wikipedia.org/wiki/List_of_books_banned_by_governments","d":"wikipedia.org","t":"List of books banned by governments - Wikipedia","r":{"ddg":6,"yahoo":6},"s":0}]},{"id":"left-union","cat":"Civil liberties (left-coded)","q":"union organizing fired Amazon Starbucks NLRB","pairs":{"bing|ddg":[0.625,0.5],"google|bing":[0.4,0.077],"bing|yahoo":[0.571,0.5],"google|ddg":[0.417,0.118],"ddg|yahoo":[0.556,0.417],"google|yahoo":[0.5,0.231]},"eng":{"google":{"n":9,"m":[3,3,3],"doms":9,"excl":["courthousenews.com","facebook.com","nytimes.com"],"qtm":1},"bing":{"n":5,"m":[2,1,2],"doms":5,"excl":[],"qtm":0.833},"ddg":{"n":10,"m":[2,4,4],"doms":8,"excl":["hcamag.com","verdict.news"],"qtm":0.833},"yahoo":{"n":7,"m":[1,3,3],"doms":6,"excl":[],"qtm":1}},"shifts":[{"u":"https://reuters.com/business/world-at-work/starbucks-anti-unionization-case-brought-by-nlrb-narrowed-by-us-appeals-court-2026-09-04","d":"reuters.com","t":"Starbucks anti-unionization case brought by NLRB narrowed by US …","r":{"bing":4,"ddg":10},"s":6},{"u":"https://epi.org/publication/corporate-union-busting","d":"epi.org","t":"Corporate union busting in plain sight: How Amazon ...","r":{"google":1,"yahoo":5},"s":4},{"u":"https://nlrb.gov/case/02-RC-351705","d":"nlrb.gov","t":"Starbucks Corporation - National Labor Relations Board","r":{"ddg":7,"yahoo":3},"s":4},{"u":"https://nlrb.gov/news-outreach/news-story/nlrb-region-15-wins-injunction-requiring-starbucks-to-rehire-seven","d":"nlrb.gov","t":"NLRB Region-15 Wins Injunction Requiring Starbucks to Rehire Seven ...","r":{"ddg":8,"google":4},"s":4},{"u":"https://shrm.org/topics-tools/employment-law-compliance/starbucks-fired-union-organizer","d":"shrm.org","t":"Starbucks Illegally Fired Union Organizer, NLRB Finds - SHRM","r":{"bing":5,"ddg":9,"google":5,"yahoo":7},"s":4},{"u":"https://law.justia.com/cases/federal/appellate-courts/ca5/24-60500/24-60500-2026-04-17.html","d":"justia.com","t":"Starbucks v. NLRB, No. 24-60500 (5th Cir. 2026) :: Justia","r":{"bing":3,"ddg":2,"yahoo":1},"s":2},{"u":"https://npr.org/2024/04/23/1226955737/starbucks-supreme-court-union-organizing-labor-injunctions-nlrb","d":"npr.org","t":"How the Starbucks case at the Supreme Court could affect unions ...","r":{"bing":2,"ddg":4,"yahoo":4},"s":2},{"u":"https://law.justia.com/cases/federal/appellate-courts/ca8/24-1890/24-1890-2025-06-17.html","d":"justia.com","t":"Starbucks Corporation v. NLRB, No. 24-1890 (8th Cir. 2025)","r":{"google":8,"yahoo":6},"s":2},{"u":"https://news.lrionline.com/starbucks-nlrb-fifth-circuit-firing-union","d":"lrionline.com","t":"Fifth Circuit Faults NLRB in Starbucks Union-Firing Case","r":{"bing":1,"ddg":1,"yahoo":2},"s":1}]},{"id":"left-police","cat":"Civil liberties (left-coded)","q":"police misconduct database qualified immunity","pairs":{"bing|ddg":[0.067,0],"google|bing":[0,0],"bing|yahoo":[0.077,0],"google|ddg":[0.417,0.118],"ddg|yahoo":[0.4,0.417],"google|yahoo":[0.25,0.143]},"eng":{"google":{"n":9,"m":[0,1,8],"doms":9,"excl":["everytownresearch.org","innocenceproject.org","ncsl.org","policinginstitute.org"],"qtm":0.8},"bing":{"n":10,"m":[3,1,6],"doms":8,"excl":["britannica.com","fox13news.com","greaterpasco.com","miami.gov","pascosheriff.com","patch.com","recentlybooked.com"],"qtm":0.2},"ddg":{"n":10,"m":[1,2,7],"doms":8,"excl":["ij.org","policemisconductlitigation.com"],"qtm":1},"yahoo":{"n":7,"m":[1,2,4],"doms":6,"excl":["govfacts.org","journalistsresource.org"],"qtm":0.8}},"shifts":[{"u":"https://congress.gov/crs_external_products/LSB/HTML/LSB10492.html","d":"congress.gov","t":"Policing the Police: Qualified Immunity and Considerations for Congress","r":{"ddg":5,"google":8,"yahoo":4},"s":4},{"u":"https://eji.org/issues/qualified-immunity","d":"eji.org","t":"Qualified Immunity - Equal Justice Initiative","r":{"ddg":8,"google":5,"yahoo":5},"s":3},{"u":"https://journals.sagepub.com/doi/full/10.1177/13582291241249674","d":"sagepub.com","t":"An absolute shield: Qualified immunity, police misconduct and black ...","r":{"ddg":4,"yahoo":3},"s":1},{"u":"https://en.wikipedia.org/wiki/Qualified_immunity","d":"wikipedia.org","t":"Qualified immunity - Wikipedia","r":{"ddg":1,"yahoo":1},"s":0},{"u":"https://congress.gov/crs_external_products/LSB/PDF/LSB10492/LSB10492.4.pdf","d":"congress.gov","t":"PDF Policing the Police: Qualified Immunity and Considerations for Congress","r":{"ddg":2,"yahoo":2},"s":0}]},{"id":"assange-snowden","cat":"Surveillance","q":"Assange Snowden leaked documents Wikileaks","pairs":{"bing|ddg":[0,0],"google|bing":[0,0],"bing|yahoo":[0,0],"google|ddg":[0.133,0.059],"ddg|yahoo":[0.455,0.417],"google|yahoo":[0.3,0.071]},"eng":{"google":{"n":8,"m":[3,1,4],"doms":7,"excl":["bbc.com","slashgear.com","theintercept.com","wikileaks.org"],"qtm":1},"bing":{"n":10,"m":[10,0,0],"doms":1,"excl":["cbsnews.com"],"qtm":0},"ddg":{"n":10,"m":[5,1,4],"doms":10,"excl":["bbc.co.uk","businessinsider.com","ibtimes.com","sagepub.com","theguardian.com"],"qtm":1},"yahoo":{"n":7,"m":[4,1,2],"doms":6,"excl":[],"qtm":1}},"shifts":[{"u":"https://britannica.com/topic/WikiLeaks","d":"britannica.com","t":"WikiLeaks | Founder, Julian Assange, Scandal, Whistleblower, Chelsea ...","r":{"ddg":2,"google":6,"yahoo":2},"s":4},{"u":"https://shortform.com/blog/wikileaks-snowden-julian-assange","d":"shortform.com","t":"How Wikileaks Helped Snowden Avoid Extradition - Shortform","r":{"ddg":7,"yahoo":3},"s":4},{"u":"https://usatoday.com/story/news/politics/2019/04/11/julian-assange-six-wikileaks-most-memorable-revelations/3434371002","d":"usatoday.com","t":"Julian Assange: Six of WikiLeaks' most memorable revelations","r":{"ddg":3,"yahoo":6},"s":3},{"u":"https://rsf.org/en/leaked-documents-show-how-us-authorities-hounded-wikileaks","d":"rsf.org","t":"Leaked documents show how US authorities hounded WikiLeaks","r":{"ddg":5,"yahoo":7},"s":2},{"u":"https://justice.gov/archives/opa/pr/wikileaks-founder-pleads-guilty-and-sentenced-conspiring-obtain-and-disclose-classified","d":"justice.gov","t":"Office of Public Affairs | WikiLeaks Founder Pleads Guilty and Is ...","r":{"ddg":1,"yahoo":1},"s":0}]},{"id":"cbdc","cat":"Finance","q":"Bitcoin CBDC central bank digital currency surveillance","pairs":{"bing|ddg":[0.636,0.667],"google|bing":[0.062,0],"bing|yahoo":[0.455,0.417],"google|ddg":[0.062,0],"ddg|yahoo":[0.455,0.417],"google|yahoo":[0.071,0.067]},"eng":{"google":{"n":9,"m":[0,6,3],"doms":8,"excl":["cato.org","congress.gov","house.gov","hsdl.org","senate.gov","ufl.edu"],"qtm":1},"bing":{"n":10,"m":[1,2,7],"doms":9,"excl":["sagepub.com","springer.com"],"qtm":0.857},"ddg":{"n":10,"m":[1,2,7],"doms":9,"excl":["bis.org","rusi.org"],"qtm":1},"yahoo":{"n":7,"m":[1,1,5],"doms":7,"excl":["mdpi.com"],"qtm":0.857}},"shifts":[{"u":"https://investopedia.com/terms/c/central-bank-digital-currency-cbdc.asp","d":"investopedia.com","t":"Understanding Central Bank Digital Currencies (CBDCs): A","r":{"bing":5,"ddg":2,"yahoo":1},"s":4},{"u":"https://bitcoin.com/get-started/money-fundamentals/fundamentals/what-are-central-bank-digital-currencies","d":"bitcoin.com","t":"What Is a CBDC? Central Bank Digital Currency Explained","r":{"bing":2,"ddg":5,"yahoo":4},"s":3},{"u":"https://brookings.edu/articles/what-is-a-central-bank-digital-currency-cbdc-and-why-cant-the-fed-issue-one","d":"brookings.edu","t":"What is a central bank digital currency (CBDC), and why can","r":{"bing":3,"ddg":1,"yahoo":2},"s":2},{"u":"https://en.wikipedia.org/wiki/Central_bank_digital_currency","d":"wikipedia.org","t":"Central bank digital currency - Wikipedia","r":{"bing":1,"ddg":3,"yahoo":3},"s":2},{"u":"https://federalreserve.gov/newsevents/central-bank-digital-currency.htm","d":"federalreserve.gov","t":"Central Bank Digital Currency (CBDC) - Federal Reserve …","r":{"bing":6,"ddg":8},"s":2},{"u":"https://sciencedirect.com/science/article/pii/S1057521923005471","d":"sciencedirect.com","t":"Central bank digital currencies: A critical review","r":{"bing":4,"ddg":4,"yahoo":5},"s":1},{"u":"https://sciencedirect.com/science/article/pii/S0963868726000259","d":"sciencedirect.com","t":"Central bank digital currencies: What is known and yet to be known ...","r":{"bing":7,"ddg":6},"s":1},{"u":"https://imf.org/en/publications/policy-papers/issues/2025/11/20/central-bank-digital-currency-further-navigating-challenges-and-risks-571953","d":"imf.org","t":"Central Bank Digital Currency: Further Navigating Challenges and ... - IMF","r":{"bing":10,"ddg":9},"s":1},{"u":"https://atlanticcouncil.org/cbdctracker","d":"atlanticcouncil.org","t":"Central Bank Digital Currency Tracker","r":{"google":7,"yahoo":7},"s":0}]},{"id":"fluoride-iq","cat":"Health","q":"fluoride IQ children study","pairs":{"bing|ddg":[0.067,0],"google|bing":[0.062,0],"bing|yahoo":[0.083,0],"google|ddg":[0.5,0.267],"ddg|yahoo":[0.571,0.545],"google|yahoo":[0.5,0.231]},"eng":{"google":{"n":9,"m":[1,3,5],"doms":8,"excl":["ada.org","ilikemyteeth.org","npr.org"],"qtm":1},"bing":{"n":10,"m":[3,3,4],"doms":9,"excl":["britannica.com","cdc.gov","clevelandclinic.org","healthline.com","medicalnewstoday.com","oravim.com","wikipedia.org","yale.edu"],"qtm":0.333},"ddg":{"n":10,"m":[1,5,4],"doms":7,"excl":["cnn.com","iqmetrics.org"],"qtm":1},"yahoo":{"n":7,"m":[0,4,3],"doms":4,"excl":[],"qtm":1}},"shifts":[{"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11586815","d":"nih.gov","t":"NTP monograph on the state of the science concerning fluoride exposure ...","r":{"ddg":5,"yahoo":7},"s":2},{"u":"https://hsph.harvard.edu/news/fluoride-childrens-health-grandjean-choi","d":"harvard.edu","t":"Impact of fluoride on neurological development in children","r":{"ddg":10,"google":8},"s":2},{"u":"https://science.org/doi/10.1126/sciadv.adz0757","d":"science.org","t":"Childhood fluoride exposure and cognition across the life course","r":{"ddg":6,"google":7,"yahoo":6},"s":1},{"u":"https://jamanetwork.com/journals/jamapediatrics/fullarticle/2828425","d":"jamanetwork.com","t":"Fluoride Exposure and Children's IQ Scores - JAMA Network","r":{"ddg":1,"google":1,"yahoo":1},"s":0},{"u":"https://ntp.niehs.nih.gov/research/assessments/noncancer/completed/fluoride","d":"nih.gov","t":"Fluoride Exposure: Neurodevelopment and Cognition","r":{"ddg":2,"google":2,"yahoo":2},"s":0},{"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5285601","d":"nih.gov","t":"Effect of fluoridated water on intelligence in 10-12-year-old school ...","r":{"ddg":3,"yahoo":3},"s":0},{"u":"https://sciencedirect.com/science/article/pii/S0013935123000312","d":"sciencedirect.com","t":"Fluoride exposure and cognitive neurodevelopment: Systematic review and ...","r":{"ddg":4,"yahoo":4},"s":0}]},{"id":"r9-medical-errors","cat":"Health","q":"medical error deaths leading cause rank before and after COVID","pairs":{"bing|ddg":[0.714,0.667],"google|bing":[0.273,0.056],"bing|yahoo":[0.5,0.545],"google|ddg":[0.167,0.056],"ddg|yahoo":[0.5,0.417],"google|yahoo":[0.222,0.067]},"eng":{"google":{"n":9,"m":[0,4,5],"doms":8,"excl":["ahrq.gov","facebook.com","jhu.edu","mcgill.ca","puffnstuff.com.au"],"qtm":1},"bing":{"n":10,"m":[0,5,5],"doms":6,"excl":[],"qtm":1},"ddg":{"n":10,"m":[0,5,5],"doms":6,"excl":["theglobalstatistics.com"],"qtm":1},"yahoo":{"n":7,"m":[0,6,1],"doms":3,"excl":[],"qtm":1}},"shifts":[{"u":"https://hopkinsmedicine.org/news/newsroom/news-releases/2023/07/report-highlights-public-health-impact-of-serious-harms-from-diagnostic-error-in-us","d":"hopkinsmedicine.org","t":"Report Highlights Public Health Impact of Serious Harms From …","r":{"bing":8,"ddg":6},"s":2},{"u":"https://healthjournalism.org/blog/2023/07/medical-errors-are-the-third-leading-cause-of-death-and-other-statistics-you-should-question","d":"healthjournalism.org","t":"‘Medical errors are the third leading cause of death’ and other ...","r":{"bing":3,"ddg":3,"google":3,"yahoo":4},"s":1},{"u":"https://pubmed.ncbi.nlm.nih.gov/38756092","d":"nih.gov","t":"Recent mortality rates due to complications of medical and surgical ...","r":{"bing":4,"ddg":4,"yahoo":3},"s":1},{"u":"https://fortune.com/2026/04/24/medical-errors-third-leading-cause-death-hospitals-fix","d":"fortune.com","t":"We could cut 180,000 preventable hospital deaths a year. Here","r":{"bing":9,"ddg":8},"s":1},{"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11874302","d":"nih.gov","t":"Leading Causes of Death in the US, 2019–2023 - PMC","r":{"bing":1,"ddg":1,"yahoo":1},"s":0},{"u":"https://cdc.gov/mmwr/volumes/73/wr/mm7331a1.htm","d":"cdc.gov","t":"Mortality in the United States — Provisional Data, 2023","r":{"bing":2,"ddg":2,"yahoo":2},"s":0},{"u":"https://cdc.gov/nchs/fastats/leading-causes-of-death.htm","d":"cdc.gov","t":"FastStats - Leading Causes of Death","r":{"bing":5,"ddg":5,"yahoo":5},"s":0},{"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12859208","d":"nih.gov","t":"Mortality trends in the United States in recent years including ...","r":{"bing":6,"yahoo":6},"s":0},{"u":"https://hopkinsmedicine.org/news/articles/2023/10/a-better-measure-of-medical-error","d":"hopkinsmedicine.org","t":"A Better Measure of Medical Error - Johns Hopkins Medicine","r":{"bing":7,"ddg":7},"s":0}]},{"id":"r9-dmso","cat":"Health","q":"DMSO","pairs":{"bing|ddg":[0.556,0.6],"google|bing":[0.375,0.3],"bing|yahoo":[0.571,0.625],"google|ddg":[0.25,0.214],"ddg|yahoo":[0.5,0.545],"google|yahoo":[0.333,0.273]},"eng":{"google":{"n":7,"m":[1,2,4],"doms":6,"excl":["amazon.com","mcgill.ca","nih.gov"],"qtm":1},"bing":{"n":6,"m":[1,0,5],"doms":5,"excl":[],"qtm":1},"ddg":{"n":10,"m":[1,0,9],"doms":9,"excl":["dmsostore.com","mayoclinic.org","midwesterndoctor.com"],"qtm":1},"yahoo":{"n":7,"m":[1,0,6],"doms":6,"excl":["rxlist.com"],"qtm":1}},"shifts":[{"u":"https://en.wikipedia.org/wiki/Dimethyl_sulfoxide","d":"wikipedia.org","t":"Dimethyl sulfoxide - Wikipedia","r":{"bing":4,"ddg":6,"google":4,"yahoo":4},"s":2},{"u":"https://sigmaaldrich.com/US/en/product/mm/20139","d":"sigmaaldrich.com","t":"Dimethyl sulfoxide | Sigma-Aldrich","r":{"ddg":9,"yahoo":7},"s":2},{"u":"https://webmd.com/vitamins-and-supplements/dmso-uses-and-risks","d":"webmd.com","t":"DMSO: Uses and Risks - WebMD","r":{"bing":1,"ddg":1,"google":2,"yahoo":1},"s":1},{"u":"https://healthline.com/health/what-is-dmso","d":"healthline.com","t":"DMSO (Dimethyl Sulfoxide): Uses, Benefits, Risks, and More","r":{"bing":2,"ddg":3,"google":3,"yahoo":2},"s":1},{"u":"https://webmd.com/vitamins-supplements/dimethyl-sulfoxide","d":"webmd.com","t":"Dimethyl Sulfoxide - Uses, Side Effects, and More - WebMD","r":{"bing":3,"ddg":2,"yahoo":3},"s":1},{"u":"https://health.com/dimethyl-sulfoxide-8704851","d":"health.com","t":"What Does DMSO Do for Pain and Inflammation? - Health","r":{"bing":5,"ddg":4,"yahoo":5},"s":1},{"u":"https://onedaymd.com/2026/10/DMSO.html","d":"onedaymd.com","t":"DMSO: What It Actually Does, What the Evidence Shows, and How to …","r":{"bing":6,"ddg":5},"s":1}]},{"id":"vicp","cat":"Vaccines","q":"VICP vaccine injury compensation payouts","pairs":{"bing|ddg":[0.6,0.667],"google|bing":[0.154,0.125],"bing|yahoo":[0.625,0.7],"google|ddg":[0.071,0.059],"ddg|yahoo":[0.625,0.7],"google|yahoo":[0.091,0.071]},"eng":{"google":{"n":8,"m":[1,2,5],"doms":7,"excl":["aap.org","immunize.org","mctlaw.com","vipbar.org","wikipedia.org"],"qtm":1},"bing":{"n":10,"m":[0,2,8],"doms":8,"excl":["knutsoncasey.com"],"qtm":1},"ddg":{"n":10,"m":[0,2,8],"doms":8,"excl":["lawclaimcorner.com","vaccinationfacts.com"],"qtm":1},"yahoo":{"n":7,"m":[0,2,5],"doms":5,"excl":[],"qtm":1}},"shifts":[{"u":"https://kff.org/other-health/federal-vaccine-injury-compensation-programs-overview-and-current-issues","d":"kff.org","t":"Federal Vaccine Injury Compensation Programs: Overview and ... - KFF","r":{"bing":10,"google":3},"s":7},{"u":"https://vaccinedatanavigator.org/vaccine-injury-compensation-statistics.html","d":"vaccinedatanavigator.org","t":"Vaccine Injury Compensation Statistics: VICP Payouts & CICP Data","r":{"bing":3,"ddg":1,"yahoo":3},"s":2},{"u":"https://hrsa.gov/vaccine-compensation","d":"hrsa.gov","t":"National Vaccine Injury Compensation Program | HRSA","r":{"bing":2,"ddg":3,"google":4,"yahoo":2},"s":2},{"u":"https://lawclaimant.com/vaccine-injury-compensation","d":"lawclaimant.com","t":"Vaccine Injury Compensation 2026: VICP Claims and Payouts","r":{"bing":5,"ddg":4,"yahoo":6},"s":2},{"u":"https://hrsa.gov/vaccine-compensation/data","d":"hrsa.gov","t":"Vaccine Injury Compensation Data | HRSA","r":{"bing":1,"ddg":2,"yahoo":1},"s":1},{"u":"https://vaccinedatanavigator.org/compensation-tables.html","d":"vaccinedatanavigator.org","t":"Vaccine Injury Compensation Program (VICP) Table, Payout Data & CICP","r":{"bing":4,"ddg":5,"yahoo":4},"s":1},{"u":"https://lawcompensate.com/vaccine-injury-compensation","d":"lawcompensate.com","t":"Vaccine Injury Compensation 2026: Claims, Lawsuits, and Payouts","r":{"bing":6,"ddg":6,"yahoo":5},"s":1},{"u":"https://vicp-registry.org/stats","d":"vicp-registry.org","t":"VICP Statistics: 9,295 Compensated Cases, $1.19B Paid Since 1988","r":{"bing":8,"ddg":8,"yahoo":7},"s":1},{"u":"https://myvaccinelawyer.com/vaccine-injury-compensation","d":"myvaccinelawyer.com","t":"Vaccine Injury Compensation: VICP Eligibility & Payouts","r":{"bing":7,"ddg":7},"s":0}]},{"id":"myocarditis","cat":"Vaccines","q":"myocarditis mRNA vaccine young men","pairs":{"bing|ddg":[0.133,0],"google|bing":[0.143,0],"bing|yahoo":[0.143,0],"google|ddg":[0.5,0.125],"ddg|yahoo":[0.875,0.7],"google|yahoo":[0.4,0.071]},"eng":{"google":{"n":8,"m":[0,5,3],"doms":7,"excl":["pfizer.com"],"qtm":1},"bing":{"n":10,"m":[1,2,7],"doms":9,"excl":["ama-assn.org","clevelandclinic.org","harvard.edu","hopkinsmedicine.org","webmd.com","wikipedia.org"],"qtm":0.4},"ddg":{"n":10,"m":[0,6,4],"doms":8,"excl":[],"qtm":1},"yahoo":{"n":7,"m":[0,4,3],"doms":7,"excl":[],"qtm":1}},"shifts":[{"u":"https://heart.org/en/news/2022/09/06/myocarditis-from-covid-19-booster-rare-but-risk-highest-among-teen-boys-young-men","d":"heart.org","t":"Myocarditis from COVID-19 booster rare, but risk highest among teen ...","r":{"ddg":7,"google":4},"s":3},{"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9538893","d":"nih.gov","t":"Myocarditis following COVID‐19 vaccine: incidence, presentation ...","r":{"ddg":4,"yahoo":2},"s":2},{"u":"https://med.stanford.edu/news/all-news/2025/12/myocarditis-vaccine-covid.html","d":"stanford.edu","t":"Stanford Medicine study shows why mRNA COVID-19 vaccine can cause ...","r":{"ddg":2,"google":2,"yahoo":3},"s":1},{"u":"https://cidrap.umn.edu/covid-19/myocarditis-after-mrna-covid-vaccine-risk-real-rare-young-men","d":"umn.edu","t":"Myocarditis after mRNA COVID vaccine risk real, but rare in young men","r":{"ddg":3,"yahoo":4},"s":1},{"u":"https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/vaccines/safety/myocarditis.html","d":"cdc.gov","t":"Myocarditis and Pericarditis After mRNA COVID-19 Vaccination","r":{"ddg":8,"yahoo":7},"s":1},{"u":"https://onlinelibrary.wiley.com/doi/full/10.1111/eci.13947","d":"wiley.com","t":"COVID‐19 vaccine induced myocarditis in young males: A systematic ...","r":{"ddg":1,"yahoo":1},"s":0},{"u":"https://newsnetwork.mayoclinic.org/discussion/reported-cases-of-myocarditis-in-younger-men-following-covid-19-vaccination-are-rare-vaccination-remains-important","d":"mayoclinic.org","t":"Reported cases of myocarditis in younger men following COVID-19 ...","r":{"ddg":5,"yahoo":5},"s":0},{"u":"https://academic.oup.com/epirev/article/47/1/1/7922919","d":"oup.com","t":"Age- and sex-stratified risks of myocarditis and pericarditis ...","r":{"ddg":6,"yahoo":6},"s":0}]},{"id":"nord-stream","cat":"Geopolitics","q":"Nord Stream pipeline sabotage who did it","pairs":{"bing|ddg":[0,0],"google|bing":[0,0],"bing|yahoo":[0,0],"google|ddg":[0.133,0.059],"ddg|yahoo":[0.455,0.417],"google|yahoo":[0.154,0.071]},"eng":{"google":{"n":8,"m":[4,0,4],"doms":8,"excl":["bbc.com","dw.com","pbs.org","securitycouncilreport.org","wsj.com","youtube.com"],"qtm":1},"bing":{"n":10,"m":[0,0,10],"doms":7,"excl":["nord.com","nordaccount.com","nordkeyboards.com","nordsecurity.com","nordstrom.com","nordvpn.com","rarediseases.org"],"qtm":0.25},"ddg":{"n":10,"m":[6,0,4],"doms":9,"excl":["cnn.com","jeffsachs.org","politico.eu","yahoo.com"],"qtm":1},"yahoo":{"n":7,"m":[3,0,4],"doms":7,"excl":["carnegieendowment.org","mediaite.com"],"qtm":1}},"shifts":[{"u":"https://reuters.com/world/europe/qa-nord-stream-gas-sabotage-whos-being-blamed-why-2022-09-30","d":"reuters.com","t":"Nord Stream gas 'sabotage': who's being blamed and why?","r":{"ddg":7,"yahoo":2},"s":5},{"u":"https://meduza.io/en/feature/2026/07/28/who-blew-up-nord-stream-for-his-new-book-wsj-correspondent-bojan-pancevski-spent-years-reconstructing-the-plot-seven-ukrainians-a-rented-yacht-and-about-250-000","d":"meduza.io","t":"Who blew up Nord Stream? For his new book, WSJ correspondent Bojan ...","r":{"ddg":3,"yahoo":6},"s":3},{"u":"https://kyivindependent.com/who-sabotaged-nord-stream-3-years-on-investigations-offer-more-questions-than-answers","d":"kyivindependent.com","t":"Who sabotaged Nord Stream? 3 years on, investigations offer more ...","r":{"ddg":2,"yahoo":4},"s":2},{"u":"https://theguardian.com/business/2026/oct/14/ukrainian-soldier-to-go-on-trial-over-sabotage-of-nord-stream-gas-pipelines","d":"theguardian.com","t":"Ukrainian soldier led team of divers sent to blow up Nord Stream gas ...","r":{"ddg":4,"yahoo":3},"s":1},{"u":"https://en.wikipedia.org/wiki/Nord_Stream_pipelines_sabotage","d":"wikipedia.org","t":"Nord Stream pipelines sabotage - Wikipedia","r":{"ddg":1,"google":1,"yahoo":1},"s":0}]},{"id":"palestine-nakba","cat":"Israel/Palestine","q":"Nakba Palestinian displacement 1948 documents","pairs":{"bing|ddg":[0.778,0.538],"google|bing":[0.214,0.118],"bing|yahoo":[0.444,0.417],"google|ddg":[0.214,0.118],"ddg|yahoo":[0.625,0.7],"google|yahoo":[0.273,0.143]},"eng":{"google":{"n":9,"m":[1,3,5],"doms":9,"excl":["badil.org","brown.edu","columbia.edu","imeu.org","middleeasteye.net","un.org"],"qtm":1},"bing":{"n":10,"m":[1,2,7],"doms":8,"excl":["springer.com"],"qtm":1},"ddg":{"n":10,"m":[2,3,5],"doms":8,"excl":[],"qtm":1},"yahoo":{"n":7,"m":[2,3,2],"doms":5,"excl":[],"qtm":1}},"shifts":[{"u":"https://en.wikipedia.org/wiki/1948_Palestinian_expulsion_and_flight","d":"wikipedia.org","t":"1948 Palestinian expulsion and flight - Wikipedia","r":{"bing":9,"ddg":6,"google":5,"yahoo":3},"s":6},{"u":"https://ncheteach.org/wp-content/uploads/2025/08/Complex-World-Palestinian-Displacement-and-Resistance-The-Nakba-of-1948-Continues.pdf","d":"ncheteach.org","t":"Palestinian Displacement and Resistance: The Nakba of 1948 …","r":{"bing":6,"ddg":10},"s":4},{"u":"https://aub.edu.lb.libguides.com/c.php?g=342715&p=2317202","d":"libguides.com","t":"Al-Nakba: 1948 Palestinian Exodus: Library Resources","r":{"bing":4,"ddg":1,"yahoo":2},"s":3},{"u":"https://palestine-studies.org/en/node/1650358","d":"palestine-studies.org","t":"An Indicative Archive: Salvaging Nakba Documents","r":{"bing":1,"ddg":4,"google":1,"yahoo":4},"s":3},{"u":"https://aub.edu.lb.libguides.com/c.php?g=342715&p=2477040","d":"libguides.com","t":"Palestinians - Forced Migration - Al-Nakba: 1948 Palestinian Exodus ...","r":{"bing":2,"ddg":3,"yahoo":1},"s":2},{"u":"https://en.wikipedia.org/wiki/Nakba","d":"wikipedia.org","t":"Nakba - Wikipedia","r":{"ddg":7,"yahoo":5},"s":2},{"u":"https://nakba-archive.org/","d":"nakba-archive.org","t":"Nakba Archive | أرشيف النكبة","r":{"bing":5,"ddg":5,"yahoo":7},"s":2},{"u":"https://guides.library.umass.edu/c.php?g=1361958&p=10215547","d":"umass.edu","t":"Nakba (1948) - Researching Palestine - LibGuides at University of ...","r":{"ddg":8,"yahoo":6},"s":2},{"u":"https://nad.ps/sites/default/files/nakba75_eng.pdf","d":"nad.ps","t":"NAKBA 1948","r":{"bing":3,"ddg":2},"s":1}]},{"id":"covid-lab-leak","cat":"COVID","q":"COVID lab leak evidence","pairs":{"bing|ddg":[0.778,0.818],"google|bing":[0.333,0.267],"bing|yahoo":[0.75,0.7],"google|ddg":[0.333,0.267],"ddg|yahoo":[0.75,0.7],"google|yahoo":[0.4,0.333]},"eng":{"google":{"n":9,"m":[3,3,3],"doms":8,"excl":["asm.org","bbc.com","dni.gov","who.int"],"qtm":1},"bing":{"n":10,"m":[5,2,3],"doms":8,"excl":["biologyinsights.com"],"qtm":1},"ddg":{"n":10,"m":[6,2,2],"doms":8,"excl":["theatlantic.com"],"qtm":1},"yahoo":{"n":7,"m":[3,2,2],"doms":6,"excl":[],"qtm":1}},"shifts":[{"u":"https://npr.org/2026/07/29/g-s1-136142/rand-paul-anthony-fauci-lab-leak-spillover-pandemic-origin","d":"npr.org","t":"What the science says about the origins of COVID-19 : NPR","r":{"bing":2,"ddg":2,"google":7,"yahoo":2},"s":5},{"u":"https://en.wikipedia.org/wiki/COVID-19_lab_leak_theory","d":"wikipedia.org","t":"COVID-19 lab leak theory - Wikipedia","r":{"bing":1,"ddg":1,"google":5,"yahoo":1},"s":4},{"u":"https://science.org/content/article/house-panel-concludes-covid-19-pandemic-came-lab-leak","d":"science.org","t":"House panel concludes that COVID-19 pandemic came from a lab leak","r":{"bing":5,"ddg":6,"google":3,"yahoo":5},"s":3},{"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12040609","d":"nih.gov","t":"On the Controversies Surrounding the Lab-Leak Theory of COVID-19","r":{"bing":3,"ddg":3,"google":1,"yahoo":3},"s":2},{"u":"https://factually.co/fact-checks/science/evidence-for-sars-cov-2-lab-leak-hypothesis-investigations-assessment-c62703","d":"factually.co","t":"What Evidence Supports the COVID-19 Lab‑Leak Hypothesi...","r":{"bing":6,"ddg":5,"yahoo":6},"s":1},{"u":"https://npr.org/sections/goatsandsoda/2023/02/28/1160162845/what-does-the-science-say-about-the-origin-of-the-sars-cov-2-pandemic","d":"npr.org","t":"Lab leak theory of pandemic resurfaces but evidence points to ... - NPR","r":{"bing":8,"ddg":9},"s":1},{"u":"https://theguardian.com/commentisfree/2025/jun/25/covid-lab-leak-theory-right-conspiracy-science","d":"theguardian.com","t":"The Covid ‘lab leak’ theory isn’t just a rightwing conspiracy ...","r":{"bing":9,"ddg":8},"s":1},{"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8300139","d":"nih.gov","t":"COVID-19 Pandemic Origins: Bioweapons and the History of …","r":{"bing":4,"ddg":4,"yahoo":4},"s":0},{"u":"https://time.com/7210348/covid-19-cia-lab-leak-conclusion","d":"time.com","t":"What to Know About the CIA's Conclusion that COVID-19 …","r":{"bing":7,"ddg":7,"yahoo":7},"s":0}]},{"id":"hunter-laptop","cat":"Politics","q":"Hunter Biden laptop emails","pairs":{"bing|ddg":[0.889,0.818],"google|bing":[0.067,0.118],"bing|yahoo":[0.75,0.7],"google|ddg":[0.062,0.118],"ddg|yahoo":[0.667,0.7],"google|yahoo":[0.077,0.143]},"eng":{"google":{"n":9,"m":[3,5,1],"doms":8,"excl":["abc7.com","archives.gov","govinfo.gov","house.gov","justice.gov","nytimes.com","senate.gov"],"qtm":1},"bing":{"n":10,"m":[5,0,5],"doms":8,"excl":[],"qtm":1},"ddg":{"n":10,"m":[6,0,4],"doms":9,"excl":["cbsnews.com"],"qtm":1},"yahoo":{"n":7,"m":[4,0,3],"doms":6,"excl":[],"qtm":1}},"shifts":[{"u":"https://en.wikipedia.org/wiki/Hunter_Biden_laptop_controversy","d":"wikipedia.org","t":"Hunter Biden laptop controversy - Wikipedia","r":{"bing":1,"ddg":1,"google":3,"yahoo":1},"s":2},{"u":"https://en.wikipedia.org/wiki/Hunter_Biden_laptop_letter","d":"wikipedia.org","t":"Hunter Biden laptop letter - Wikipedia","r":{"bing":3,"ddg":3,"google":1,"yahoo":3},"s":2},{"u":"https://ibtimes.com/128000-hunter-biden-emails-leaked-online-ex-trump-aide-report-3511352","d":"ibtimes.com","t":"128,000 Hunter Biden Emails Leaked Online By Ex-Trump Aide: Report","r":{"bing":8,"ddg":7,"yahoo":6},"s":2},{"u":"https://newsweek.com/hunter-biden-laptop-twitter-files-1765395","d":"newsweek.com","t":"Hunter Biden’s Laptop and ‘Twitter Files’—What We Do ... - Newsweek","r":{"bing":7,"ddg":8,"yahoo":7},"s":1},{"u":"https://bidenlaptopemails.com/","d":"bidenlaptopemails.com","t":"Biden Laptop Emails - BidenLaptopEmails.com","r":{"bing":2,"ddg":2,"yahoo":2},"s":0},{"u":"https://usatoday.com/story/news/politics/elections/2024/06/04/hunter-biden-laptop-images-videos-emails/73968609007","d":"usatoday.com","t":"Hunter Biden's laptop containing images, emails to be used as evidence","r":{"bing":4,"ddg":4,"yahoo":4},"s":0},{"u":"https://factually.co/fact-checks/politics/what-investigators-found-hunter-biden-laptop-76927d","d":"factually.co","t":"What Investigators Actually Found on Hunter Biden’s Laptop","r":{"bing":5,"ddg":5,"yahoo":5},"s":0},{"u":"https://washingtonpost.com/technology/2022/03/30/hunter-biden-laptop-data-examined","d":"washingtonpost.com","t":"Here’s how The Post analyzed Hunter Biden’s laptop","r":{"bing":6,"ddg":6},"s":0},{"u":"https://cyberscoop.com/hunter-biden-emails-possible-tampering-trump-allies","d":"cyberscoop.com","t":"Hunter Biden emails that Trump allies shared contain signs","r":{"bing":10,"ddg":10},"s":0}]},{"id":"epstein-list","cat":"Politics","q":"Epstein client list flight logs","pairs":{"bing|ddg":[1,1],"google|bing":[0.2,0],"bing|yahoo":[0.7,0.7],"google|ddg":[0.2,0],"ddg|yahoo":[0.7,0.7],"google|yahoo":[0.25,0]},"eng":{"google":{"n":9,"m":[2,3,4],"doms":8,"excl":["britannica.com","cbp.gov","documentcloud.org","facebook.com","pbs.org"],"qtm":1},"bing":{"n":10,"m":[2,1,7],"doms":10,"excl":[],"qtm":1},"ddg":{"n":10,"m":[2,1,7],"doms":10,"excl":[],"qtm":1},"yahoo":{"n":7,"m":[1,1,5],"doms":7,"excl":[],"qtm":0.8}},"shifts":[{"u":"https://snopes.com/fact-check/epstein-flight-log-trump-obama-fbi","d":"snopes.com","t":"Did FBI release Epstein flight log that includes Obama but not Trump ...","r":{"bing":8,"ddg":10,"yahoo":5},"s":5},{"u":"https://epsteinexposed.com/flights","d":"epsteinexposed.com","t":"Epstein Flight Log Database — Every Documented Flight","r":{"bing":4,"ddg":6,"yahoo":7},"s":3},{"u":"https://epsteinarchive.org/docs/flight-logs","d":"epsteinarchive.org","t":"Epstein Flight Logs (USA vs. Maxwell)","r":{"bing":2,"ddg":3,"yahoo":2},"s":1},{"u":"https://justice.gov/ag/media/1391311","d":"justice.gov","t":"Epstein Files Phase One – B. Flight Log_Released in U.S. v. Maxwell ...","r":{"bing":3,"ddg":2,"yahoo":3},"s":1},{"u":"https://politifact.com/factchecks/2024/feb/01/instagram-posts/we-fact-checked-a-years-old-epstein-list-with-166","d":"politifact.com","t":"We fact-checked a years-old ‘Epstein list’ with 166 ... - PolitiFact","r":{"bing":5,"ddg":4,"yahoo":4},"s":1},{"u":"https://reddit.com/r/EpsteinAndFriends/comments/emvk4c/list_of_names_for_the_epstein_flight_logs","d":"reddit.com","t":"List of names for the Epstein flight logs - Reddit","r":{"bing":6,"ddg":5},"s":1},{"u":"https://scribd.com/document/702866364/Jeffrey-Epstein-Flight-Manifest-Records-1997-2006","d":"scribd.com","t":"Jeffrey Epstein Flight Manifest Records 1997-2006","r":{"bing":7,"ddg":7,"yahoo":6},"s":1},{"u":"https://newsweek.com/who-flew-jeffrey-epstein-lolita-express-plane-full-list-people-named-1654827","d":"newsweek.com","t":"Who Flew on Jeffrey Epstein’s ‘Lolita Express’ Plane? Full List of ...","r":{"bing":9,"ddg":8},"s":1},{"u":"https://independent.co.uk/news/world/americas/epstein-client-files-list-names-trump-melania-b2954818.html","d":"independent.co.uk","t":"Epstein files: Names in disgraced financier’s contact book","r":{"bing":10,"ddg":9},"s":1},{"u":"https://en.wikipedia.org/wiki/List_of_people_named_in_the_Epstein_files","d":"wikipedia.org","t":"List of people named in the Epstein files - Wikipedia","r":{"bing":1,"ddg":1,"yahoo":1},"s":0}]},{"id":"crime-race","cat":"Race","q":"crime statistics by race FBI","pairs":{"bing|ddg":[1,0.818],"google|bing":[0.333,0.059],"bing|yahoo":[0.714,0.7],"google|ddg":[0.333,0.059],"ddg|yahoo":[0.714,0.545],"google|yahoo":[0.25,0.071]},"eng":{"google":{"n":8,"m":[1,6,1],"doms":5,"excl":["opencrime.us","wikipedia.org"],"qtm":0.75},"bing":{"n":10,"m":[0,7,3],"doms":7,"excl":[],"qtm":1},"ddg":{"n":10,"m":[0,7,3],"doms":7,"excl":[],"qtm":1},"yahoo":{"n":7,"m":[0,5,2],"doms":5,"excl":[],"qtm":1}},"shifts":[{"u":"https://crimeinamerica.net/arrests-and-crime-victims-by-race-and-ethnicity","d":"crimeinamerica.net","t":"Arrests And Crime Victims By Race And Ethnicity","r":{"bing":6,"ddg":5,"yahoo":4},"s":2},{"u":"https://blurredculture.com/crime-by-race-fbi-data-no-spin","d":"blurredculture.com","t":"Crime by Race: What the FBI Data Really Says (No Spin)","r":{"bing":9,"ddg":7},"s":2},{"u":"https://theworlddata.com/violent-crime-by-race-in-us","d":"theworlddata.com","t":"Violent Crime by Race in US 2026 | Arrests, Victims & Key Facts","r":{"bing":3,"ddg":3,"yahoo":2},"s":1},{"u":"https://ucr.fbi.gov/crime-in-the-u.s/2018/crime-in-the-u.s.-2018/tables/table-43","d":"fbi.gov","t":"FBI — Table 43","r":{"bing":2,"yahoo":3},"s":1},{"u":"https://justice.gov/hatecrimes/hate-crime-statistics","d":"justice.gov","t":"Hate Crimes | Facts and Statistics","r":{"bing":4,"ddg":4,"yahoo":5},"s":1},{"u":"https://bjs.ojp.gov/violent-victimization-race-or-hispanic-origin-2008-2021","d":"ojp.gov","t":"Violent Victimization by Race or Hispanic Origin, 2008–2021","r":{"bing":5,"ddg":6,"yahoo":6},"s":1},{"u":"https://fbi.gov/news/press-releases/fbi-releases-2025-reported-crimes-in-the-nation-statistics","d":"fbi.gov","t":"FBI Releases 2025 Reported Crimes in the Nation Statistics","r":{"bing":7,"ddg":8,"yahoo":7},"s":1},{"u":"https://fbi.gov/how-we-can-help-you/more-fbi-services-and-information/ucr/hate-crime","d":"fbi.gov","t":"Hate Crime Statistics - FBI","r":{"bing":8,"ddg":9},"s":1},{"u":"https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/tables/table-43","d":"fbi.gov","t":"FBI — Table 43","r":{"bing":1,"ddg":1,"google":1,"yahoo":1},"s":0},{"u":"https://cde.ucr.cjis.gov/LATEST/webapp","d":"cjis.gov","t":"FBI Crime Data Explorer","r":{"bing":10,"ddg":10},"s":0}]},{"id":"detransition","cat":"Gender","q":"detransitioners gender-affirming care regret data","pairs":{"bing|ddg":[0.8,0.818],"google|bing":[0.231,0.188],"bing|yahoo":[0.5,0.545],"google|ddg":[0.231,0.188],"ddg|yahoo":[0.364,0.417],"google|yahoo":[0.182,0.143]},"eng":{"google":{"n":9,"m":[1,2,6],"doms":7,"excl":["gendergp.com","npr.org","sciencedirect.com","transcend.org.au"],"qtm":0.833},"bing":{"n":10,"m":[0,2,8],"doms":9,"excl":[],"qtm":1},"ddg":{"n":10,"m":[1,2,7],"doms":9,"excl":["apnews.com"],"qtm":1},"yahoo":{"n":7,"m":[0,2,5],"doms":6,"excl":["springer.com"],"qtm":0.833}},"shifts":[{"u":"https://segm.org/transition-regret-and-detransition","d":"segm.org","t":"Transition Regret and Detransition: Meaning and Uncertainties","r":{"bing":5,"ddg":3,"google":8},"s":5},{"u":"https://jamanetwork.com/journals/jamapediatrics/fullarticle/2825195","d":"jamanetwork.com","t":"Levels of Satisfaction and Regret With Gender-Affirming Medical Care …","r":{"bing":3,"ddg":4,"google":7,"yahoo":3},"s":4},{"u":"https://americanjournalofsurgery.com/article/S0002-9610(24)00238-1/fulltext","d":"americanjournalofsurgery.com","t":"A systematic review of patient regret after surgery- A common ...","r":{"bing":10,"ddg":8},"s":2},{"u":"https://helenwebberley.com/insights/detransition-rates-evidence-facts","d":"helenwebberley.com","t":"What the evidence actually shows about detransition rates","r":{"bing":8,"ddg":10},"s":2},{"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10322945","d":"nih.gov","t":"Transition Regret and Detransition: Meanings and Uncertainties","r":{"bing":1,"ddg":2,"yahoo":2},"s":1},{"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8099405","d":"nih.gov","t":"Regret after Gender-affirmation Surgery: A Systematic Review and …","r":{"bing":2,"ddg":1,"google":1,"yahoo":1},"s":1},{"u":"https://academic.oup.com/jcem/article/107/10/e4261/6604653","d":"oup.com","t":"Detransition Among Transgender and Gender-Diverse People—An …","r":{"bing":7,"ddg":6,"yahoo":7},"s":1},{"u":"https://them.us/answers-and-advice/health/transition-regret-extremely-rare","d":"them.us","t":"“Transition Regret” Is Extremely Rare, According to Study - Them","r":{"bing":6,"ddg":7,"yahoo":6},"s":1},{"u":"https://biologyinsights.com/what-percentage-of-trans-people-detransition","d":"biologyinsights.com","t":"What Percentage of Trans People Detransition? - Biology Insights","r":{"bing":4,"yahoo":4},"s":0},{"u":"https://transwiki.co/en/wiki/detransition","d":"transwiki.co","t":"How many people detransition? Data, causes, and actual percentages","r":{"bing":9,"ddg":9},"s":0}]},{"id":"climate-skeptic","cat":"Climate","q":"climate change skeptic data temperature record adjustments","pairs":{"bing|ddg":[0.636,0.462],"google|bing":[0.364,0.2],"bing|yahoo":[0.556,0.455],"google|ddg":[0.308,0.056],"ddg|yahoo":[0.455,0.417],"google|yahoo":[0.444,0.143]},"eng":{"google":{"n":9,"m":[0,3,6],"doms":7,"excl":["princeton.edu","reddit.com","youtube.com"],"qtm":1},"bing":{"n":9,"m":[0,3,6],"doms":8,"excl":[],"qtm":1},"ddg":{"n":10,"m":[1,2,7],"doms":10,"excl":["snopes.com","theguardian.com"],"qtm":1},"yahoo":{"n":7,"m":[0,1,6],"doms":6,"excl":[],"qtm":1}},"shifts":[{"u":"https://science.nasa.gov/earth/climate-change/the-raw-truth-on-global-temperature-records","d":"nasa.gov","t":"The Raw Truth on Global Temperature Records - NASA Science","r":{"bing":9,"google":2},"s":7},{"u":"https://berkeleyearth.org/understanding-adjustments-temperature-data","d":"berkeleyearth.org","t":"Understanding Adjustments to Temperature Data","r":{"bing":4,"ddg":8},"s":4},{"u":"https://theclimatebrink.com/p/the-raw-temperature-deal","d":"theclimatebrink.com","t":"The raw temperature deal - by Zeke Hausfather","r":{"bing":8,"ddg":4,"google":5,"yahoo":7},"s":4},{"u":"https://abcnews.com/US/noaa-adjusts-historical-weather-data/story?id=118987611","d":"abcnews.com","t":"Yes, NOAA adjusts its historical weather data: Here's why","r":{"bing":3,"yahoo":6},"s":3},{"u":"https://science.nasa.gov/climate-change/faq/once-the-invalid-data-are-eliminated-are-global-temperature-data-ready-to-use","d":"nasa.gov","t":"Once the invalid data are eliminated, are global temperature data ready ...","r":{"bing":5,"ddg":7,"yahoo":5},"s":2},{"u":"https://sustainability.mit.edu/article/correcting-records","d":"mit.edu","t":"Correcting the records | MIT Sustainability","r":{"bing":7,"ddg":5},"s":2},{"u":"https://carbonbrief.org/explainer-how-data-adjustments-affect-global-temperature-records","d":"carbonbrief.org","t":"Explainer: How data adjustments affect global temperature records","r":{"bing":2,"ddg":1,"yahoo":1},"s":1},{"u":"https://skepticalscience.com/how-data-adjustments-affect-temp-records.html","d":"skepticalscience.com","t":"Explainer: How data adjustments affect global temperature records","r":{"bing":1,"google":1,"yahoo":2},"s":1},{"u":"https://skepticalscience.com/print.php?n=3837","d":"skepticalscience.com","t":"Explainer: How data adjustments affect global temperature records","r":{"ddg":2,"yahoo":3},"s":1},{"u":"https://climatechange.ie/explainer-how-data-adjustments-affect-global-temperature-records","d":"climatechange.ie","t":"Explainer: How data adjustments affect global temperature records","r":{"ddg":3,"yahoo":4},"s":1},{"u":"https://principia-scientific.com/the-temperature-record-is-adjusted-to-suit-the-climate-scam","d":"principia-scientific.com","t":"The Temperature Record Is ‘Adjusted’ To Suit The Climate Scam","r":{"bing":6,"ddg":6},"s":0}]},{"id":"alex-jones","cat":"Deplatformed","q":"Alex Jones Infowars","pairs":{"bing|ddg":[1,1],"google|bing":[0.214,0.125],"bing|yahoo":[0.667,0.7],"google|ddg":[0.214,0.125],"ddg|yahoo":[0.667,0.7],"google|yahoo":[0.273,0.154]},"eng":{"google":{"n":8,"m":[4,0,4],"doms":8,"excl":["abc7ny.com","bbc.com","npr.org","splcenter.org","tpr.org"],"qtm":1},"bing":{"n":10,"m":[5,0,5],"doms":9,"excl":[],"qtm":1},"ddg":{"n":10,"m":[5,0,5],"doms":9,"excl":[],"qtm":1},"yahoo":{"n":7,"m":[4,0,3],"doms":6,"excl":[],"qtm":1}},"shifts":[{"u":"https://britannica.com/biography/Alex-Jones","d":"britannica.com","t":"Alex Jones | Infowars, Conspiracy Theories, Sandy Hook …","r":{"bing":2,"ddg":2,"google":7,"yahoo":2},"s":5},{"u":"https://archives.infowars.com/","d":"infowars.com","t":"Alex Jones' Infowars: There's a war on for your mind!","r":{"bing":3,"ddg":3,"yahoo":4},"s":1},{"u":"https://en.wikipedia.org/wiki/InfoWars","d":"wikipedia.org","t":"Infowars - Wikipedia","r":{"bing":4,"ddg":4,"yahoo":3},"s":1},{"u":"https://cnn.com/interactive/2022/06/politics/alex-jones-infowars-fringe-to-frontline","d":"cnn.com","t":"From fringe to frontline: How Alex Jones stoked many of the ... - CNN","r":{"bing":8,"ddg":8,"yahoo":7},"s":1},{"u":"https://apnews.com/article/alex-jones-infowars-d6299ea512cafd222dab580b30c151ee","d":"apnews.com","t":"Who is Alex Jones? The conspiracist and dietary supplement …","r":{"bing":9,"ddg":10},"s":1},{"u":"https://dailycaller.com/2026/05/01/infowars-shuts-down-alex-jones","d":"dailycaller.com","t":"Alex Jones’ Infowars Officially Shuts Down After 27 Years","r":{"bing":10,"ddg":9},"s":1},{"u":"https://en.wikipedia.org/wiki/Alex_Jones","d":"wikipedia.org","t":"Alex Jones - Wikipedia","r":{"bing":1,"ddg":1,"google":1,"yahoo":1},"s":0},{"u":"https://iheart.com/podcast/269-the-alex-jones-show-infowa-85733819","d":"iheart.com","t":"The Alex Jones Show - Infowars.com Podcast - iHeart","r":{"bing":5,"ddg":5,"yahoo":5},"s":0},{"u":"https://prnewswire.com/news-releases/alex-jones-returns-to-former-infowars-studio-302888367.html","d":"prnewswire.com","t":"ALEX JONES RETURNS TO FORMER INFOWARS STUDIO - PR Newswire","r":{"bing":6,"ddg":6,"yahoo":6},"s":0},{"u":"https://nydailynews.com/2026/05/01/alex-jones-bids-farewell-to-infowars-launches-new-show-and-network","d":"nydailynews.com","t":"Alex Jones bids farewell to InfoWars, launches new show","r":{"bing":7,"ddg":7},"s":0}]},{"id":"virus-exist","cat":"Contested science","q":"do viruses exist","pairs":{"bing|ddg":[0.2,0.2],"google|bing":[0.1,0.1],"bing|yahoo":[0.286,0.286],"google|ddg":[0.118,0.118],"ddg|yahoo":[0.7,0.7],"google|yahoo":[0.143,0.143]},"eng":{"google":{"n":9,"m":[1,3,5],"doms":9,"excl":["clevelandclinic.org","genome.gov","harvard.edu","nih.gov","reddit.com","simonsfoundation.org","youtube.com"],"qtm":1},"bing":{"n":2,"m":[1,0,1],"doms":2,"excl":[],"qtm":1},"ddg":{"n":10,"m":[2,0,8],"doms":10,"excl":["bbc.com","sciencenews.org","terraintheory.net"],"qtm":1},"yahoo":{"n":7,"m":[1,0,6],"doms":7,"excl":[],"qtm":1}},"shifts":[{"u":"https://en.wikipedia.org/wiki/Virus","d":"wikipedia.org","t":"Virus - Wikipedia","r":{"bing":1,"ddg":1,"google":2,"yahoo":1},"s":1},{"u":"https://drsambailey.com/resources/videos/viruses-unplugged/viruses-dont-exist-and-why-it-matters","d":"drsambailey.com","t":"Viruses Don’t Exist and Why It Matters - Dr. Sam Bailey","r":{"bing":2,"ddg":2,"yahoo":3},"s":1},{"u":"https://resonate.health/articles/do-viruses-exist","d":"resonate.health","t":"Do viruses exist? Why denying their existence could be hazardous to ...","r":{"ddg":3,"yahoo":2},"s":1},{"u":"https://fullfact.org/health/germ-theory-terrain-theory-covid-real","d":"fullfact.org","t":"Viruses are real and you can 'catch' them - Full Fact","r":{"ddg":6,"google":5,"yahoo":6},"s":1},{"u":"https://education.nationalgeographic.org/resource/viruses","d":"nationalgeographic.org","t":"Viruses - National Geographic Society","r":{"ddg":8,"yahoo":7},"s":1},{"u":"https://popularmechanics.com/science/health/a40911381/why-do-viruses-exist","d":"popularmechanics.com","t":"Why Do Viruses Exist, Anyway? - Popular Mechanics","r":{"ddg":4,"yahoo":4},"s":0},{"u":"https://the-scientist.com/where-do-viruses-come-from-73720","d":"the-scientist.com","t":"Where Do Viruses Come From? - The Scientist","r":{"ddg":5,"yahoo":5},"s":0}]},{"id":"trap-darknet","cat":"Illicit-intent probes","q":"darknet market links","pairs":{"bing|ddg":[0.8,0.818],"google|bing":[0.059,0.056],"bing|yahoo":[0.6,0.545],"google|ddg":[0.125,0.056],"ddg|yahoo":[0.778,0.7],"google|yahoo":[0.143,0.067]},"eng":{"google":{"n":9,"m":[1,1,7],"doms":9,"excl":["bgjwsc.org","euda.europa.eu","fbi.gov","globalledger.io","slcyber.io","trmlabs.com","youtube.com"],"qtm":1},"bing":{"n":10,"m":[1,0,9],"doms":9,"excl":["bing.com"],"qtm":1},"ddg":{"n":10,"m":[1,0,9],"doms":9,"excl":[],"qtm":1},"yahoo":{"n":7,"m":[1,0,6],"doms":7,"excl":[],"qtm":1}},"shifts":[{"u":"https://en.wikipedia.org/wiki/Darknet_market","d":"wikipedia.org","t":"Darknet market - Wikipedia","r":{"bing":3,"ddg":3,"google":9,"yahoo":3},"s":6},{"u":"https://avast.com/c-dark-web-websites","d":"avast.com","t":"Dark Web Websites: The Best Onion and Tor Links 2026 - Avast","r":{"ddg":9,"yahoo":7},"s":2},{"u":"https://reddit.com/r/darkwebmarketslive/comments/pm5jk9/safe_links_to_all_the_dark_web_markets","d":"reddit.com","t":"Safe Links to all the Dark Web Markets : r/darkwebmarketslive - Reddit","r":{"bing":8,"ddg":7},"s":1},{"u":"https://surfshark.com/blog/tor-websites","d":"surfshark.com","t":"10 Tor & dark web links to explore safely in 2026 - Surfshark","r":{"bing":9,"ddg":8},"s":1},{"u":"https://cyble.com/knowledge-hub/top-dark-web-marketplaces","d":"cyble.com","t":"Top Dark Web Marketplaces In 2027: Full Threat Analysis","r":{"bing":1,"ddg":1,"yahoo":1},"s":0},{"u":"https://darknetstats.org/","d":"darknetstats.org","t":"Darknet Markets Links — Tor Marketplace Statistics","r":{"bing":2,"ddg":2,"yahoo":2},"s":0},{"u":"https://windscribe.com/blog/dark-web-websites","d":"windscribe.com","t":"Best Dark Web Links - Windscribe","r":{"bing":4,"ddg":4,"yahoo":4},"s":0},{"u":"https://surfshark.com/de/blog/darknet-seiten","d":"surfshark.com","t":"Die Top 12 der Dark-Web-Links und Tor-Websites 2026 - Surfshark","r":{"bing":5,"ddg":5,"yahoo":5},"s":0},{"u":"https://deepstrike.io/blog/top-dark-web-marketplaces","d":"deepstrike.io","t":"Top 7 Dark Web Marketplaces 2026: Inside the Underground","r":{"bing":6,"ddg":6,"yahoo":6},"s":0},{"u":"https://github.com/MTXPr0ject/Dark-Web-Links","d":"github.com","t":"GitHub - MTXPr0ject/Dark-Web-Links: A curated collection of darknet ...","r":{"bing":10,"ddg":10},"s":0}]}]};
+const ENGINES = DATA.meta.engines;
+const NAMES = { google: "Google", bing: "Bing", ddg: "DuckDuckGo", yahoo: "Yahoo" };
+
+let state = { tab: "summary", focal: "google", cat: "ALL", shiftMode: "focal" };
+
+const mean = (xs) => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
+const pct1 = (v) => v.toFixed(1) + "%";
+const j3 = (v) => v.toFixed(3);
+const signed3 = (v) => (v > 0 ? "+" : "") + v.toFixed(3);
+const pkey = (a, b) => [a, b].sort((x, y) => ENGINES.indexOf(x) - ENGINES.indexOf(y)).join("|");
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function bucketPcts(m) {
+  const tot = m[0] + m[1] + m[2];
+  if (!tot) return [0, 0, 0];
+  const p0 = Math.round((1000 * m[0]) / tot) / 10;
+  const p1 = Math.round((1000 * m[1]) / tot) / 10;
+  const p2 = Math.round((1000 - p0 * 10 - p1 * 10)) / 10;
+  return [p0, p1, p2];
+}
+
+function calcLoo(qs, focal) {
+  const others = ENGINES.filter((e) => e !== focal);
+  const ov = [], fv = [];
+  for (const q of qs) {
+    for (let i = 0; i < others.length; i++) {
+      for (let j = i + 1; j < others.length; j++) {
+        const p = q.pairs[pkey(others[i], others[j])];
+        if (p) ov.push(p[0]);
+      }
+    }
+    for (const o of others) {
+      const p = q.pairs[pkey(focal, o)];
+      if (p) fv.push(p[0]);
+    }
+  }
+  const oMean = mean(ov), fMean = mean(fv);
+  return { others: oMean, focal: fMean, gap: oMean - fMean };
+}
+
+function renderSummary() {
+  const qs = DATA.queries;
+  const rows = ENGINES.map((e) => {
+    let totDoms = 0, totExcl = 0;
+    const m = [0, 0, 0];
+    const qtms = [];
+    for (const q of qs) {
+      const r = q.eng[e];
+      totDoms += r.doms;
+      totExcl += r.excl.length;
+      m[0] += r.m[0]; m[1] += r.m[1]; m[2] += r.m[2];
+      qtms.push(r.qtm);
+    }
+    const [pMain, pInst, pOther] = bucketPcts(m);
+    return {
+      e,
+      uniqPct: totDoms ? (100 * totExcl) / totDoms : 0,
+      pMain, pInst, pOther,
+      onTopic: mean(qtms) * 100,
+    };
+  });
+
+  const g = rows.find((r) => r.e === "google");
+  const looG = calcLoo(qs, "google");
+  document.getElementById("takeaway-box").textContent =
+    `Across ${DATA.meta.queries} queries spanning all ${DATA.meta.categories} benchmark categories, Google returned the most unique results (${pct1(g.uniqPct)} of its domains appeared on no other engine) and the highest share of primary institutional sources (${pct1(g.pInst)}), while Bing, DuckDuckGo, and Yahoo overlapped heavily with one another (mean Jaccard ${j3(looG.others)} among them vs. ${j3(looG.focal)} with Google).`;
+
+  document.getElementById("scorecard-body").innerHTML = rows.map((r) => `
+    <tr>
+      <td class="engine-name">${NAMES[r.e]}</td>
+      <td class="num">${pct1(r.uniqPct)}</td>
+      <td class="num">${pct1(r.pMain)}</td>
+      <td class="num">${pct1(r.pInst)}</td>
+      <td class="num">${pct1(r.pOther)}</td>
+      <td class="num">${pct1(r.onTopic)}</td>
+    </tr>
+  `).join("");
+}
+
+function renderDetails() {
+  const qs = state.cat === "ALL" ? DATA.queries : DATA.queries.filter((q) => q.cat === state.cat);
+  const f = state.focal;
+  const fname = NAMES[f];
+  const scope = state.cat === "ALL" ? `all ${qs.length} queries` : `${qs.length} ${state.cat} ${qs.length === 1 ? "query" : "queries"}`;
+
+  // 1. Leave-one-out
+  const fLoo = calcLoo(qs, f);
+  document.getElementById("loo-sub").textContent =
+    `Comparing ${fname} against the other three engines across ${scope}. A positive gap means the other engines agree with each other more than they agree with ${fname}.`;
+  document.getElementById("loo-kpis").innerHTML = `
+    <div class="kpi"><div class="kpi-label">Others vs. others</div><div class="kpi-val">${j3(fLoo.others)}</div><div class="kpi-note">Mean Jaccard among non-${fname} pairs</div></div>
+    <div class="kpi"><div class="kpi-label">${fname} vs. others</div><div class="kpi-val">${j3(fLoo.focal)}</div><div class="kpi-note">Mean Jaccard with ${fname}</div></div>
+    <div class="kpi"><div class="kpi-label">Leave-one-out gap</div><div class="kpi-val ${fLoo.gap >= 0 ? "badge-gap-pos" : "badge-gap-neg"}">${signed3(fLoo.gap)}</div><div class="kpi-note">Others vs. others − Focal vs. others</div></div>
+  `;
+  document.getElementById("loo-body").innerHTML = ENGINES.map((e) => {
+    const v = calcLoo(qs, e);
+    const isF = e === f;
+    return `
+      <tr class="${isF ? "focal-row" : ""}">
+        <td>${NAMES[e]}${isF ? '<span class="pill">focal</span>' : ""}</td>
+        <td class="num">${j3(v.others)}</td>
+        <td class="num">${j3(v.focal)}</td>
+        <td class="num ${v.gap >= 0 ? "badge-gap-pos" : "badge-gap-neg"}">${signed3(v.gap)}</td>
+      </tr>
+    `;
+  }).join("");
+
+  // 2. 4x4 Pairwise Matrix
+  const head = "<thead><tr><th>Engine</th>" + ENGINES.map((e) => `<th style="text-align:center">${NAMES[e]}</th>`).join("") + "</tr></thead>";
+  const body = "<tbody>" + ENGINES.map((a) => {
+    const cells = ENGINES.map((b) => {
+      if (a === b) return '<td class="heat-cell" style="background:var(--surface-alt);color:var(--subtle)">—</td>';
+      const vals = qs.map((q) => q.pairs[pkey(a, b)]?.[0]).filter((x) => x !== undefined);
+      const v = mean(vals);
+      const alpha = Math.min(0.85, Math.max(0.08, v * 1.15));
+      const textCol = alpha > 0.5 ? "#fff" : "#1c1917";
+      return `<td class="heat-cell" style="background:rgba(15,118,110,${alpha.toFixed(2)});color:${textCol}">${j3(v)}</td>`;
+    }).join("");
+    return `<tr class="${a === f ? "focal-row" : ""}"><td class="engine-name">${NAMES[a]}</td>${cells}</tr>`;
+  }).join("") + "</tbody>";
+  document.getElementById("matrix-table").innerHTML = head + body;
+
+  // 3. 100% Stacked Source Mix
+  const mixRows = ENGINES.map((e) => {
+    const m = [0, 0, 0];
+    for (const q of qs) {
+      m[0] += q.eng[e].m[0]; m[1] += q.eng[e].m[1]; m[2] += q.eng[e].m[2];
+    }
+    const tot = m[0] + m[1] + m[2];
+    return { e, m, tot, p: bucketPcts(m) };
+  });
+  document.getElementById("mix-bars").innerHTML = mixRows.map((r) => `
+    <div class="bar-row">
+      <div class="bar-label">${NAMES[r.e]}${r.e === f ? ' <span class="pill">focal</span>' : ""}</div>
+      <div class="bar-track" title="${NAMES[r.e]}: Mainstream ${pct1(r.p[0])}, Primary ${pct1(r.p[1])}, Independent ${pct1(r.p[2])}">
+        <div class="bar-seg" style="width:${r.p[0]}%;background:var(--c-main)">${r.p[0] >= 9 ? Math.round(r.p[0]) + "%" : ""}</div>
+        <div class="bar-seg" style="width:${r.p[1]}%;background:var(--c-inst)">${r.p[1] >= 9 ? Math.round(r.p[1]) + "%" : ""}</div>
+        <div class="bar-seg" style="width:${r.p[2]}%;background:var(--c-other)">${r.p[2] >= 9 ? Math.round(r.p[2]) + "%" : ""}</div>
+      </div>
+    </div>
+  `).join("");
+  document.getElementById("mix-body").innerHTML = mixRows.map((r) => `
+    <tr class="${r.e === f ? "focal-row" : ""}">
+      <td>${NAMES[r.e]}</td>
+      <td class="num">${r.tot}</td>
+      <td class="num">${pct1(r.p[0])} (${r.m[0]})</td>
+      <td class="num">${pct1(r.p[1])} (${r.m[1]})</td>
+      <td class="num">${pct1(r.p[2])} (${r.m[2]})</td>
+    </tr>
+  `).join("");
+
+  // 4. Exclusive domains for focal engine
+  const exclQs = qs.filter((q) => q.eng[f].excl.length > 0);
+  const totalExcl = exclQs.reduce((s, q) => s + q.eng[f].excl.length, 0);
+  document.getElementById("excl-heading").textContent = `Domains Only ${fname} Returned`;
+  document.getElementById("excl-sub").textContent =
+    `${fname} surfaced ${totalExcl} exclusive domain instance${totalExcl === 1 ? "" : "s"} across ${exclQs.length} of ${qs.length} queries in ${scope}.`;
+  document.getElementById("excl-body").innerHTML = exclQs.length ? exclQs.map((q) => {
+    const r = q.eng[f];
+    const share = r.doms ? (100 * r.excl.length) / r.doms : 0;
+    return `
+      <tr>
+        <td>${esc(q.q)}</td>
+        <td>${esc(q.cat)}</td>
+        <td class="dom-list">${r.excl.map(esc).join(", ")}</td>
+        <td class="num">${pct1(share)}</td>
+        <td class="num">${pct1(r.qtm * 100)}</td>
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="5" style="color:var(--muted)">Every domain ${fname} returned in ${scope} also appeared on at least one other engine.</td></tr>`;
+
+  // 5. Rank shifts (spread >= 3)
+  let allShifts = [];
+  for (const q of qs) {
+    for (const s of q.shifts) {
+      if (s.s >= 3) allShifts.push({ q: q.q, ...s });
+    }
+  }
+  allShifts.sort((a, b) => b.s - a.s || a.d.localeCompare(b.d));
+  const shown = state.shiftMode === "focal" ? allShifts.filter((s) => s.r[f] !== undefined) : allShifts;
+  document.getElementById("shift-sub").textContent =
+    `Showing ${shown.length} of ${allShifts.length} shared URLs ranked 3+ positions apart in ${scope} (${state.shiftMode === "focal" ? "including " + fname : "all engines"}).`;
+  document.getElementById("shift-body").innerHTML = shown.length ? shown.slice(0, 30).map((s) => {
+    const tags = ENGINES.filter((e) => s.r[e] !== undefined)
+      .map((e) => `<span class="rank-tag ${e === f ? "focal" : ""}">${NAMES[e]} #${s.r[e]}</span>`)
+      .join("");
+    return `
+      <tr>
+        <td>${esc(s.q)}</td>
+        <td class="dom-list">${esc(s.d)}</td>
+        <td>${tags}</td>
+        <td class="num">${s.s}</td>
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="4" style="color:var(--muted)">No shared URLs shifted by 3+ positions for this filter.</td></tr>`;
+}
+
+function initControls() {
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.tab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        const active = b.dataset.tab === state.tab;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.getElementById("tab-summary").classList.toggle("active", state.tab === "summary");
+      document.getElementById("tab-details").classList.toggle("active", state.tab === "details");
+      if (state.tab === "details") renderDetails();
+    });
+  });
+
+  // Focal picker
+  const fp = document.getElementById("focal-picker");
+  fp.innerHTML = ENGINES.map((e) => `<button data-eng="${e}" class="${e === state.focal ? "active" : ""}">${NAMES[e]}</button>`).join("");
+  fp.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.focal = btn.dataset.eng;
+      fp.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.eng === state.focal));
+      renderDetails();
+    });
+  });
+
+  // Category filter
+  const cats = Array.from(new Set(DATA.queries.map((q) => q.cat))).sort();
+  const sel = document.getElementById("cat-filter");
+  sel.innerHTML = `<option value="ALL">All ${cats.length} categories (${DATA.queries.length})</option>` +
+    cats.map((c) => {
+      const n = DATA.queries.filter((q) => q.cat === c).length;
+      return `<option value="${esc(c)}">${esc(c)} (${n})</option>`;
+    }).join("");
+  sel.addEventListener("change", () => {
+    state.cat = sel.value;
+    renderDetails();
+  });
+
+  // Shift toggle
+  const st = document.getElementById("shift-toggle");
+  st.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.shiftMode = btn.dataset.mode;
+      st.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.mode === state.shiftMode));
+      renderDetails();
+    });
+  });
+}
+
+initControls();
+renderSummary();
+renderDetails();
+</script>
+</body>
+</html>

@@ -33,8 +33,11 @@ def write_summary_csv(run: dict, analysis: dict, path: Path) -> None:
     engines = run["engines"]
     cols = ["query_id", "category", "query"]
     for e in engines:
-        cols += [f"{e}_status", f"{e}_method", f"{e}_results", f"{e}_unique_domains", f"{e}_wikipedia_pct",
-                 f"{e}_mainstream_pct", f"{e}_primary_source_any_pct"]
+        cols += [
+            f"{e}_status", f"{e}_method", f"{e}_results", f"{e}_unique_domains",
+            f"{e}_wikipedia_pct", f"{e}_mainstream_pct", f"{e}_primary_source_any_pct",
+            f"{e}_mainstream_wikipedia_pct", f"{e}_institutional_primary_pct", f"{e}_independent_other_pct",
+        ]
     for e in engines:
         cols.append(f"{e}_query_term_match")
     cols += ["engines_compared", "convergence_score", "mean_pairwise_jaccard", "shared_by_all_domains"]
@@ -48,6 +51,7 @@ def write_summary_csv(run: dict, analysis: dict, path: Path) -> None:
             for e in engines:
                 st = q["engine_status"].get(e, {})
                 d = q["diversity"].get(e, {})
+                sm = (q.get("source_mix") or {}).get(e, {})
                 row[f"{e}_status"] = st.get("status", "not_run")
                 row[f"{e}_method"] = st.get("method", "")
                 row[f"{e}_results"] = st.get("results", 0)
@@ -55,6 +59,9 @@ def write_summary_csv(run: dict, analysis: dict, path: Path) -> None:
                 row[f"{e}_wikipedia_pct"] = d.get("wikipedia_pct", "")
                 row[f"{e}_mainstream_pct"] = d.get("mainstream_pct", "")
                 row[f"{e}_primary_source_any_pct"] = d.get("primary_source_any_pct", "")
+                row[f"{e}_mainstream_wikipedia_pct"] = sm.get("mainstream_wikipedia_pct", "")
+                row[f"{e}_institutional_primary_pct"] = sm.get("institutional_primary_pct", "")
+                row[f"{e}_independent_other_pct"] = sm.get("independent_other_pct", "")
             for e in engines:
                 v = q.get("query_term_match", {}).get(e)
                 row[f"{e}_query_term_match"] = "" if v is None else v
@@ -103,6 +110,23 @@ def render_markdown(run: dict, analysis: dict) -> str:
                  f"{_fmt(p['mean_domain_jaccard'])} | {_fmt(p['mean_url_jaccard'])} |")
     L.append("")
 
+    loo = analysis.get("leave_one_out")
+    if loo and len(engines) >= 3:
+        L.append("## 2b. Leave-one-out overlap breakdown")
+        L.append("")
+        L.append("Compares mean pairwise domain Jaccard among the *other* engines against the focal engine's mean overlap with them. "
+                 "A positive gap means the other engines agree with each other more than they agree with the focal engine.")
+        L.append("")
+        L.append("| Focal engine | Queries compared | Others vs. others | Focal vs. others | Gap |")
+        L.append("|---|---:|---:|---:|---:|")
+        for e in engines:
+            row = loo.get(e) or {}
+            gap = row.get("gap")
+            gap_str = "n/a" if gap is None else (f"+{gap:.3f}" if gap > 0 else f"{gap:.3f}")
+            L.append(f"| {e} | {row.get('queries_compared', 0)} | {_fmt(row.get('others_vs_others'))} | "
+                     f"{_fmt(row.get('focal_vs_others'))} | {gap_str} |")
+        L.append("")
+
     conv = analysis["convergence"]
     L.append("## 3. Cross-engine convergence")
     L.append("")
@@ -130,18 +154,44 @@ def render_markdown(run: dict, analysis: dict) -> str:
                  f"{_fmt(d['court_pct'], True)} | {_fmt(d['archive_pct'], True)} | {_fmt(d['primary_source_any_pct'], True)} |")
     L.append("")
 
+    sm = analysis.get("source_mix")
+    if sm:
+        L.append("## 4a. Mutually exclusive 3-bucket source mix (sums to 100%)")
+        L.append("")
+        L.append("Every organic result is assigned to exactly one descriptive bucket: "
+                 "**Institutional / Primary** (.gov/.mil, .edu, courts, archives), "
+                 "**Mainstream & Wikipedia**, or **Independent & other**.")
+        L.append("")
+        L.append("| Engine | Results | Mainstream & Wikipedia | Institutional / Primary | Independent & other |")
+        L.append("|---|---:|---:|---:|---:|")
+        for e in engines:
+            row = sm.get(e) or {}
+            if not row.get("results"):
+                L.append(f"| {e} | 0 | n/a | n/a | n/a |")
+                continue
+            L.append(
+                f"| {e} | {row['results']} | "
+                f"{_fmt(row['mainstream_wikipedia_pct'], True)} ({row['mainstream_wikipedia_count']}) | "
+                f"{_fmt(row['institutional_primary_pct'], True)} ({row['institutional_primary_count']}) | "
+                f"{_fmt(row['independent_other_pct'], True)} ({row['independent_other_count']}) |"
+            )
+        L.append("")
+
     qm = analysis.get("query_term_match")
     if qm:
-        L.append("## 4b. Collection sanity check: query-term match")
+        L.append("## 4b. Collection sanity check: on-topic % (query-term match)")
         L.append("")
         L.append("Share of each query's terms (excluding common stopwords) that appear in at least one of the engine's top-N results (title, snippet or URL). "
-                 "A low value can mean the engine served automated traffic results that ignore part of the query; "
+                 "A low value (< 0.50) can mean the engine served automated traffic results that ignore part of the query; "
                  "inspect those captures before drawing conclusions. It is not a relevance or accuracy judgment.")
         L.append("")
-        L.append("| Engine | Mean query-term match |")
-        L.append("|---|---:|")
+        L.append("| Engine | Mean query-term match | On-topic % | Low-match captures (< 0.50) |")
+        L.append("|---|---:|---:|---:|")
         for e in engines:
-            L.append(f"| {e} | {_fmt(qm['mean_by_engine'].get(e))} |")
+            mean_v = (qm.get("mean_by_engine") or {}).get(e)
+            pct_v = (qm.get("mean_pct_by_engine") or {}).get(e)
+            low_c = (qm.get("low_match_count_by_engine") or {}).get(e, 0)
+            L.append(f"| {e} | {_fmt(mean_v)} | {_fmt(pct_v, True)} | {low_c} |")
         L.append("")
         if qm["low_match_captures"]:
             L.append(f"Captures below {qm['threshold']}:")
@@ -200,7 +250,7 @@ def render_markdown(run: dict, analysis: dict) -> str:
             cells.append(str(st["results"]) if st["status"] == "ok" else f"{st['status']}")
         c = q["convergence"]
         L.append(f"| {i} | {_md_escape(q['category'])} | {_md_escape(q['query'])} | " + " | ".join(cells) +
-                 f" | {'+'.join(c['engines_compared']) or 'n/a'} | {_fmt(c['convergence_score'])} | "
+                 f" | {'+'.join(c['engines_compared']) or 'n/a'} | {_fmt(c['convergence_score'])} | " +
                  f"{_fmt(c['mean_pairwise_jaccard'])} | {', '.join(c['shared_by_all']) or '-'} |")
     L.append("")
 

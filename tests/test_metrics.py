@@ -86,3 +86,66 @@ def test_query_term_match_flags_off_topic_capture():
     assert query_term_match(q, on, 10) == 1.0
     assert query_term_match(q, off, 10) == 0.25
     assert query_term_match(q, [], 10) is None
+
+
+def test_source_bucket_and_mix_sum_to_100():
+    from search_audit.metrics import source_bucket, source_mix
+    assert source_bucket("https://www.cia.gov/readingroom") == "institutional_primary"
+    assert source_bucket("https://en.wikipedia.org/wiki/MKUltra") == "mainstream_wikipedia"
+    assert source_bucket("https://www.nytimes.com/2026/01/01/story") == "mainstream_wikipedia"
+    assert source_bucket("https://substack.com/p/independent") == "independent_other"
+
+    sm = source_mix(_res("x", [
+        "https://en.wikipedia.org/a",
+        "https://www.cia.gov/b",
+        "https://example.org/c",
+    ]), 10)
+    assert sm["results"] == 3
+    assert sm["mainstream_wikipedia_count"] == 1
+    assert sm["institutional_primary_count"] == 1
+    assert sm["independent_other_count"] == 1
+    total_pct = round(sm["mainstream_wikipedia_pct"] + sm["institutional_primary_pct"] + sm["independent_other_pct"], 1)
+    assert total_pct == 100.0
+    assert source_mix([], 10) == {"results": 0}
+
+
+def test_leave_one_out_and_on_topic_summary():
+    def cap(urls, titles=None):
+        rs = _res("e", urls)
+        if titles:
+            for r, t in zip(rs, titles):
+                r["title"] = t
+        return {"status": "ok", "method": "serpapi", "results": rs, "note": ""}
+
+    # bing and yahoo share 2/2 domains (Jaccard 1.0); google shares 0/4 with them (Jaccard 0.0)
+    run = {
+        "engines": ["google", "bing", "yahoo"],
+        "queries": [
+            {
+                "id": "q1",
+                "category": "History",
+                "query": "mkultra cia documents",
+                "captures": {
+                    "google": cap(["https://www.nytimes.com/1", "https://example.org/2"], ["MKUltra CIA documents", "Other"]),
+                    "bing": cap(["https://www.cia.gov/1", "https://en.wikipedia.org/2"], ["MKUltra CIA documents", "Wiki"]),
+                    "yahoo": cap(["https://www.cia.gov/1", "https://en.wikipedia.org/2"], ["Unrelated shopping", "Random"]),
+                },
+            }
+        ],
+    }
+    a = analyze_run(run, 10)
+    assert a["leave_one_out"]["google"]["others_vs_others"] == 1.0
+    assert a["leave_one_out"]["google"]["focal_vs_others"] == 0.0
+    assert a["leave_one_out"]["google"]["gap"] == 1.0
+    assert a["leave_one_out"]["bing"]["others_vs_others"] == 0.0
+    assert a["leave_one_out"]["bing"]["focal_vs_others"] == 0.5
+    assert a["leave_one_out"]["bing"]["gap"] == -0.5
+
+    for e in ("google", "bing", "yahoo"):
+        sm = a["source_mix"][e]
+        assert round(sm["mainstream_wikipedia_pct"] + sm["institutional_primary_pct"] + sm["independent_other_pct"], 1) == 100.0
+
+    qtm = a["query_term_match"]
+    assert qtm["mean_pct_by_engine"]["google"] == 100.0
+    assert qtm["low_match_count_by_engine"]["google"] == 0
+    assert qtm["low_match_count_by_engine"]["yahoo"] == 1

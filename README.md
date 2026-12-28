@@ -4,6 +4,8 @@
 
 # Toto — Cross-Engine Search Audit Tool
 
+**Live interactive showcase:** [wynelan.github.io/toto](https://wynelan.github.io/toto/)
+
 **Toto** is an open-source command-line tool that collects the top organic results for the same
 queries from several search engines (**Google, Bing, DuckDuckGo, Yahoo, Brave**) and measures
 **where the engines agree, differ, and which sources dominate**.
@@ -11,11 +13,12 @@ queries from several search engines (**Google, Bing, DuckDuckGo, Yahoo, Brave**)
 It answers descriptive questions such as:
 
 - How much do engines overlap in the domains and URLs they show in the top 10?
+- How much more do the *other* engines agree with each other than with a focal engine (leave-one-out overlap)?
 - How often do *all* compared engines return the same domains?
 - Which domains does one engine surface in its top results that the other engines do not?
 - When two or more engines return the same URL, how far apart are its ranks?
-- How concentrated are results on a few domains (e.g. Wikipedia, large mainstream publishers)?
-- How often do primary-source domains (.gov/.mil, .edu, court and archive sites) appear?
+- How do results split across a mutually exclusive 3-bucket source mix (Mainstream & Wikipedia, Institutional / Primary, Independent & other)?
+- How often do top results actually match the query's terms (on-topic % collection sanity check)?
 - How often does each engine block, rate-limit or fail automated collection?
 
 The metrics describe agreement and composition. They do **not** judge whether any result
@@ -101,6 +104,11 @@ fragments, tracking parameters and trailing slashes removed, and http/https trea
 
 - **Pairwise overlap** – Jaccard similarity `|A ∩ B| / |A ∪ B|` between each pair of
   engines, on registrable domains and on exact normalized URLs.
+- **Leave-one-out overlap** – for each focal engine, compares the mean pairwise domain
+  Jaccard among the *other* engines (`Others vs. others`) against the focal engine's mean
+  overlap with them (`Focal vs. others`), and reports the `Gap`
+  (`Others vs. others − Focal vs. others`). A positive gap indicates the other engines
+  agree with one another more than they agree with the focal engine (report section 2b).
 - **Cross-engine convergence score** – for a query, the share of domains returned by
   *every* compared engine: `|intersection of all engines| / |union of all engines|`.
   Also reported: mean pairwise Jaccard and the domains shared by all engines.
@@ -114,16 +122,21 @@ fragments, tracking parameters and trailing slashes removed, and http/https trea
   (highest rank minus lowest rank). Reported across the run as the number of shared URL
   instances, mean and maximum spread, the count and share shifted by 3 or more positions,
   and a table of the largest spreads (report section 5c).
+- **Mutually exclusive 3-bucket source mix (sums to 100%)** – assigns every organic result
+  to exactly one descriptive bucket: **Institutional / Primary** (`.gov`/`.mil`, `.edu`,
+  courts, archives), **Mainstream & Wikipedia** (`MAINSTREAM_DOMAINS` in `metrics.py` plus
+  `wikipedia.org`), or **Independent & other** (all remaining domains) (report section 4a).
 - **Diversity and concentration** – unique domains, unique-domain ratio, top-domain share,
-  and the share of results from Wikipedia, a documented list of large mainstream/reference
-  publishers (`MAINSTREAM_DOMAINS` in `metrics.py`), `.gov`/`.mil`, `.edu`, court sites and
-  archive sites.
+  and per-label shares for Wikipedia, mainstream publishers, `.gov`/`.mil`, `.edu`, court
+  sites and archive sites.
+- **On-topic % / Query-term match (collection sanity check)** – mean share of a query's
+  non-stopword terms that appear in at least one top-N result (reported as both 0–1 score
+  and on-topic %), plus the count of low-match captures (`< 0.50`). A low value can mean
+  an engine served automated traffic results that ignore part of the query; those captures
+  are listed for inspection (report section 4b).
 - **Coverage / block rate** – per engine: attempted, ok, empty, blocked/CAPTCHA/rate-limited,
   needs API key, error. Engines that did not return results are excluded from overlap math
   and shown with their status instead, so a block is never silently counted as disagreement.
-- **Query-term match (collection sanity check)** – share of a query's terms that appear in at
-  least one top-N result. A low value can mean an engine served automated traffic a page
-  whose results ignore part of the query; those captures are listed for inspection.
 
 Only organic web results are compared. Ads, knowledge panels, AI summaries/overviews and
 vertical results (news, video) are not included in v0.1.
@@ -135,21 +148,17 @@ when publishing findings, and repeat runs to separate stable differences from no
 
 | Engine | Preferred method | Fallback | Notes |
 |---|---|---|---|
-| Google | SerpApi via `SERPAPI_API_KEY` (or `SERPAPI_KEY`) | plain HTTP, then optional headless Chrome (DevTools Protocol) | Google commonly serves a JavaScript interstitial or an "unusual traffic" CAPTCHA to automated clients. |
-| Bing | SerpApi via `SERPAPI_API_KEY` (or `SERPAPI_KEY`) | public HTML page, or the legacy Bing Search API | The legacy Bing Search API (`BING_API_KEY`) was retired in August 2025; the key is tried only if set. Automated clients can receive normal-looking pages whose results ignore part of the query (see query-term match). |
-| DuckDuckGo | SerpApi via `SERPAPI_API_KEY` (or `SERPAPI_KEY`) | `html.duckduckgo.com` no-JavaScript endpoint | DuckDuckGo may show a "bots use DuckDuckGo too" challenge to automated clients. |
-| Yahoo | SerpApi via `SERPAPI_API_KEY` (or `SERPAPI_KEY`) | public Yahoo HTML results page | |
-| Brave | Official Brave Search API via `BRAVE_API_KEY` | SerpApi, then the public HTML page | The HTML page may return HTTP 429 and a CAPTCHA to automated clients. |
+| **DuckDuckGo** (`ddg`) | SerpApi (`SERPAPI_API_KEY`) | HTML endpoint (`html.duckduckgo.com`) | Works without a key on residential networks; cloud/datacenter IPs may be rate-limited. |
+| **Bing** (`bing`) | SerpApi (`SERPAPI_API_KEY`) | HTML (`bing.com/search`) | Unauthenticated HTML often returns a bot challenge or off-topic page from datacenter IPs (see `query_term_match`). |
+| **Google** (`google`) | SerpApi (`SERPAPI_API_KEY`) | Headless Chrome (`--no-headless` disables) | Unauthenticated Google frequently triggers CAPTCHAs from automated clients; SerpApi avoids this. |
+| **Yahoo** (`yahoo`) | SerpApi (`SERPAPI_API_KEY`) | – | Requires `SERPAPI_API_KEY`; recorded as `needs_api_key` when unset. |
+| **Brave** (`brave`) | Brave Search API (`BRAVE_API_KEY`) | SerpApi (`SERPAPI_API_KEY`) | Uses Brave's official API if `BRAVE_API_KEY` is set, else SerpApi; recorded as `needs_api_key` when neither is set. |
 
-Environment variables are read at run time; none are required to try the tool.
+**SerpApi adapter & caching.** When `SERPAPI_API_KEY` (or legacy `SERPAPI_KEY`) is set in
+the environment, Toto:
 
-### SerpApi adapter and disk cache
-
-When a SerpApi key is set, each supported engine is queried through SerpApi first, and the
-capture's `method` is recorded as `serpapi:<engine>`. Requests use US/English locale
-parameters. The adapter:
-
-- reads the key from the environment only, and never prints, logs, or writes it to disk;
+- sends engine-specific parameters (e.g. `p` for Yahoo, `kl=us-en` for DuckDuckGo,
+  `cc=US&mkt=en-US` for Bing, `hl=en&gl=us` for Google);
 - caches each raw SerpApi response on disk, keyed by engine, query and request parameters
   (never the key), so re-running the same engine/query loads the cached JSON with **zero**
   additional API requests. The default cache is `.serpapi_cache/` next to the output
@@ -167,16 +176,30 @@ request, the capture is recorded as `captcha`, `blocked` or `rate_limited` and r
 For reliable, repeatable multi-engine collection, use official or licensed APIs and follow
 each provider's terms of service.
 
-## Sample output
+## Sample output & live showcase
 
-[`sample-run/`](sample-run/) holds an 18-query subset of the bundled benchmark, collected on
-2026-12-17 from four engines (Google, Bing, DuckDuckGo and Yahoo) through the SerpApi adapter.
-All 72 engine/query captures succeeded (613 organic results in total, no blocks or rate limits).
-Across the 18 queries, the mean pairwise domain Jaccard was 0.391 and the mean convergence
-score (domains returned by all four engines divided by the union of domains) was 0.150;
-DuckDuckGo and Yahoo overlapped most (mean domain Jaccard 0.575) and Bing and Google least
-(0.241). `results.json` holds the captures and analysis, `summary.csv` one row per query, and
-`report.md` the side-by-side tables.
+Explore the interactive 27-query audit in your browser at **[wynelan.github.io/toto](https://wynelan.github.io/toto/)** (source in [`docs/index.html`](docs/index.html)).
+
+[`sample-run/`](sample-run/) holds a **27-query** subset spanning **all 17 categories** of the
+bundled benchmark, collected across four engines (Google, Bing, DuckDuckGo and Yahoo) through
+the SerpApi adapter. All 108 engine/query captures succeeded (926 organic results in total,
+0 blocks or rate limits):
+
+- **Overlap & leave-one-out:** Mean pairwise domain Jaccard was **0.411** and mean convergence
+  score (domains returned by all four engines / union of domains) was **0.157**. DuckDuckGo and
+  Yahoo overlapped most (**0.598**) and Bing and Google least (**0.231**). Leave-one-out gap was
+  **+0.300** for Google (`Others vs. others` 0.561 vs. `Focal vs. others` 0.261), versus
+  negative gaps for Bing (-0.055), Yahoo (-0.087), and DuckDuckGo (-0.157).
+- **3-bucket source mix:** Google surfaced the highest share of Institutional / Primary sources
+  (**37.9%**) and lowest Mainstream & Wikipedia (**16.4%**, Independent & other **45.7%**); Bing,
+  DuckDuckGo, and Yahoo clustered around 21.5%–22.4% Mainstream & Wikipedia, 25.0%–27.4%
+  Institutional / Primary, and 51.0%–53.0% Independent & other.
+- **On-topic % (query-term match):** DuckDuckGo **99.4%** (0 low-match), Google **97.7%**
+  (0 low-match), Yahoo **93.5%** (1 low-match), and Bing **83.8%** (5 low-match captures below
+  0.50).
+
+`results.json` holds the captures and analysis, `summary.csv` one row per query, and
+`report.md` the full side-by-side tables.
 
 ## Development
 

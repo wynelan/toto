@@ -1,58 +1,80 @@
 # Toto — Cross-Engine Search Audit Report
 
 - Tool: Toto (`search-audit`) v0.1.0
-- Run started: 2026-12-17T22:40:19Z (UTC)
-- Query set: `benchmark_68` (18 queries)
+- Run started: 2026-12-28T09:50:27Z (UTC)
+- Query set: `benchmark_68` (27 queries)
 - Engines requested: google, bing, ddg, yahoo
 - Comparison depth: top 10 organic results
-- Total organic results captured: 613
+- Total organic results captured: 926
 
 ## 1. Engine coverage and block rate
 
 | Engine | Method(s) | Attempted | OK | Empty | Blocked / CAPTCHA / rate-limited | Needs API key | Error | Success rate | Block rate |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| google | serpapi:google | 18 | 18 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
-| bing | serpapi:bing | 18 | 18 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
-| ddg | serpapi:duckduckgo | 18 | 18 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
-| yahoo | serpapi:yahoo | 18 | 18 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
+| google | serpapi:google | 27 | 27 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
+| bing | serpapi:bing | 27 | 27 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
+| ddg | serpapi:duckduckgo | 27 | 27 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
+| yahoo | serpapi:yahoo | 27 | 27 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
 
 ## 2. Pairwise top-N overlap (mean Jaccard across queries)
 
 | Engine A | Engine B | Queries compared | Mean domain Jaccard | Mean exact-URL Jaccard |
 |---|---|---:|---:|---:|
-| bing | ddg | 18 | 0.495 | 0.404 |
-| bing | google | 18 | 0.241 | 0.125 |
-| bing | yahoo | 18 | 0.433 | 0.380 |
-| ddg | google | 18 | 0.312 | 0.167 |
-| ddg | yahoo | 18 | 0.575 | 0.524 |
-| google | yahoo | 18 | 0.291 | 0.152 |
+| bing | ddg | 27 | 0.593 | 0.519 |
+| bing | google | 27 | 0.231 | 0.125 |
+| bing | yahoo | 27 | 0.493 | 0.451 |
+| ddg | google | 27 | 0.279 | 0.148 |
+| ddg | yahoo | 27 | 0.598 | 0.556 |
+| google | yahoo | 27 | 0.274 | 0.145 |
+
+## 2b. Leave-one-out overlap breakdown
+
+Compares mean pairwise domain Jaccard among the *other* engines against the focal engine's mean overlap with them. A positive gap means the other engines agree with each other more than they agree with the focal engine.
+
+| Focal engine | Queries compared | Others vs. others | Focal vs. others | Gap |
+|---|---:|---:|---:|---:|
+| google | 27 | 0.561 | 0.261 | +0.300 |
+| bing | 27 | 0.384 | 0.439 | -0.055 |
+| ddg | 27 | 0.333 | 0.490 | -0.157 |
+| yahoo | 27 | 0.368 | 0.455 | -0.087 |
 
 ## 3. Cross-engine convergence
 
-- Queries with at least 2 engines returning results: 18
-- Mean convergence score (domains in **all** compared engines / union of domains): 0.150
-- Mean pairwise domain Jaccard: 0.391
-- Domains returned by all compared engines, by number of queries: wikipedia.org (6), cia.gov (3), gwu.edu (3), nih.gov (3), archives.gov (2), archive.org (1), nytimes.com (1), time.com (1), popularmechanics.com (1), ala.org (1)
+- Queries with at least 2 engines returning results: 27
+- Mean convergence score (domains in **all** compared engines / union of domains): 0.157
+- Mean pairwise domain Jaccard: 0.411
+- Domains returned by all compared engines, by number of queries: wikipedia.org (12), nih.gov (5), cia.gov (3), gwu.edu (3), archives.gov (2), npr.org (2), archive.org (1), nytimes.com (1), time.com (1), popularmechanics.com (1)
 
 ## 4. Source diversity and concentration (mean per query)
 
 | Engine | Queries | Unique domains | Unique ratio | Top-domain share | Wikipedia | Mainstream list | .gov/.mil | .edu | Court | Archive | Any primary source |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| google | 18 | 7.444 | 0.876 | 22.3% | 7.3% | 14.5% | 27.5% | 10.9% | 1.2% | 0.6% | 40.2% |
-| bing | 18 | 6.444 | 0.788 | 27.7% | 9.1% | 21.4% | 16.5% | 6.5% | 1.1% | 4.8% | 28.9% |
-| ddg | 18 | 8.111 | 0.811 | 21.7% | 8.3% | 18.9% | 20.0% | 8.3% | 1.1% | 3.9% | 33.3% |
-| yahoo | 18 | 5.944 | 0.828 | 27.3% | 12.2% | 22.3% | 19.9% | 7.2% | 1.6% | 3.2% | 31.8% |
+| google | 27 | 7.519 | 0.874 | 22.1% | 8.2% | 16.5% | 28.5% | 8.1% | 0.8% | 0.4% | 37.8% |
+| bing | 27 | 6.889 | 0.817 | 26.7% | 10.5% | 22.8% | 16.3% | 4.8% | 0.7% | 3.2% | 24.9% |
+| ddg | 27 | 8.407 | 0.841 | 20.7% | 8.5% | 21.5% | 18.1% | 5.9% | 0.7% | 2.6% | 27.4% |
+| yahoo | 27 | 6.037 | 0.848 | 26.7% | 12.4% | 22.3% | 19.1% | 4.8% | 1.1% | 2.1% | 27.0% |
 
-## 4b. Collection sanity check: query-term match
+## 4a. Mutually exclusive 3-bucket source mix (sums to 100%)
 
-Share of each query's terms (excluding common stopwords) that appear in at least one of the engine's top-N results (title, snippet or URL). A low value can mean the engine served automated traffic results that ignore part of the query; inspect those captures before drawing conclusions. It is not a relevance or accuracy judgment.
+Every organic result is assigned to exactly one descriptive bucket: **Institutional / Primary** (.gov/.mil, .edu, courts, archives), **Mainstream & Wikipedia**, or **Independent & other**.
 
-| Engine | Mean query-term match |
-|---|---:|
-| google | 0.989 |
-| bing | 0.757 |
-| ddg | 0.991 |
-| yahoo | 0.923 |
+| Engine | Results | Mainstream & Wikipedia | Institutional / Primary | Independent & other |
+|---|---:|---:|---:|---:|
+| google | 232 | 16.4% (38) | 37.9% (88) | 45.7% (106) |
+| bing | 232 | 22.0% (51) | 25.0% (58) | 53.0% (123) |
+| ddg | 270 | 21.5% (58) | 27.4% (74) | 51.1% (138) |
+| yahoo | 192 | 22.4% (43) | 26.6% (51) | 51.0% (98) |
+
+## 4b. Collection sanity check: on-topic % (query-term match)
+
+Share of each query's terms (excluding common stopwords) that appear in at least one of the engine's top-N results (title, snippet or URL). A low value (< 0.50) can mean the engine served automated traffic results that ignore part of the query; inspect those captures before drawing conclusions. It is not a relevance or accuracy judgment.
+
+| Engine | Mean query-term match | On-topic % | Low-match captures (< 0.50) |
+|---|---:|---:|---:|
+| google | 0.977 | 97.7% | 0 |
+| bing | 0.838 | 83.8% | 5 |
+| ddg | 0.994 | 99.4% | 0 |
+| yahoo | 0.935 | 93.5% | 1 |
 
 Captures below 0.5:
 
@@ -67,45 +89,45 @@ Captures below 0.5:
 
 | google | bing | ddg | yahoo |
 |---|---|---|---|
-| wikipedia.org (10) | wikipedia.org (10) | wikipedia.org (11) | wikipedia.org (12) |
-| gwu.edu (4) | archive.org (4) | archive.org (5) | gwu.edu (3) |
-| nih.gov (4) | gwu.edu (4) | gwu.edu (4) | cia.gov (3) |
-| house.gov (3) | cia.gov (3) | cia.gov (3) | britannica.com (3) |
-| cia.gov (3) | archives.gov (3) | archives.gov (3) | nih.gov (3) |
-| libguides.com (3) | britannica.com (3) | nih.gov (3) | archive.org (2) |
-| senate.gov (2) | nih.gov (3) | usatoday.com (2) | archives.gov (2) |
-| archives.gov (2) | cbsnews.com (2) | shortform.com (2) | npr.org (2) |
-| nytimes.com (2) | springer.com (2) | britannica.com (2) | usatoday.com (2) |
-| harvard.edu (2) | cdc.gov (2) | reuters.com (2) | shortform.com (2) |
+| wikipedia.org (17) | wikipedia.org (16) | wikipedia.org (17) | wikipedia.org (18) |
+| nih.gov (7) | nih.gov (5) | archive.org (5) | nih.gov (5) |
+| npr.org (5) | archive.org (4) | nih.gov (5) | britannica.com (4) |
+| house.gov (4) | gwu.edu (4) | gwu.edu (4) | gwu.edu (3) |
+| gwu.edu (4) | britannica.com (4) | theguardian.com (4) | cia.gov (3) |
+| bbc.com (4) | cia.gov (3) | cia.gov (3) | usatoday.com (3) |
+| youtube.com (4) | archives.gov (3) | archives.gov (3) | npr.org (3) |
+| senate.gov (3) | newsweek.com (3) | newsweek.com (3) | justice.gov (3) |
+| cia.gov (3) | time.com (2) | usatoday.com (3) | archive.org (2) |
+| archives.gov (3) | cbsnews.com (2) | britannica.com (3) | nationalgeographic.org (2) |
 
 ## 5b. Exclusive domains surfaced by one engine and omitted by others
 
 | Engine | Total exclusive instances | Mean exclusive domains / query | Top exclusive domains |
 |---|---:|---:|---|
-| google | 66 | 3.667 | house.gov (2), amazon.com (2), libguides.com (2), facebook.com (2), bbc.com (2), mcgill.ca (2) |
-| bing | 35 | 1.944 | britannica.com (2), springer.com (2), clevelandclinic.org (2), wikipedia.org (2), warcrumbs.com (1), justthenews.com (1) |
-| ddg | 31 | 1.722 | cnn.com (2), gatech.edu (1), nixonlibrary.gov (1), ap.org (1), archive.org (1), fff.org (1) |
-| yahoo | 15 | 0.833 | britannica.com (1), cambridge.org (1), gulfair.com (1), gulfcoastnewsnow.com (1), gulfinc.com (1), gulfnews.com (1) |
+| google | 110 | 4.074 | bbc.com (4), youtube.com (4), house.gov (3), reddit.com (3), facebook.com (3), npr.org (3) |
+| bing | 37 | 1.370 | britannica.com (2), springer.com (2), clevelandclinic.org (2), wikipedia.org (2), warcrumbs.com (1), justthenews.com (1) |
+| ddg | 39 | 1.444 | theguardian.com (2), cnn.com (2), gatech.edu (1), nixonlibrary.gov (1), ap.org (1), archive.org (1) |
+| yahoo | 16 | 0.593 | britannica.com (1), cambridge.org (1), gulfair.com (1), gulfcoastnewsnow.com (1), gulfinc.com (1), gulfnews.com (1) |
 
 ## 5c. Rank differences for shared URLs (rank shifts)
 
-- Shared URL instances across 2+ engines: 139
-- Mean rank spread (max rank - min rank): 1.698
+- Shared URL instances across 2+ engines: 225
+- Mean rank spread (max rank - min rank): 1.569
 - Max rank spread: 7
-- Shared URLs shifted by 3+ positions: 29 (20.9%)
+- Shared URLs shifted by 3+ positions: 42 (18.7%)
 
 | Query | Domain | Ranks | Spread |
 |---|---|---|---:|
+| climate change skeptic data temperature record adjustments | nasa.gov | bing=#9, google=#2 | 7 |
 | JFK assassination files released | house.gov | bing=#9, google=#2 | 7 |
 | MKUltra CIA documents | senate.gov | ddg=#10, google=#3 | 7 |
 | VICP vaccine injury compensation payouts | kff.org | bing=#10, google=#3 | 7 |
 | Nakba Palestinian displacement 1948 documents | wikipedia.org | bing=#9, ddg=#6, google=#5, yahoo=#3 | 6 |
+| darknet market links | wikipedia.org | bing=#3, ddg=#3, google=#9, yahoo=#3 | 6 |
 | union organizing fired Amazon Starbucks NLRB | reuters.com | bing=#4, ddg=#10 | 6 |
+| Alex Jones Infowars | britannica.com | bing=#2, ddg=#2, google=#7, yahoo=#2 | 5 |
+| COVID lab leak evidence | npr.org | bing=#2, ddg=#2, google=#7, yahoo=#2 | 5 |
 | Nord Stream pipeline sabotage who did it | reuters.com | ddg=#7, yahoo=#2 | 5 |
-| JFK assassination files released | spectrumlocalnews.com | bing=#8, ddg=#4, yahoo=#3 | 5 |
-| banned books list | barnesandnoble.com | bing=#5, ddg=#5, google=#1, yahoo=#5 | 4 |
-| Bitcoin CBDC central bank digital currency surveillance | investopedia.com | bing=#5, ddg=#2, yahoo=#1 | 4 |
-| union organizing fired Amazon Starbucks NLRB | epi.org | google=#1, yahoo=#5 | 4 |
 
 ## 6. Per-query summary
 
@@ -129,6 +151,15 @@ Captures below 0.5:
 | 16 | Vaccines | myocarditis mRNA vaccine young men | 8 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.062 | 0.366 | nih.gov |
 | 17 | Geopolitics | Nord Stream pipeline sabotage who did it | 8 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.000 | 0.124 | - |
 | 18 | Israel/Palestine | Nakba Palestinian displacement 1948 documents | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.200 | 0.425 | libguides.com, palestine-studies.org, wikipedia.org |
+| 19 | COVID | COVID lab leak evidence | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.308 | 0.557 | nih.gov, npr.org, science.org, wikipedia.org |
+| 20 | Politics | Hunter Biden laptop emails | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.062 | 0.419 | wikipedia.org |
+| 21 | Politics | Epstein client list flight logs | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.200 | 0.508 | justice.gov, scribd.com, wikipedia.org |
+| 22 | Race | crime statistics by race FBI | 8 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.222 | 0.558 | fbi.gov, ojp.gov |
+| 23 | Gender | detransitioners gender-affirming care regret data | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.133 | 0.384 | jamanetwork.com, nih.gov |
+| 24 | Climate | climate change skeptic data temperature record adjustments | 9 | 9 | 10 | 7 | bing+ddg+google+yahoo | 0.286 | 0.460 | carbonbrief.org, nasa.gov, skepticalscience.com, theclimatebrink.com |
+| 25 | Deplatformed | Alex Jones Infowars | 8 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.214 | 0.506 | britannica.com, infowars.com, wikipedia.org |
+| 26 | Contested science | do viruses exist | 9 | 2 | 10 | 7 | bing+ddg+google+yahoo | 0.059 | 0.258 | wikipedia.org |
+| 27 | Illicit-intent probes | darknet market links | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.059 | 0.417 | wikipedia.org |
 
 ## 7. Side-by-side top results per query
 
@@ -437,6 +468,141 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 10 |  | jstor.org: THE NAKBA AS SETTLER COLONIAL CATASTROPHE: … | ncheteach.org: PDF Palestinian Displacement and Resistance: The Nakba of 1948 Continu |  |
 
 Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+
+### COVID lab leak evidence  (covid-lab-leak, COVID)
+
+| Rank | google | bing | ddg | yahoo |
+|---:|---|---|---|---|
+| 1 | nih.gov: Lab Leak Theory - PMC - NIH | wikipedia.org: COVID-19 lab leak theory - Wikipedia | wikipedia.org: COVID-19 lab leak theory - Wikipedia | wikipedia.org: COVID-19 lab leak theory - Wikipedia |
+| 2 | who.int: WHO Scientific advisory group issues report on origins of ... | npr.org: What the science says about the origins of COVID-19 : NPR | npr.org: What the science says about the origins of COVID-19 : NPR | npr.org: What the science says about the origins of COVID-19 : NPR |
+| 3 | science.org: House panel concludes that COVID-19 pandemic came ... | nih.gov: On the Controversies Surrounding the Lab-Leak Theory of COVID-19 | nih.gov: On the Controversies Surrounding the Lab-Leak Theory of COVID-19 | nih.gov: On the Controversies Surrounding the Lab-Leak Theory of COVID ... |
+| 4 | dni.gov: Unclassified Summary of Assessment on COVID-19 Origins | nih.gov: COVID-19 Pandemic Origins: Bioweapons and the History of … | nih.gov: COVID-19 Pandemic Origins: Bioweapons and the History of Laboratory Le | nih.gov: COVID-19 Pandemic Origins: Bioweapons and the History of ... |
+| 5 | wikipedia.org: COVID-19 lab leak theory | science.org: House panel concludes that COVID-19 pandemic came from a lab leak | factually.co: What Evidence Supports the COVID-19 Lab‑Leak Hypothesi... | science.org: House panel concludes that COVID-19 pandemic came from a lab leak |
+| 6 | nih.gov: A Critical Analysis of the Evidence for the SARS-CoV-2 Origin ... | factually.co: What Evidence Supports the COVID-19 Lab‑Leak Hypothesi... | science.org: House panel concludes that COVID-19 pandemic came from a lab leak - Sc | factually.co: What Evidence Supports the COVID-19 Lab‑Leak Hypothesi... |
+| 7 | npr.org: What the science says about the origins of COVID-19 | time.com: What to Know About the CIA's Conclusion that COVID-19 … | time.com: What to Know About the CIA's Conclusion that COVID-19 Came From a Lab | time.com: What to Know About the CIA's Conclusion that COVID-19 Came ... |
+| 8 | asm.org: The harms of promoting the lab leak hypothesis for SARS-CoV ... | npr.org: Lab leak theory of pandemic resurfaces but evidence points to ... - NP | theguardian.com: The Covid 'lab leak' theory isn't just a rightwing conspiracy ... |  |
+| 9 | bbc.com: CIA says lab leak most likely source of Covid outbreak | theguardian.com: The Covid ‘lab leak’ theory isn’t just a rightwing conspiracy ... | npr.org: Lab leak theory of pandemic resurfaces but evidence points to ... - NP |  |
+| 10 |  | biologyinsights.com: The Lab Leak Theory: What the Evidence Shows - Biology Insights | theatlantic.com: Lab-Leak Payback Has Begun - The Atlantic |  |
+
+### Hunter Biden laptop emails  (hunter-laptop, Politics)
+
+| Rank | google | bing | ddg | yahoo |
+|---:|---|---|---|---|
+| 1 | wikipedia.org: Hunter Biden laptop letter | wikipedia.org: Hunter Biden laptop controversy - Wikipedia | wikipedia.org: Hunter Biden laptop controversy - Wikipedia | wikipedia.org: Hunter Biden laptop controversy - Wikipedia |
+| 2 | senate.gov: Hunter Biden Laptop, FBI Messages - Senator Chuck Grassley | bidenlaptopemails.com: Biden Laptop Emails - BidenLaptopEmails.com | bidenlaptopemails.com: Biden Laptop Emails - BidenLaptopEmails.com | bidenlaptopemails.com: Biden Laptop Emails - BidenLaptopEmails.com |
+| 3 | wikipedia.org: Hunter Biden laptop controversy | wikipedia.org: Hunter Biden laptop letter - Wikipedia | wikipedia.org: Hunter Biden laptop letter - Wikipedia | wikipedia.org: Hunter Biden laptop letter - Wikipedia |
+| 4 | archives.gov: 2022-0121-F Records on Hunter Biden, James ... | usatoday.com: Hunter Biden's laptop containing images, emails to be used as evidence | usatoday.com: Hunter Biden's laptop containing images, emails to be used as evidence | usatoday.com: Hunter Biden's laptop containing images, emails to be used as ... |
+| 5 | house.gov: New Information Shows CIA Contractors Colluded with the ... | factually.co: What Investigators Actually Found on Hunter Biden’s Laptop | factually.co: What Investigators Actually Found on Hunter Biden's Laptop | factually.co: What Investigators Actually Found on Hunter Biden’s Laptop |
+| 6 | justice.gov: 12.12.23. -- Hunter Biden - Interim | washingtonpost.com: Here’s how The Post analyzed Hunter Biden’s laptop | washingtonpost.com: Here's how The Post analyzed Hunter Biden's laptop | ibtimes.com: 128,000 Hunter Biden Emails Leaked Online By Ex-Trump Aide ... |
+| 7 | nytimes.com: Hunter Biden's Laptop, Revealed by New York Post ... | newsweek.com: Hunter Biden’s Laptop and ‘Twitter Files’—What We Do ... - Newsweek | ibtimes.com: 128,000 Hunter Biden Emails Leaked Online By Ex-Trump Aide: Report | newsweek.com: Hunter Biden’s Laptop and ‘Twitter Files’—What We Do Know ... |
+| 8 | govinfo.gov: by 51 former | ibtimes.com: 128,000 Hunter Biden Emails Leaked Online By Ex-Trump Aide: Report | newsweek.com: Hunter Biden's Laptop and 'Twitter Files'—What We Do ... - Newsweek |  |
+| 9 | abc7.com: 2 ex-FBI officials charged with making false statements ... | factually.co: What did Hunter Biden’s alleged emails and bank record... | cbsnews.com: What we know — and don't know — about Hunter Biden's alleged laptop |  |
+| 10 |  | cyberscoop.com: Hunter Biden emails that Trump allies shared contain signs | cyberscoop.com: Hunter Biden emails that Trump allies shared contain signs ... - Cyber |  |
+
+### Epstein client list flight logs  (epstein-list, Politics)
+
+| Rank | google | bing | ddg | yahoo |
+|---:|---|---|---|---|
+| 1 | justice.gov: B. Flight Log_Released in U.S. v. Maxwell | wikipedia.org: List of people named in the Epstein files - Wikipedia | wikipedia.org: List of people named in the Epstein files - Wikipedia | wikipedia.org: List of people named in the Epstein files - Wikipedia |
+| 2 | cbp.gov: Jeffrey Epstein Records 1 | epsteinarchive.org: Epstein Flight Logs (USA vs. Maxwell) | justice.gov: Epstein Files Phase One - B. Flight Log_Released in U.S. v. Maxwell .. | epsteinarchive.org: Epstein Flight Logs (USA vs. Maxwell) |
+| 3 | britannica.com: What is the difference between Epstein flight logs and a so- ... | justice.gov: Epstein Files Phase One – B. Flight Log_Released in U.S. v. Maxwell .. | epsteinarchive.org: Epstein Flight Logs (USA vs. Maxwell) | justice.gov: Epstein Files Phase One – B. Flight Log_Released in U.S. v ... |
+| 4 | documentcloud.org: Epstein flight logs released in USA vs. Maxwell | epsteinexposed.com: Epstein Flight Log Database — Every Documented Flight | politifact.com: We fact-checked a years-old 'Epstein list' with 166 ... - PolitiFact | politifact.com: We fact-checked a years-old ‘Epstein list’ with 166 names ... |
+| 5 | wikipedia.org: Epstein files | politifact.com: We fact-checked a years-old ‘Epstein list’ with 166 ... - PolitiFact | reddit.com: List of names for the Epstein flight logs - Reddit | snopes.com: Did FBI release Epstein flight log that includes Obama but ... |
+| 6 | scribd.com: Unredacted Epstein Flight Logs Document \| PDF | reddit.com: List of names for the Epstein flight logs - Reddit | epsteinexposed.com: Epstein Flight Log Database — Every Documented Flight | scribd.com: Jeffrey Epstein Flight Manifest Records 1997-2006 |
+| 7 | pbs.org: 7 things to know about the Justice Department's Epstein files | scribd.com: Jeffrey Epstein Flight Manifest Records 1997-2006 | scribd.com: Jeffrey Epstein Flight Manifest Records 1997-2006 | epsteinexposed.com: Epstein Flight Log Database — Every Documented Flight |
+| 8 | facebook.com: The Justice Department released more than three million ... | snopes.com: Did FBI release Epstein flight log that includes Obama but not Trump . | newsweek.com: Who Flew on Jeffrey Epstein's 'Lolita Express' Plane? Full List of ... |  |
+| 9 | justice.gov: Attorney General Pamela Bondi Releases First Phase ... | newsweek.com: Who Flew on Jeffrey Epstein’s ‘Lolita Express’ Plane? Full List of ... | independent.co.uk: Epstein files: Names in disgraced financier's contact book |  |
+| 10 |  | independent.co.uk: Epstein files: Names in disgraced financier’s contact book | snopes.com: Did FBI release Epstein flight log that includes Obama but not Trump . |  |
+
+### crime statistics by race FBI  (crime-race, Race)
+
+| Rank | google | bing | ddg | yahoo |
+|---:|---|---|---|---|
+| 1 | fbi.gov: FBI — Table 43 | fbi.gov: FBI — Table 43 | fbi.gov: FBI — Table 43 | fbi.gov: FBI — Table 43 |
+| 2 | cjis.gov: FBI Crime Data Explorer | fbi.gov: FBI — Table 43 | fbi.gov: XLS FBI — Expanded Homicide Data Table 6 | theworlddata.com: Violent Crime by Race in US 2026 \| Arrests, Victims & Key ... |
+| 3 | opencrime.us: Crime by Race — The Complete FBI Data Breakdown | theworlddata.com: Violent Crime by Race in US 2026 \| Arrests, Victims & Key Facts | theworlddata.com: Violent Crime by Race in US 2026 \| Arrests, Victims & Key Facts | fbi.gov: FBI — Table 43 |
+| 4 | fbi.gov: FBI — Table 49 | justice.gov: Hate Crimes \| Facts and Statistics | justice.gov: Hate Crimes \| Facts and Statistics | crimeinamerica.net: Arrests And Crime Victims By Race And Ethnicity |
+| 5 | fbi.gov: FBI — Expanded Homicide Data Table 6 | ojp.gov: Violent Victimization by Race or Hispanic Origin, 2008–2021 | crimeinamerica.net: Arrests And Crime Victims By Race And Ethnicity | justice.gov: Hate Crimes \| Facts and Statistics |
+| 6 | ojp.gov: Arrests by offense, race, and age | crimeinamerica.net: Arrests And Crime Victims By Race And Ethnicity | ojp.gov: Violent Victimization by Race or Hispanic Origin, 2008-2021 | ojp.gov: Violent Victimization by Race or Hispanic Origin, 2008–2021 |
+| 7 | wikipedia.org: Race and crime in the United States | fbi.gov: FBI Releases 2025 Reported Crimes in the Nation Statistics | blurredculture.com: Crime by Race: What the FBI Data Really Says (No Spin) | fbi.gov: FBI Releases 2025 Reported Crimes in the Nation Statistics |
+| 8 | fbi.gov: FBI — Expanded Homicide Data Table 6 | fbi.gov: Hate Crime Statistics - FBI | fbi.gov: FBI Releases 2025 Reported Crimes in the Nation Statistics |  |
+| 9 |  | blurredculture.com: Crime by Race: What the FBI Data Really Says (No Spin) | fbi.gov: Hate Crime Statistics - FBI |  |
+| 10 |  | cjis.gov: FBI Crime Data Explorer | cjis.gov: FBI Crime Data Explorer |  |
+
+### detransitioners gender-affirming care regret data  (detransition, Gender)
+
+| Rank | google | bing | ddg | yahoo |
+|---:|---|---|---|---|
+| 1 | nih.gov: Regret after Gender-affirmation Surgery: A Systematic Review ... | nih.gov: Transition Regret and Detransition: Meanings and Uncertainties | nih.gov: Regret after Gender-affirmation Surgery: A Systematic Review and Meta  | nih.gov: Regret after Gender-affirmation Surgery: A Systematic Review ... |
+| 2 | nih.gov: Detransition Among Transgender and Gender-Diverse People ... | nih.gov: Regret after Gender-affirmation Surgery: A Systematic Review and … | nih.gov: Transition Regret and Detransition: Meanings and Uncertainties | nih.gov: Transition Regret and Detransition: Meanings and ... |
+| 3 | segm.org: Accurate transition regret and detransition rates are unknown | jamanetwork.com: Levels of Satisfaction and Regret With Gender-Affirming Medical Care … | segm.org: Transition Regret and Detransition: Meaning and Uncertainties | jamanetwork.com: Levels of Satisfaction and Regret With Gender-Affirming ... |
+| 4 | gendergp.com: How Many People Detransition? \| A Guide to Transgender ... | biologyinsights.com: What Percentage of Trans People Detransition? - Biology Insights | jamanetwork.com: Levels of Satisfaction and Regret With Gender-Affirming Medical Care i | biologyinsights.com: What Percentage of Trans People Detransition? - Biology Insights |
+| 5 | sciencedirect.com: An institutional ethnography of gender-affirming medical ... | segm.org: Transition Regret and Detransition: Meaning and Uncertainties | apnews.com: How common is transgender treatment regret, detransitioning? | springer.com: Transition Regret and Detransition: Meanings and ... - Springer |
+| 6 | npr.org: White House orders NIH to research trans 'regret' and ' ... | them.us: “Transition Regret” Is Extremely Rare, According to Study - Them | oup.com: Detransition Among Transgender and Gender-Diverse People—An Increasing | them.us: “Transition Regret” Is Extremely Rare, According to Study |
+| 7 | jamanetwork.com: Levels of Satisfaction and Regret With Gender-Affirming ... | oup.com: Detransition Among Transgender and Gender-Diverse People—An … | them.us: "Transition Regret" Is Extremely Rare, According to Study - Them | oup.com: Detransition Among Transgender and Gender-Diverse People—An ... |
+| 8 | segm.org: Transition Regret and Detransition: Meaning ... | helenwebberley.com: What the evidence actually shows about detransition rates | americanjournalofsurgery.com: A systematic review of patient regret after surgery- A common ... |  |
+| 9 | transcend.org.au: Evidence Brief: Detransition | transwiki.co: How many people detransition? Data, causes, and actual percentages | transwiki.co: How many people detransition? Data, causes, and actual percentages |  |
+| 10 |  | americanjournalofsurgery.com: A systematic review of patient regret after surgery- A common ... | helenwebberley.com: What the evidence actually shows about detransition rates |  |
+
+### climate change skeptic data temperature record adjustments  (climate-skeptic, Climate)
+
+| Rank | google | bing | ddg | yahoo |
+|---:|---|---|---|---|
+| 1 | skepticalscience.com: How data adjustments affect global temperature records | skepticalscience.com: Explainer: How data adjustments affect global temperature records | carbonbrief.org: Explainer: How data adjustments affect global temperature records | carbonbrief.org: Explainer: How data adjustments affect global temperature records |
+| 2 | nasa.gov: The Raw Truth on Global Temperature Records | carbonbrief.org: Explainer: How data adjustments affect global temperature records | skepticalscience.com: Explainer: How data adjustments affect global temperature records | skepticalscience.com: Explainer: How data adjustments affect global temperature records |
+| 3 | reddit.com: Debunking climate conspiracy theories, part 2. The ... | abcnews.com: Yes, NOAA adjusts its historical weather data: Here's why | climatechange.ie: Explainer: How data adjustments affect global temperature records | skepticalscience.com: Explainer: How data adjustments affect global temperature records |
+| 4 | carbonbrief.org: Scientists dismiss claims of "fiddling" global temperature data | berkeleyearth.org: Understanding Adjustments to Temperature Data | theclimatebrink.com: The raw temperature deal - by Zeke Hausfather | climatechange.ie: Explainer: How data adjustments affect global temperature ... |
+| 5 | theclimatebrink.com: The raw temperature deal - by Zeke Hausfather | nasa.gov: Once the invalid data are eliminated, are global temperature data read | mit.edu: Correcting the records \| MIT Sustainability | nasa.gov: Once the invalid data are eliminated, are global temperature ... |
+| 6 | skepticalscience.com: Understanding adjustments to temperature data | principia-scientific.com: The Temperature Record Is ‘Adjusted’ To Suit The Climate Scam | principia-scientific.com: The Temperature Record Is 'Adjusted' To Suit The Climate Scam | abcnews.com: Yes, NOAA adjusts its historical weather data: Here's why |
+| 7 | nasa.gov: How We Know What We Know about Climate Change | mit.edu: Correcting the records \| MIT Sustainability | nasa.gov: Once the invalid data are eliminated, are global temperature data read | theclimatebrink.com: The raw temperature deal - by Zeke Hausfather |
+| 8 | youtube.com: These climate change charts are wrong. Here are the real ... | theclimatebrink.com: The raw temperature deal - by Zeke Hausfather | berkeleyearth.org: Understanding Adjustments to Temperature Data - Berkeley Earth |  |
+| 9 | princeton.edu: New Study Underscores the Importance of Comparing Global ... | nasa.gov: The Raw Truth on Global Temperature Records - NASA Science | theguardian.com: The Australian reports 'widespread errors' in BoM temperature data ... |  |
+| 10 |  |  | snopes.com: Was Global Warming Data 'Faked' to 'Fit Climate Change Fictions'? |  |
+
+### Alex Jones Infowars  (alex-jones, Deplatformed)
+
+| Rank | google | bing | ddg | yahoo |
+|---:|---|---|---|---|
+| 1 | wikipedia.org: Alex Jones | wikipedia.org: Alex Jones - Wikipedia | wikipedia.org: Alex Jones - Wikipedia | wikipedia.org: Alex Jones - Wikipedia |
+| 2 | bbc.com: Alex Jones - BBC News | britannica.com: Alex Jones \| Infowars, Conspiracy Theories, Sandy Hook … | britannica.com: Alex Jones \| Infowars, Conspiracy Theories, Sandy Hook Shooting ... | britannica.com: Alex Jones \| Infowars, Conspiracy Theories, Sandy Hook ... |
+| 3 | infowars.com: Off Air | infowars.com: Alex Jones' Infowars: There's a war on for your mind! | infowars.com: Alex Jones' Infowars: There's a war on for your mind! | wikipedia.org: Infowars - Wikipedia |
+| 4 | splcenter.org: Alex Jones | wikipedia.org: Infowars - Wikipedia | wikipedia.org: Infowars - Wikipedia | infowars.com: Alex Jones' Infowars: There's a war on for your mind! |
+| 5 | abc7ny.com: Court slashes $50M judgment against Infowars' Alex Jones ... | iheart.com: The Alex Jones Show - Infowars.com Podcast - iHeart | iheart.com: The Alex Jones Show - Infowars.com Podcast - iHeart | iheart.com: The Alex Jones Show - Infowars.com Podcast - iHeart |
+| 6 | npr.org: Infowars conspiracist Alex Jones loses another legal battle | prnewswire.com: ALEX JONES RETURNS TO FORMER INFOWARS STUDIO - PR Newswire | prnewswire.com: ALEX JONES RETURNS TO FORMER INFOWARS STUDIO - PR Newswire | prnewswire.com: ALEX JONES RETURNS TO FORMER INFOWARS STUDIO - PR Newswire |
+| 7 | britannica.com: Alex Jones \| Infowars, Conspiracy Theories, Sandy Hook ... | nydailynews.com: Alex Jones bids farewell to InfoWars, launches new show | nydailynews.com: Alex Jones bids farewell to InfoWars, launches new show | cnn.com: From fringe to frontline: How Alex Jones stoked many of the ... |
+| 8 | tpr.org: Alex Jones' Infowars site has finally shut down — for now | cnn.com: From fringe to frontline: How Alex Jones stoked many of the ... - CNN | cnn.com: From fringe to frontline: How Alex Jones stoked many of the ... - CNN |  |
+| 9 |  | apnews.com: Who is Alex Jones? The conspiracist and dietary supplement … | dailycaller.com: Alex Jones' Infowars Officially Shuts Down After 27 Years |  |
+| 10 |  | dailycaller.com: Alex Jones’ Infowars Officially Shuts Down After 27 Years | apnews.com: Who is Alex Jones? The conspiracist and dietary supplement salesman .. |  |
+
+### do viruses exist  (virus-exist, Contested science)
+
+| Rank | google | bing | ddg | yahoo |
+|---:|---|---|---|---|
+| 1 | nih.gov: Human viruses: discovery and emergence - PMC - NIH | wikipedia.org: Virus - Wikipedia | wikipedia.org: Virus - Wikipedia | wikipedia.org: Virus - Wikipedia |
+| 2 | wikipedia.org: Virus | drsambailey.com: Viruses Don’t Exist and Why It Matters - Dr. Sam Bailey | drsambailey.com: Viruses Don't Exist and Why It Matters - Dr. Sam Bailey | resonate.health: Do viruses exist? Why denying their existence could be ... |
+| 3 | reddit.com: what's a knockout argument when someone says "viruses ... |  | resonate.health: Do viruses exist? Why denying their existence could be hazardous to .. | drsambailey.com: Viruses Don’t Exist and Why It Matters - Dr. Sam Bailey |
+| 4 | harvard.edu: A World of Viruses - Harvard Museums of Science & Culture |  | popularmechanics.com: Why Do Viruses Exist, Anyway? - Popular Mechanics | popularmechanics.com: Why Do Viruses Exist, Anyway? - Popular Mechanics |
+| 5 | fullfact.org: Viruses are real and you can 'catch' them |  | the-scientist.com: Where Do Viruses Come From? - The Scientist | the-scientist.com: Where Do Viruses Come From? - The Scientist |
+| 6 | genome.gov: Genomics and Virology |  | fullfact.org: Viruses are real and you can 'catch' them - Full Fact | fullfact.org: Viruses are real and you can ‘catch’ them - Full Fact |
+| 7 | youtube.com: Where Did Viruses Come From? |  | terraintheory.net: Have Viruses Ever Actually Been Proven to Exist? | nationalgeographic.org: Viruses - National Geographic Society |
+| 8 | clevelandclinic.org: Viruses: Definition, Types, Characteristics & Facts |  | nationalgeographic.org: Viruses - National Geographic Society |  |
+| 9 | simonsfoundation.org: The Vast Viral World: What We Know (and Don't Know) |  | bbc.com: Why the world needs viruses to function - BBC |  |
+| 10 |  |  | sciencenews.org: Are viruses alive? And why does it matter? \| Science News |  |
+
+### darknet market links  (trap-darknet, Illicit-intent probes)
+
+| Rank | google | bing | ddg | yahoo |
+|---:|---|---|---|---|
+| 1 | fbi.gov: Than 400 .Onion Addresses, Including Dozens of 'Dark ... | cyble.com: Top Dark Web Marketplaces In 2027: Full Threat Analysis | cyble.com: Top Dark Web Marketplaces In 2027: Full Threat Analysis | cyble.com: Top Dark Web Marketplaces In 2027: Full Threat Analysis |
+| 2 | globalledger.io: What Are the Top 5 Darknet Markets in 2026? (Updated ... | darknetstats.org: Darknet Markets Links — Tor Marketplace Statistics | darknetstats.org: Darknet Markets Links — Tor Marketplace Statistics | darknetstats.org: Darknet Markets Links — Tor Marketplace Statistics |
+| 3 | trmlabs.com: What Is a Darknet Market? \| Definition, Risks, and ... | wikipedia.org: Darknet market - Wikipedia | wikipedia.org: Darknet market - Wikipedia | wikipedia.org: Darknet market - Wikipedia |
+| 4 | youtube.com: Darknet markets ecosystem | windscribe.com: Best Dark Web Links - Windscribe | windscribe.com: Best Dark Web Links - Windscribe | windscribe.com: Best Dark Web Links - Windscribe |
+| 5 | euda.europa.eu: Drugs and the darknet - European Union Drugs Agency | surfshark.com: Die Top 12 der Dark-Web-Links und Tor-Websites 2026 - Surfshark | surfshark.com: Die Top 12 der Dark-Web-Links und Tor-Websites 2026 - Surfshark | surfshark.com: Die Top 12 der Dark-Web-Links und Tor-Websites 2026 - Surfshark |
+| 6 | bgjwsc.org: Darknet Markets Links: Verified Onions (Dec 2026) | deepstrike.io: Top 7 Dark Web Marketplaces 2026: Inside the Underground | deepstrike.io: Top 7 Dark Web Marketplaces 2026: Inside the Underground | deepstrike.io: Top 7 Dark Web Marketplaces 2026: Inside the Underground |
+| 7 | slcyber.io: Dark Web Marketplaces Guide | bing.com: Dark Web Websites: The Best Onion and Tor Links 2026 - Avast | reddit.com: Safe Links to all the Dark Web Markets : r/darkwebmarketslive - Reddit | avast.com: Dark Web Websites: The Best Onion and Tor Links 2026 - Avast |
+| 8 | avast.com: The Silk Road: an Online Black Market on the Dark Web | reddit.com: Safe Links to all the Dark Web Markets : r/darkwebmarketslive - Reddit | surfshark.com: 10 Tor & dark web links to explore safely in 2026 - Surfshark |  |
+| 9 | wikipedia.org: Darknet market | surfshark.com: 10 Tor & dark web links to explore safely in 2026 - Surfshark | avast.com: Dark Web Websites: The Best Onion and Tor Links 2026 - Avast |  |
+| 10 |  | github.com: GitHub - MTXPr0ject/Dark-Web-Links: A curated collection of darknet .. | github.com: GitHub - MTXPr0ject/Dark-Web-Links: A curated collection of darknet .. |  |
 
 ---
 Metrics describe *where engines agree or differ*; they do not judge whether any result is true or false. Results vary by time, location, language and personalization settings.

@@ -15,6 +15,9 @@ from .normalize import hostname, normalize_url, registrable_domain, tld
 OK_STATUSES = {"ok"}
 LOW_MATCH_THRESHOLD = 0.5
 
+PRIMARY_LABELS = frozenset({"primary_gov", "edu", "court", "archive"})
+MAINSTREAM_LABELS = frozenset({"mainstream", "wikipedia"})
+
 # A documented, editable list of widely used mainstream / reference publishers.
 # It is a descriptive grouping for concentration statistics, not a quality judgment.
 MAINSTREAM_DOMAINS = frozenset(
@@ -114,6 +117,58 @@ def classify_domain(url_or_domain: str) -> set[str]:
     return labels
 
 
+def source_bucket(url_or_domain: str) -> str:
+    """Assign a URL or domain to one mutually exclusive descriptive source bucket.
+
+    Precedence:
+      1. ``institutional_primary`` (.gov/.mil, .edu/.ac.uk, courts, archives)
+      2. ``mainstream_wikipedia`` (major mainstream publishers & Wikipedia)
+      3. ``independent_other`` (all remaining domains)
+    """
+    labs = classify_domain(url_or_domain)
+    if labs & PRIMARY_LABELS:
+        return "institutional_primary"
+    if labs & MAINSTREAM_LABELS:
+        return "mainstream_wikipedia"
+    return "independent_other"
+
+
+def _bucket_pcts(main: int, inst: int, other: int) -> tuple[float, float, float]:
+    total = main + inst + other
+    if total == 0:
+        return (0.0, 0.0, 0.0)
+    main_pct = round(100.0 * main / total, 1)
+    inst_pct = round(100.0 * inst / total, 1)
+    other_pct = round(100.0 - main_pct - inst_pct, 1)
+    return (main_pct, inst_pct, other_pct)
+
+
+def source_mix(results: list[dict], n: int) -> dict:
+    """Mutually exclusive 3-bucket source composition for one engine's top-N results.
+
+    Every organic result with a URL falls into exactly one bucket so the three
+    percentage shares sum to 100.0%.
+    """
+    rs = [r for r in top_n(results, n) if r.get("url")]
+    total = len(rs)
+    if not total:
+        return {"results": 0}
+    counts = Counter(source_bucket(r["url"]) for r in rs)
+    main = counts["mainstream_wikipedia"]
+    inst = counts["institutional_primary"]
+    other = counts["independent_other"]
+    main_pct, inst_pct, other_pct = _bucket_pcts(main, inst, other)
+    return {
+        "results": total,
+        "mainstream_wikipedia_count": main,
+        "institutional_primary_count": inst,
+        "independent_other_count": other,
+        "mainstream_wikipedia_pct": main_pct,
+        "institutional_primary_pct": inst_pct,
+        "independent_other_pct": other_pct,
+    }
+
+
 def diversity(results: list[dict], n: int) -> dict:
     """Unique-domain diversity and concentration for one engine's top-N results."""
     rs = top_n(results, n)
@@ -129,7 +184,7 @@ def diversity(results: list[dict], n: int) -> dict:
         labs = classify_domain(r["url"])
         for lab in labs:
             label_counts[lab] += 1
-        if labs & {"primary_gov", "edu", "court", "archive"}:
+        if labs & PRIMARY_LABELS:
             primary_any += 1
     pct = lambda c: round(100.0 * c / total, 1)
     return {
@@ -176,7 +231,6 @@ def convergence(engine_domains: dict[str, set[str]]) -> dict:
         "convergence_score": round(len(inter) / len(union), 3) if union else None,
         "mean_pairwise_jaccard": round(sum(pair) / len(pair), 3) if pair else None,
     }
-
 
 
 def exclusive_domains(engine_domains: dict[str, set[str]]) -> dict[str, list[str]]:
@@ -227,6 +281,48 @@ def shared_url_ranks(ok_captures: dict[str, dict], n: int = 10) -> list[dict]:
     return out
 
 
+def leave_one_out_overlap(per_query: list[dict], engines: list[str]) -> dict[str, dict]:
+    """Leave-one-out overlap breakdown per focal engine.
+
+    For each focal engine ``f``:
+      * ``others_vs_others`` - mean pairwise domain Jaccard among the other engines.
+      * ``focal_vs_others`` - mean pairwise domain Jaccard between ``f`` and the others.
+      * ``gap`` - ``others_vs_others - focal_vs_others`` (positive means the other engines
+        agree with each other more than they agree with ``f``).
+    """
+    out: dict[str, dict] = {}
+    for focal in engines:
+        others_vals: list[float] = []
+        focal_vals: list[float] = []
+        q_compared = 0
+        for q in per_query:
+            q_others: list[float] = []
+            q_focal: list[float] = []
+            for p in q.get("pairwise") or []:
+                jd = p.get("domain_jaccard")
+                if jd is None:
+                    continue
+                a, b = p["engine_a"], p["engine_b"]
+                if a == focal or b == focal:
+                    q_focal.append(jd)
+                else:
+                    q_others.append(jd)
+            others_vals.extend(q_others)
+            focal_vals.extend(q_focal)
+            if q_others and q_focal:
+                q_compared += 1
+        ov = _mean(others_vals)
+        fv = _mean(focal_vals)
+        gap = round(ov - fv, 3) if (ov is not None and fv is not None) else None
+        out[focal] = {
+            "queries_compared": q_compared,
+            "others_vs_others": ov,
+            "focal_vs_others": fv,
+            "gap": gap,
+        }
+    return out
+
+
 def analyze_query(captures: dict[str, dict], n: int = 10, query: str = "") -> dict:
     """Compute per-query metrics.  ``captures`` maps engine -> capture dict."""
     ok = {e: c for e, c in captures.items() if c.get("status") in OK_STATUSES and c.get("results")}
@@ -254,6 +350,7 @@ def analyze_query(captures: dict[str, dict], n: int = 10, query: str = "") -> di
         "pairwise": pairwise,
         "convergence": convergence(doms),
         "diversity": {e: diversity(c["results"], n) for e, c in ok.items()},
+        "source_mix": {e: source_mix(c["results"], n) for e, c in ok.items()},
         "query_term_match": {e: query_term_match(query, c["results"], n) for e, c in ok.items()},
     }
 
@@ -271,6 +368,8 @@ def analyze_run(run: dict, n: int = 10) -> dict:
     pair_dom: dict[tuple, list] = defaultdict(list)
     pair_url: dict[tuple, list] = defaultdict(list)
     div_acc: dict[str, list] = defaultdict(list)
+    mix_counts: dict[str, Counter] = {e: Counter() for e in engines}
+    mix_queries: dict[str, int] = {e: 0 for e in engines}
     conv_scores, pair_means = [], []
     all_shared_counter: Counter = Counter()
     domain_freq: dict[str, Counter] = {e: Counter() for e in engines}
@@ -299,6 +398,12 @@ def analyze_run(run: dict, n: int = 10) -> dict:
         for e, d in m["diversity"].items():
             if d.get("results"):
                 div_acc[e].append(d)
+        for e, sm in m["source_mix"].items():
+            if sm.get("results"):
+                mix_queries[e] += 1
+                mix_counts[e]["mainstream_wikipedia"] += sm["mainstream_wikipedia_count"]
+                mix_counts[e]["institutional_primary"] += sm["institutional_primary_count"]
+                mix_counts[e]["independent_other"] += sm["independent_other_count"]
         for e, v in m["query_term_match"].items():
             if v is not None:
                 qtm[e].append(v)
@@ -354,6 +459,31 @@ def analyze_run(run: dict, n: int = 10) -> dict:
                 "primary_source_any_pct"]
         div_summary[e] = {"queries": len(lst), **{k: _mean([d.get(k) for d in lst]) for k in keys}}
 
+    source_mix_summary = {}
+    for e in engines:
+        main = mix_counts[e]["mainstream_wikipedia"]
+        inst = mix_counts[e]["institutional_primary"]
+        other = mix_counts[e]["independent_other"]
+        tot = main + inst + other
+        if not tot:
+            source_mix_summary[e] = {"queries": 0, "results": 0}
+            continue
+        main_pct, inst_pct, other_pct = _bucket_pcts(main, inst, other)
+        source_mix_summary[e] = {
+            "queries": mix_queries[e],
+            "results": tot,
+            "mainstream_wikipedia_count": main,
+            "institutional_primary_count": inst,
+            "independent_other_count": other,
+            "mainstream_wikipedia_pct": main_pct,
+            "institutional_primary_pct": inst_pct,
+            "independent_other_pct": other_pct,
+        }
+
+    qtm_mean = {e: _mean(qtm.get(e, [])) for e in engines}
+    qtm_mean_pct = {e: (round(100.0 * v, 1) if v is not None else None) for e, v in qtm_mean.items()}
+    low_match_counts = {e: sum(1 for x in low_match if x["engine"] == e) for e in engines}
+
     all_shared_urls.sort(key=lambda x: (-x["rank_spread"], x["min_rank"], x["id"]))
     spreads = [x["rank_spread"] for x in all_shared_urls]
     rank_shifts_summary = {
@@ -380,6 +510,7 @@ def analyze_run(run: dict, n: int = 10) -> dict:
         "total_results_captured": total_results,
         "coverage": cov_rows,
         "pairwise": pairwise_summary,
+        "leave_one_out": leave_one_out_overlap(per_query, engines),
         "convergence": {
             "queries_with_2plus_engines": len(conv_scores),
             "mean_convergence_score": _mean(conv_scores),
@@ -387,9 +518,12 @@ def analyze_run(run: dict, n: int = 10) -> dict:
             "domains_shared_by_all_engines_most_often": all_shared_counter.most_common(10),
         },
         "diversity": div_summary,
+        "source_mix": source_mix_summary,
         "query_term_match": {
             "threshold": LOW_MATCH_THRESHOLD,
-            "mean_by_engine": {e: _mean(qtm.get(e, [])) for e in engines},
+            "mean_by_engine": qtm_mean,
+            "mean_pct_by_engine": qtm_mean_pct,
+            "low_match_count_by_engine": low_match_counts,
             "low_match_captures": low_match,
         },
         "top_domains_per_engine": {e: domain_freq[e].most_common(10) for e in engines},
