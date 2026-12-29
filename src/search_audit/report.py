@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from . import __version__
+from .degraded import capture_method_label
 from .metrics import analyze_run
 
 
@@ -34,7 +35,7 @@ def write_summary_csv(run: dict, analysis: dict, path: Path) -> None:
     cols = ["query_id", "category", "query"]
     for e in engines:
         cols += [
-            f"{e}_status", f"{e}_method", f"{e}_results", f"{e}_unique_domains",
+            f"{e}_status", f"{e}_method", f"{e}_degraded_reason", f"{e}_results", f"{e}_unique_domains",
             f"{e}_wikipedia_pct", f"{e}_mainstream_pct", f"{e}_primary_source_any_pct",
             f"{e}_mainstream_wikipedia_pct", f"{e}_institutional_primary_pct", f"{e}_independent_other_pct",
         ]
@@ -53,7 +54,8 @@ def write_summary_csv(run: dict, analysis: dict, path: Path) -> None:
                 d = q["diversity"].get(e, {})
                 sm = (q.get("source_mix") or {}).get(e, {})
                 row[f"{e}_status"] = st.get("status", "not_run")
-                row[f"{e}_method"] = st.get("method", "")
+                row[f"{e}_method"] = capture_method_label(st.get("method")) if st.get("method") else ""
+                row[f"{e}_degraded_reason"] = "; ".join(st.get("degraded_reasons") or [])
                 row[f"{e}_results"] = st.get("results", 0)
                 row[f"{e}_unique_domains"] = d.get("unique_domains", "")
                 row[f"{e}_wikipedia_pct"] = d.get("wikipedia_pct", "")
@@ -91,15 +93,45 @@ def render_markdown(run: dict, analysis: dict) -> str:
 
     L.append("## 1. Engine coverage and block rate")
     L.append("")
-    L.append("| Engine | Method(s) | Attempted | OK | Empty | Blocked / CAPTCHA / rate-limited | Needs API key | Error | Success rate | Block rate |")
-    L.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    L.append("| Engine | Capture method(s) | Attempted | OK | Degraded | Blocked / CAPTCHA / rate-limited | Empty | Needs API key | Error | Success rate | Block rate | Degraded rate |")
+    L.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for e in engines:
         c = analysis["coverage"][e]
-        methods = sorted({q["captures"][e].get("method", "") for q in run["queries"] if e in q["captures"]})
-        L.append(f"| {e} | {', '.join(m for m in methods if m) or 'n/a'} | {c['attempted']} | {c['ok']} | {c['empty']} | "
-                 f"{c['blocked_or_captcha_or_rate_limited']} | {c['needs_api_key']} | {c['error']} | "
-                 f"{_fmt(c['success_rate_pct'], True)} | {_fmt(c['block_rate_pct'], True)} |")
+        methods = sorted({capture_method_label(q["captures"][e].get("method")) for q in run["queries"] if e in q["captures"]})
+        L.append(f"| {e} | {', '.join(m for m in methods if m) or 'n/a'} | {c['attempted']} | {c['ok']} | "
+                 f"{c.get('degraded', 0)} | {c['blocked_or_captcha_or_rate_limited']} | {c['empty']} | "
+                 f"{c['needs_api_key']} | {c['error']} | "
+                 f"{_fmt(c['success_rate_pct'], True)} | {_fmt(c['block_rate_pct'], True)} | "
+                 f"{_fmt(c.get('degraded_rate_pct'), True)} |")
     L.append("")
+    L.append("Capture method: **direct** = direct request to the engine's public pages; **serpapi** = collected through SerpApi; "
+             "**browser** = rendered in a browser; **api** = the engine's official search API. "
+             "OK counts captures used in the comparison metrics; degraded captures are listed in the next section.")
+    L.append("")
+
+    dg = analysis.get("degraded_captures")
+    if dg is not None:
+        L.append("## 1b. Degraded captures")
+        L.append("")
+        L.append("Automated requests can receive different, sometimes degraded, results from what a person sees in a browser. "
+                 "Toto labels how each result was captured and sets aside captures that look degraded.")
+        L.append("")
+        L.append(f"A capture is marked **degraded** when its query-term match is below {dg['match_threshold']:g}, or when the same engine "
+                 "returned an identical or near-identical result list (at least 80% of URLs in common) for two or more different "
+                 "queries in this run whose query terms share at most one word. Degraded captures are excluded from overlap, "
+                 "convergence, source mix, exclusive domains, rank shifts and on-topic averages, the same way blocked captures are. "
+                 "Their raw results stay in `results.json`. This is a descriptive collection check, not a judgment of any result.")
+        L.append("")
+        if dg["captures"]:
+            L.append("| Engine | Query | Capture method | Reason | Top 3 titles |")
+            L.append("|---|---|---|---|---|")
+            for d in dg["captures"]:
+                titles = "; ".join(_md_escape(t)[:80] for t in d["top_titles"]) or "-"
+                L.append(f"| {d['engine']} | {_md_escape(d['query'])} (`{d['id']}`) | {d['capture_method']} | "
+                         f"{_md_escape('; '.join(d['reasons']))} | {titles} |")
+        else:
+            L.append("No degraded captures were detected in this run.")
+        L.append("")
 
     L.append("## 2. Pairwise top-N overlap (mean Jaccard across queries)")
     L.append("")
@@ -267,11 +299,13 @@ def render_markdown(run: dict, analysis: dict) -> str:
             for e in engines:
                 c = q["captures"].get(e)
                 cell = ""
-                if c and c.get("status") == "ok":
+                if c and c.get("status") in ("ok", "degraded"):
                     rs = sorted(c["results"], key=lambda r: r["rank"])
                     if rank <= len(rs):
                         r = rs[rank - 1]
                         cell = f"{r['domain']}: {_md_escape(r['title'])[:70]}"
+                        if c.get("status") == "degraded":
+                            cell += " *(degraded)*" if rank == 1 else ""
                         any_cell = True
                 elif c and rank == 1:
                     cell = f"_{c.get('status')}_"
@@ -280,7 +314,8 @@ def render_markdown(run: dict, analysis: dict) -> str:
             if not any_cell and rank > 1:
                 break
             L.append(f"| {rank} | " + " | ".join(row) + " |")
-        notes = [f"{e}: {c.get('status')} via {c.get('method')}" + (f" ({c.get('note')})" if c.get("note") else "")
+        notes = [f"{e}: {c.get('status')} via {capture_method_label(c.get('method'))}"
+                 + (f" ({'; '.join(c.get('degraded_reasons') or [])})" if c.get("status") == "degraded" else "") + (f" ({c.get('note')})" if c.get("note") else "")
                  for e, c in q["captures"].items() if c.get("status") != "ok" or c.get("note")]
         if notes:
             L.append("")
@@ -290,15 +325,19 @@ def render_markdown(run: dict, analysis: dict) -> str:
     L.append("Metrics describe *where engines agree or differ*; they do not judge whether any result is true or false. "
              "Results vary by time, location, language and personalization settings.")
     L.append("")
+    L.append("Automated requests can receive different, sometimes degraded, results from what a person sees in a browser. "
+             "Toto labels how each result was captured and sets aside captures that look degraded.")
+    L.append("")
     return "\n".join(L)
 
 
-def write_report(run_dir: str | Path, n: int | None = None) -> dict:
+def write_report(run_dir: str | Path, n: int | None = None,
+                 degraded_match_threshold: float | None = None) -> dict:
     """Analyze a run directory and write results.json (with analysis), summary.csv, report.md."""
     run_dir = Path(run_dir)
     run = load_run(run_dir)
     top = n or run.get("top_n", 10)
-    analysis = analyze_run(run, top)
+    analysis = analyze_run(run, top, degraded_match_threshold)
     run["analysis"] = analysis
     with open(run_dir / "results.json", "w", encoding="utf-8") as f:
         json.dump(run, f, indent=2, ensure_ascii=False)

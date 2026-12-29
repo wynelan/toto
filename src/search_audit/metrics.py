@@ -3,7 +3,9 @@
 All metrics are computed on the top-N organic results of each engine for a
 query.  Only captures with status ``ok`` (at least one organic result) are
 compared; blocked, rate-limited, empty or failed captures are excluded from
-overlap math and counted in the coverage / block-rate table instead.
+overlap math and counted in the coverage / block-rate table instead.  Captures
+marked ``degraded`` by the degraded-capture check (see ``degraded.py``) are
+excluded the same way and counted in their own coverage column.
 """
 from __future__ import annotations
 
@@ -342,7 +344,10 @@ def analyze_query(captures: dict[str, dict], n: int = 10, query: str = "") -> di
     return {
         "top_n": n,
         "engine_status": {e: {"status": c.get("status"), "method": c.get("method"),
-                              "results": len(c.get("results") or []), "note": c.get("note", "")}
+                              "capture_method": c.get("capture_method"),
+                              "results": len(c.get("results") or []), "note": c.get("note", ""),
+                              **({"degraded_reasons": c.get("degraded_reasons", [])}
+                                 if c.get("status") == "degraded" else {})}
                           for e, c in captures.items()},
         "domains": {e: sorted(s) for e, s in doms.items()},
         "exclusive_domains": exclusive_domains(doms),
@@ -360,8 +365,20 @@ def _mean(vals):
     return round(sum(vals) / len(vals), 3) if vals else None
 
 
-def analyze_run(run: dict, n: int = 10) -> dict:
-    """Compute per-query and aggregate metrics for a whole run dict."""
+def analyze_run(run: dict, n: int = 10,
+                degraded_match_threshold: float | None = None) -> dict:
+    """Compute per-query and aggregate metrics for a whole run dict.
+
+    Runs the degraded-capture check first (marking captures in ``run``) and labels
+    every capture with its capture method.  ``degraded_match_threshold`` defaults to
+    ``DEFAULT_DEGRADED_MATCH_THRESHOLD`` (0.25).
+    """
+    from .degraded import (DEFAULT_DEGRADED_MATCH_THRESHOLD, capture_method_label,
+                           detect_degraded, label_capture_methods)
+    if degraded_match_threshold is None:
+        degraded_match_threshold = DEFAULT_DEGRADED_MATCH_THRESHOLD
+    label_capture_methods(run)
+    degraded = detect_degraded(run, n, degraded_match_threshold)
     engines = run["engines"]
     per_query = []
     coverage = {e: Counter() for e in engines}
@@ -439,6 +456,10 @@ def analyze_run(run: dict, n: int = 10) -> dict:
             "error": c.get("error", 0),
             "success_rate_pct": round(100.0 * ok / attempted, 1) if attempted else None,
             "block_rate_pct": round(100.0 * blocked / attempted, 1) if attempted else None,
+            "degraded": c.get("degraded", 0),
+            "degraded_rate_pct": round(100.0 * c.get("degraded", 0) / attempted, 1) if attempted else None,
+            "methods": sorted({capture_method_label(q["captures"][e].get("method"))
+                               for q in run["queries"] if e in (q.get("captures") or {})}),
             "status_counts": dict(c),
         }
 
@@ -504,11 +525,27 @@ def analyze_run(run: dict, n: int = 10) -> dict:
         for e in engines
     }
 
+    degraded_by_rule = {
+        e: {
+            "low_query_term_match": sum(1 for d in degraded if d["engine"] == e and "low_query_term_match" in d["rules"]),
+            "duplicate_list": sum(1 for d in degraded if d["engine"] == e and "duplicate_list" in d["rules"]),
+        }
+        for e in engines
+    }
+
     return {
         "top_n": n,
         "queries": nq,
         "total_results_captured": total_results,
         "coverage": cov_rows,
+        "degraded_captures": {
+            "match_threshold": degraded_match_threshold,
+            "duplicate_similarity": 0.8,
+            "total": len(degraded),
+            "count_by_engine": {e: sum(1 for d in degraded if d["engine"] == e) for e in engines},
+            "by_rule_by_engine": degraded_by_rule,
+            "captures": degraded,
+        },
         "pairwise": pairwise_summary,
         "leave_one_out": leave_one_out_overlap(per_query, engines),
         "convergence": {

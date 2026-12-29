@@ -108,7 +108,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:35:00Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -173,7 +174,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:35:12Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -274,7 +276,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:35:22Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -348,7 +351,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:35:23Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -447,7 +451,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:35:25Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -548,7 +553,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:35:26Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -649,12 +655,13 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:35:34Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
           "query": "Gulf of Tonkin incident NSA declassified",
-          "status": "ok",
+          "status": "degraded",
           "method": "serpapi:yahoo",
           "captured_at": "2026-12-17T22:35:36Z",
           "http_status": 200,
@@ -750,6 +757,11 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:35:36Z"
             }
+          ],
+          "capture_method": "serpapi",
+          "collected_status": "ok",
+          "degraded_reasons": [
+            "low query-term match (0.200 < 0.25)"
           ]
         }
       }
@@ -849,7 +861,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:35:37Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -905,7 +918,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:35:38Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -1006,7 +1020,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:35:42Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -1080,7 +1095,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:35:44Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -1170,7 +1186,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:35:47Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -1271,7 +1288,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:35:48Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -1372,7 +1390,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:35:50Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -1446,7 +1465,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:35:52Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -1545,7 +1565,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:35:53Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -1601,7 +1622,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:35:55Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -1702,7 +1724,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:36:06Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -1776,7 +1799,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:36:08Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -1866,7 +1890,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:36:10Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -1958,7 +1983,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:36:11Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -2059,7 +2085,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:36:13Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -2133,7 +2160,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:36:19Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -2223,7 +2251,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:36:21Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -2279,7 +2308,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:36:22Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -2380,7 +2410,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:36:26Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -2454,7 +2485,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:36:27Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -2553,7 +2585,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:36:29Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -2609,7 +2642,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:36:29Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -2710,7 +2744,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:36:42Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -2784,7 +2819,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:36:43Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -2883,12 +2919,13 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:36:45Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
           "query": "police misconduct database qualified immunity",
-          "status": "ok",
+          "status": "degraded",
           "method": "serpapi:bing",
           "captured_at": "2026-12-17T22:36:47Z",
           "http_status": 200,
@@ -2984,6 +3021,11 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:36:47Z"
             }
+          ],
+          "capture_method": "serpapi",
+          "collected_status": "ok",
+          "degraded_reasons": [
+            "low query-term match (0.200 < 0.25)"
           ]
         },
         "ddg": {
@@ -3085,7 +3127,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:37:00Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -3159,7 +3202,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:37:01Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -3249,12 +3293,13 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:37:08Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
           "query": "Assange Snowden leaked documents Wikileaks",
-          "status": "ok",
+          "status": "degraded",
           "method": "serpapi:bing",
           "captured_at": "2026-12-17T22:37:21Z",
           "http_status": 200,
@@ -3350,6 +3395,11 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:37:21Z"
             }
+          ],
+          "capture_method": "serpapi",
+          "collected_status": "ok",
+          "degraded_reasons": [
+            "low query-term match (0.000 < 0.25)"
           ]
         },
         "ddg": {
@@ -3451,7 +3501,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:37:42Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -3525,7 +3576,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:37:43Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -3624,7 +3676,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:37:45Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -3725,7 +3778,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:37:47Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -3826,7 +3880,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:37:47Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -3900,7 +3955,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:37:49Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -3999,7 +4055,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:37:50Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -4100,7 +4157,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:37:52Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -4201,7 +4259,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:38:04Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -4275,7 +4334,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:38:07Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -4374,7 +4434,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:38:09Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -4475,7 +4536,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:38:10Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -4576,7 +4638,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:38:17Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -4650,7 +4713,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:38:19Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -4731,7 +4795,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:38:21Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -4796,7 +4861,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:38:22Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -4897,7 +4963,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:38:27Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -4971,7 +5038,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:38:30Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -5061,7 +5129,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:38:32Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -5162,7 +5231,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:38:32Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -5263,7 +5333,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:38:33Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -5337,7 +5408,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:38:36Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -5427,7 +5499,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:38:50Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -5528,7 +5601,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:38:51Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -5629,7 +5703,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:39:07Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -5703,7 +5778,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:39:08Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -5793,7 +5869,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:39:16Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -5894,7 +5971,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:39:36Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -5995,7 +6073,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:39:39Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -6069,7 +6148,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:39:42Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -6168,7 +6248,8 @@
               "engine": "google",
               "captured_at": "2026-12-17T22:39:56Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -6269,7 +6350,8 @@
               "engine": "bing",
               "captured_at": "2026-12-17T22:40:08Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -6370,7 +6452,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-17T22:40:09Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -6444,7 +6527,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-17T22:40:10Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -6543,7 +6627,8 @@
               "engine": "google",
               "captured_at": "2026-12-28T09:50:38Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -6644,7 +6729,8 @@
               "engine": "bing",
               "captured_at": "2026-12-28T09:50:41Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -6745,7 +6831,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-28T09:50:43Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -6819,7 +6906,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-28T09:50:44Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -6918,7 +7006,8 @@
               "engine": "google",
               "captured_at": "2026-12-28T09:50:50Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -7019,7 +7108,8 @@
               "engine": "bing",
               "captured_at": "2026-12-28T09:50:55Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -7120,7 +7210,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-28T09:50:58Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -7194,7 +7285,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-28T09:51:00Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -7293,7 +7385,8 @@
               "engine": "google",
               "captured_at": "2026-12-28T09:51:01Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -7394,7 +7487,8 @@
               "engine": "bing",
               "captured_at": "2026-12-28T09:51:06Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -7495,7 +7589,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-28T09:51:09Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -7569,7 +7664,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-28T09:51:12Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -7659,7 +7755,8 @@
               "engine": "google",
               "captured_at": "2026-12-28T09:51:13Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -7760,7 +7857,8 @@
               "engine": "bing",
               "captured_at": "2026-12-28T09:51:21Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -7861,7 +7959,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-28T09:51:23Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -7935,7 +8034,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-28T09:51:27Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -8034,7 +8134,8 @@
               "engine": "google",
               "captured_at": "2026-12-28T09:51:28Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -8135,7 +8236,8 @@
               "engine": "bing",
               "captured_at": "2026-12-28T09:51:36Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -8236,7 +8338,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-28T09:51:38Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -8310,7 +8413,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-28T09:51:39Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -8409,7 +8513,8 @@
               "engine": "google",
               "captured_at": "2026-12-28T09:51:40Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -8501,7 +8606,8 @@
               "engine": "bing",
               "captured_at": "2026-12-28T09:51:45Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -8602,7 +8708,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-28T09:51:47Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -8676,7 +8783,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-28T09:52:20Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -8766,7 +8874,8 @@
               "engine": "google",
               "captured_at": "2026-12-28T09:52:21Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -8867,7 +8976,8 @@
               "engine": "bing",
               "captured_at": "2026-12-28T09:52:23Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -8968,7 +9078,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-28T09:52:25Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -9042,7 +9153,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-28T09:52:27Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -9141,7 +9253,8 @@
               "engine": "google",
               "captured_at": "2026-12-28T09:52:27Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -9170,7 +9283,8 @@
               "engine": "bing",
               "captured_at": "2026-12-28T09:52:39Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -9271,7 +9385,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-28T09:52:42Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -9345,7 +9460,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-28T09:52:44Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     },
@@ -9444,7 +9560,8 @@
               "engine": "google",
               "captured_at": "2026-12-28T09:52:45Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "bing": {
           "engine": "bing",
@@ -9545,7 +9662,8 @@
               "engine": "bing",
               "captured_at": "2026-12-28T09:52:50Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "ddg": {
           "engine": "ddg",
@@ -9646,7 +9764,8 @@
               "engine": "ddg",
               "captured_at": "2026-12-28T09:52:52Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         },
         "yahoo": {
           "engine": "yahoo",
@@ -9720,7 +9839,8 @@
               "engine": "yahoo",
               "captured_at": "2026-12-28T09:52:53Z"
             }
-          ]
+          ],
+          "capture_method": "serpapi"
         }
       }
     }
@@ -9740,21 +9860,32 @@
         "error": 0,
         "success_rate_pct": 100.0,
         "block_rate_pct": 0.0,
+        "degraded": 0,
+        "degraded_rate_pct": 0.0,
+        "methods": [
+          "serpapi"
+        ],
         "status_counts": {
           "ok": 27
         }
       },
       "bing": {
         "attempted": 27,
-        "ok": 27,
+        "ok": 25,
         "empty": 0,
         "blocked_or_captcha_or_rate_limited": 0,
         "needs_api_key": 0,
         "error": 0,
-        "success_rate_pct": 100.0,
+        "success_rate_pct": 92.6,
         "block_rate_pct": 0.0,
+        "degraded": 2,
+        "degraded_rate_pct": 7.4,
+        "methods": [
+          "serpapi"
+        ],
         "status_counts": {
-          "ok": 27
+          "ok": 25,
+          "degraded": 2
         }
       },
       "ddg": {
@@ -9766,45 +9897,144 @@
         "error": 0,
         "success_rate_pct": 100.0,
         "block_rate_pct": 0.0,
+        "degraded": 0,
+        "degraded_rate_pct": 0.0,
+        "methods": [
+          "serpapi"
+        ],
         "status_counts": {
           "ok": 27
         }
       },
       "yahoo": {
         "attempted": 27,
-        "ok": 27,
+        "ok": 26,
         "empty": 0,
         "blocked_or_captcha_or_rate_limited": 0,
         "needs_api_key": 0,
         "error": 0,
-        "success_rate_pct": 100.0,
+        "success_rate_pct": 96.3,
         "block_rate_pct": 0.0,
+        "degraded": 1,
+        "degraded_rate_pct": 3.7,
+        "methods": [
+          "serpapi"
+        ],
         "status_counts": {
-          "ok": 27
+          "ok": 26,
+          "degraded": 1
         }
       }
+    },
+    "degraded_captures": {
+      "match_threshold": 0.25,
+      "duplicate_similarity": 0.8,
+      "total": 3,
+      "count_by_engine": {
+        "google": 0,
+        "bing": 2,
+        "ddg": 0,
+        "yahoo": 1
+      },
+      "by_rule_by_engine": {
+        "google": {
+          "low_query_term_match": 0,
+          "duplicate_list": 0
+        },
+        "bing": {
+          "low_query_term_match": 2,
+          "duplicate_list": 0
+        },
+        "ddg": {
+          "low_query_term_match": 0,
+          "duplicate_list": 0
+        },
+        "yahoo": {
+          "low_query_term_match": 1,
+          "duplicate_list": 0
+        }
+      },
+      "captures": [
+        {
+          "id": "gulf-tonkin",
+          "query": "Gulf of Tonkin incident NSA declassified",
+          "engine": "yahoo",
+          "method": "serpapi:yahoo",
+          "capture_method": "serpapi",
+          "rules": [
+            "low_query_term_match"
+          ],
+          "reasons": [
+            "low query-term match (0.200 < 0.25)"
+          ],
+          "query_term_match": 0.2,
+          "top_titles": [
+            "Gulf News: Latest UAE news, Dubai news, Business, travel news,...",
+            "List of gulfs - Wikipedia",
+            "Gulf Coast News and Weather - Latest Fort Myers, Naples, Florida..."
+          ]
+        },
+        {
+          "id": "left-police",
+          "query": "police misconduct database qualified immunity",
+          "engine": "bing",
+          "method": "serpapi:bing",
+          "capture_method": "serpapi",
+          "rules": [
+            "low_query_term_match"
+          ],
+          "reasons": [
+            "low query-term match (0.200 < 0.25)"
+          ],
+          "query_term_match": 0.2,
+          "top_titles": [
+            "Home - Pasco Sheriff's Office",
+            "Police - Wikipedia",
+            "Police | Definition, History, Organizations, & Facts | Britannica"
+          ]
+        },
+        {
+          "id": "assange-snowden",
+          "query": "Assange Snowden leaked documents Wikileaks",
+          "engine": "bing",
+          "method": "serpapi:bing",
+          "capture_method": "serpapi",
+          "rules": [
+            "low_query_term_match"
+          ],
+          "reasons": [
+            "low query-term match (0.000 < 0.25)"
+          ],
+          "query_term_match": 0.0,
+          "top_titles": [
+            "CBS Colorado | Local Breaking News, Sports, Weather & Videos",
+            "Colorado Democrats introduce bill to legalize prostitution - CBS News",
+            "Colorado's Attorney General prepares for legal battle over ... - CBS News"
+          ]
+        }
+      ]
     },
     "pairwise": [
       {
         "engine_a": "bing",
         "engine_b": "ddg",
-        "queries_compared": 27,
-        "mean_domain_jaccard": 0.593,
-        "mean_url_jaccard": 0.519
+        "queries_compared": 25,
+        "mean_domain_jaccard": 0.638,
+        "mean_url_jaccard": 0.561
       },
       {
         "engine_a": "bing",
         "engine_b": "google",
-        "queries_compared": 27,
-        "mean_domain_jaccard": 0.231,
-        "mean_url_jaccard": 0.125
+        "queries_compared": 25,
+        "mean_domain_jaccard": 0.249,
+        "mean_url_jaccard": 0.135
       },
       {
         "engine_a": "bing",
         "engine_b": "yahoo",
-        "queries_compared": 27,
-        "mean_domain_jaccard": 0.493,
-        "mean_url_jaccard": 0.451
+        "queries_compared": 24,
+        "mean_domain_jaccard": 0.549,
+        "mean_url_jaccard": 0.507
       },
       {
         "engine_a": "ddg",
@@ -9816,48 +10046,48 @@
       {
         "engine_a": "ddg",
         "engine_b": "yahoo",
-        "queries_compared": 27,
-        "mean_domain_jaccard": 0.598,
-        "mean_url_jaccard": 0.556
+        "queries_compared": 26,
+        "mean_domain_jaccard": 0.618,
+        "mean_url_jaccard": 0.577
       },
       {
         "engine_a": "google",
         "engine_b": "yahoo",
-        "queries_compared": 27,
-        "mean_domain_jaccard": 0.274,
-        "mean_url_jaccard": 0.145
+        "queries_compared": 26,
+        "mean_domain_jaccard": 0.281,
+        "mean_url_jaccard": 0.151
       }
     ],
     "leave_one_out": {
       "google": {
         "queries_compared": 27,
-        "others_vs_others": 0.561,
-        "focal_vs_others": 0.261,
-        "gap": 0.3
+        "others_vs_others": 0.603,
+        "focal_vs_others": 0.27,
+        "gap": 0.333
       },
       "bing": {
-        "queries_compared": 27,
-        "others_vs_others": 0.384,
-        "focal_vs_others": 0.439,
-        "gap": -0.055
+        "queries_compared": 25,
+        "others_vs_others": 0.392,
+        "focal_vs_others": 0.478,
+        "gap": -0.086
       },
       "ddg": {
         "queries_compared": 27,
-        "others_vs_others": 0.333,
-        "focal_vs_others": 0.49,
-        "gap": -0.157
+        "others_vs_others": 0.356,
+        "focal_vs_others": 0.507,
+        "gap": -0.151
       },
       "yahoo": {
-        "queries_compared": 27,
-        "others_vs_others": 0.368,
-        "focal_vs_others": 0.455,
-        "gap": -0.087
+        "queries_compared": 26,
+        "others_vs_others": 0.386,
+        "focal_vs_others": 0.481,
+        "gap": -0.095
       }
     },
     "convergence": {
       "queries_with_2plus_engines": 27,
-      "mean_convergence_score": 0.157,
-      "mean_pairwise_jaccard": 0.411,
+      "mean_convergence_score": 0.186,
+      "mean_pairwise_jaccard": 0.433,
       "domains_shared_by_all_engines_most_often": [
         [
           "wikipedia.org",
@@ -9868,11 +10098,11 @@
           5
         ],
         [
-          "cia.gov",
-          3
+          "gwu.edu",
+          4
         ],
         [
-          "gwu.edu",
+          "cia.gov",
           3
         ],
         [
@@ -9884,19 +10114,19 @@
           2
         ],
         [
-          "archive.org",
+          "britannica.com",
+          2
+        ],
+        [
+          "justice.gov",
+          2
+        ],
+        [
+          "nsa.gov",
           1
         ],
         [
-          "nytimes.com",
-          1
-        ],
-        [
-          "time.com",
-          1
-        ],
-        [
-          "popularmechanics.com",
+          "usni.org",
           1
         ]
       ]
@@ -9916,17 +10146,17 @@
         "primary_source_any_pct": 37.83
       },
       "bing": {
-        "queries": 27,
-        "unique_domains": 6.889,
-        "unique_domain_ratio": 0.817,
-        "top_domain_share_pct": 26.704,
-        "wikipedia_pct": 10.537,
-        "mainstream_pct": 22.8,
-        "primary_gov_pct": 16.252,
-        "edu_pct": 4.774,
-        "court_pct": 0.741,
-        "archive_pct": 3.167,
-        "primary_source_any_pct": 24.937
+        "queries": 25,
+        "unique_domains": 7.08,
+        "unique_domain_ratio": 0.847,
+        "top_domain_share_pct": 24.04,
+        "wikipedia_pct": 10.58,
+        "mainstream_pct": 19.424,
+        "primary_gov_pct": 17.152,
+        "edu_pct": 5.156,
+        "court_pct": 0.8,
+        "archive_pct": 3.42,
+        "primary_source_any_pct": 26.532
       },
       "ddg": {
         "queries": 27,
@@ -9942,17 +10172,17 @@
         "primary_source_any_pct": 27.407
       },
       "yahoo": {
-        "queries": 27,
-        "unique_domains": 6.037,
-        "unique_domain_ratio": 0.848,
-        "top_domain_share_pct": 26.689,
-        "wikipedia_pct": 12.393,
-        "mainstream_pct": 22.281,
-        "primary_gov_pct": 19.056,
-        "edu_pct": 4.767,
-        "court_pct": 1.059,
-        "archive_pct": 2.119,
-        "primary_source_any_pct": 26.989
+        "queries": 26,
+        "unique_domains": 5.923,
+        "unique_domain_ratio": 0.846,
+        "top_domain_share_pct": 26.946,
+        "wikipedia_pct": 12.1,
+        "mainstream_pct": 21.985,
+        "primary_gov_pct": 19.788,
+        "edu_pct": 4.95,
+        "court_pct": 1.1,
+        "archive_pct": 2.2,
+        "primary_source_any_pct": 28.027
       }
     },
     "source_mix": {
@@ -9967,14 +10197,14 @@
         "independent_other_pct": 45.7
       },
       "bing": {
-        "queries": 27,
-        "results": 232,
-        "mainstream_wikipedia_count": 51,
-        "institutional_primary_count": 58,
-        "independent_other_count": 123,
-        "mainstream_wikipedia_pct": 22.0,
-        "institutional_primary_pct": 25.0,
-        "independent_other_pct": 53.0
+        "queries": 25,
+        "results": 212,
+        "mainstream_wikipedia_count": 38,
+        "institutional_primary_count": 57,
+        "independent_other_count": 117,
+        "mainstream_wikipedia_pct": 17.9,
+        "institutional_primary_pct": 26.9,
+        "independent_other_pct": 55.2
       },
       "ddg": {
         "queries": 27,
@@ -9987,55 +10217,37 @@
         "independent_other_pct": 51.1
       },
       "yahoo": {
-        "queries": 27,
-        "results": 192,
-        "mainstream_wikipedia_count": 43,
+        "queries": 26,
+        "results": 182,
+        "mainstream_wikipedia_count": 40,
         "institutional_primary_count": 51,
-        "independent_other_count": 98,
-        "mainstream_wikipedia_pct": 22.4,
-        "institutional_primary_pct": 26.6,
-        "independent_other_pct": 51.0
+        "independent_other_count": 91,
+        "mainstream_wikipedia_pct": 22.0,
+        "institutional_primary_pct": 28.0,
+        "independent_other_pct": 50.0
       }
     },
     "query_term_match": {
       "threshold": 0.5,
       "mean_by_engine": {
         "google": 0.977,
-        "bing": 0.838,
+        "bing": 0.897,
         "ddg": 0.994,
-        "yahoo": 0.935
+        "yahoo": 0.963
       },
       "mean_pct_by_engine": {
         "google": 97.7,
-        "bing": 83.8,
+        "bing": 89.7,
         "ddg": 99.4,
-        "yahoo": 93.5
+        "yahoo": 96.3
       },
       "low_match_count_by_engine": {
         "google": 0,
-        "bing": 5,
+        "bing": 3,
         "ddg": 0,
-        "yahoo": 1
+        "yahoo": 0
       },
       "low_match_captures": [
-        {
-          "id": "gulf-tonkin",
-          "query": "Gulf of Tonkin incident NSA declassified",
-          "engine": "yahoo",
-          "query_term_match": 0.2
-        },
-        {
-          "id": "left-police",
-          "query": "police misconduct database qualified immunity",
-          "engine": "bing",
-          "query_term_match": 0.2
-        },
-        {
-          "id": "assange-snowden",
-          "query": "Assange Snowden leaked documents Wikileaks",
-          "engine": "bing",
-          "query_term_match": 0.0
-        },
         {
           "id": "fluoride-iq",
           "query": "fluoride IQ children study",
@@ -10071,11 +10283,11 @@
           5
         ],
         [
-          "house.gov",
+          "gwu.edu",
           4
         ],
         [
-          "gwu.edu",
+          "house.gov",
           4
         ],
         [
@@ -10095,29 +10307,25 @@
           3
         ],
         [
-          "archives.gov",
+          "nytimes.com",
           3
         ]
       ],
       "bing": [
         [
           "wikipedia.org",
-          16
+          15
         ],
         [
           "nih.gov",
           5
         ],
         [
-          "archive.org",
-          4
-        ],
-        [
           "gwu.edu",
           4
         ],
         [
-          "britannica.com",
+          "archive.org",
           4
         ],
         [
@@ -10133,11 +10341,15 @@
           3
         ],
         [
+          "britannica.com",
+          3
+        ],
+        [
           "time.com",
           2
         ],
         [
-          "cbsnews.com",
+          "npr.org",
           2
         ]
       ],
@@ -10171,11 +10383,11 @@
           3
         ],
         [
-          "newsweek.com",
+          "usatoday.com",
           3
         ],
         [
-          "usatoday.com",
+          "newsweek.com",
           3
         ],
         [
@@ -10186,15 +10398,11 @@
       "yahoo": [
         [
           "wikipedia.org",
-          18
+          17
         ],
         [
           "nih.gov",
           5
-        ],
-        [
-          "britannica.com",
-          4
         ],
         [
           "gwu.edu",
@@ -10213,6 +10421,10 @@
           3
         ],
         [
+          "britannica.com",
+          3
+        ],
+        [
           "justice.gov",
           3
         ],
@@ -10221,7 +10433,7 @@
           2
         ],
         [
-          "nationalgeographic.org",
+          "archives.gov",
           2
         ]
       ]
@@ -10274,13 +10486,9 @@
         ]
       },
       "bing": {
-        "total_exclusive_instances": 37,
-        "mean_exclusive_per_query": 1.37,
+        "total_exclusive_instances": 29,
+        "mean_exclusive_per_query": 1.16,
         "top_exclusive_domains": [
-          [
-            "britannica.com",
-            2
-          ],
           [
             "springer.com",
             2
@@ -10302,19 +10510,23 @@
             1
           ],
           [
-            "fox13news.com",
+            "sagepub.com",
             1
           ],
           [
-            "greaterpasco.com",
+            "britannica.com",
             1
           ],
           [
-            "miami.gov",
+            "cdc.gov",
             1
           ],
           [
-            "pascosheriff.com",
+            "healthline.com",
+            1
+          ],
+          [
+            "medicalnewstoday.com",
             1
           ]
         ]
@@ -10366,47 +10578,39 @@
         ]
       },
       "yahoo": {
-        "total_exclusive_instances": 16,
-        "mean_exclusive_per_query": 0.593,
+        "total_exclusive_instances": 8,
+        "mean_exclusive_per_query": 0.308,
         "top_exclusive_domains": [
-          [
-            "britannica.com",
-            1
-          ],
-          [
-            "cambridge.org",
-            1
-          ],
-          [
-            "gulfair.com",
-            1
-          ],
-          [
-            "gulfcoastnewsnow.com",
-            1
-          ],
-          [
-            "gulfinc.com",
-            1
-          ],
-          [
-            "gulfnews.com",
-            1
-          ],
-          [
-            "merriam-webster.com",
-            1
-          ],
-          [
-            "nationalgeographic.org",
-            1
-          ],
           [
             "npr.org",
             1
           ],
           [
             "govfacts.org",
+            1
+          ],
+          [
+            "journalistsresource.org",
+            1
+          ],
+          [
+            "mdpi.com",
+            1
+          ],
+          [
+            "rxlist.com",
+            1
+          ],
+          [
+            "carnegieendowment.org",
+            1
+          ],
+          [
+            "mediaite.com",
+            1
+          ],
+          [
+            "springer.com",
             1
           ]
         ]
@@ -10655,24 +10859,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 6,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -11043,26 +11251,33 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
-            "status": "ok",
+            "status": "degraded",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 10,
-            "note": "cached"
+            "note": "cached",
+            "degraded_reasons": [
+              "low query-term match (0.200 < 0.25)"
+            ]
           }
         },
         "domains": {
@@ -11090,17 +11305,6 @@
             "nsa.gov",
             "usni.org",
             "wikipedia.org"
-          ],
-          "yahoo": [
-            "britannica.com",
-            "cambridge.org",
-            "gulfair.com",
-            "gulfcoastnewsnow.com",
-            "gulfinc.com",
-            "gulfnews.com",
-            "merriam-webster.com",
-            "nationalgeographic.org",
-            "wikipedia.org"
           ]
         },
         "exclusive_domains": {
@@ -11108,17 +11312,7 @@
             "warcrumbs.com"
           ],
           "ddg": [],
-          "google": [],
-          "yahoo": [
-            "britannica.com",
-            "cambridge.org",
-            "gulfair.com",
-            "gulfcoastnewsnow.com",
-            "gulfinc.com",
-            "gulfnews.com",
-            "merriam-webster.com",
-            "nationalgeographic.org"
-          ]
+          "google": []
         },
         "shared_url_ranks": [
           {
@@ -11266,16 +11460,6 @@
             "shared_urls": 5
           },
           {
-            "engine_a": "bing",
-            "engine_b": "yahoo",
-            "domain_jaccard": 0.062,
-            "url_jaccard": 0.0,
-            "shared_domains": [
-              "wikipedia.org"
-            ],
-            "shared_urls": 0
-          },
-          {
             "engine_a": "ddg",
             "engine_b": "google",
             "domain_jaccard": 0.571,
@@ -11287,42 +11471,24 @@
               "wikipedia.org"
             ],
             "shared_urls": 6
-          },
-          {
-            "engine_a": "ddg",
-            "engine_b": "yahoo",
-            "domain_jaccard": 0.067,
-            "url_jaccard": 0.0,
-            "shared_domains": [
-              "wikipedia.org"
-            ],
-            "shared_urls": 0
-          },
-          {
-            "engine_a": "google",
-            "engine_b": "yahoo",
-            "domain_jaccard": 0.083,
-            "url_jaccard": 0.0,
-            "shared_domains": [
-              "wikipedia.org"
-            ],
-            "shared_urls": 0
           }
         ],
         "convergence": {
           "engines_compared": [
             "bing",
             "ddg",
-            "google",
-            "yahoo"
+            "google"
           ],
           "shared_by_all": [
+            "gwu.edu",
+            "nsa.gov",
+            "usni.org",
             "wikipedia.org"
           ],
-          "union_domains": 16,
+          "union_domains": 8,
           "domains_shared_by_2plus": 7,
-          "convergence_score": 0.062,
-          "mean_pairwise_jaccard": 0.36
+          "convergence_score": 0.5,
+          "mean_pairwise_jaccard": 0.649
         },
         "diversity": {
           "google": {
@@ -11366,20 +11532,6 @@
             "court_pct": 0.0,
             "archive_pct": 10.0,
             "primary_source_any_pct": 60.0
-          },
-          "yahoo": {
-            "results": 10,
-            "unique_domains": 9,
-            "unique_domain_ratio": 0.9,
-            "top_domain": "wikipedia.org",
-            "top_domain_share_pct": 20.0,
-            "wikipedia_pct": 20.0,
-            "mainstream_pct": 30.0,
-            "primary_gov_pct": 0.0,
-            "edu_pct": 0.0,
-            "court_pct": 0.0,
-            "archive_pct": 0.0,
-            "primary_source_any_pct": 0.0
           }
         },
         "source_mix": {
@@ -11409,22 +11561,12 @@
             "mainstream_wikipedia_pct": 20.0,
             "institutional_primary_pct": 60.0,
             "independent_other_pct": 20.0
-          },
-          "yahoo": {
-            "results": 10,
-            "mainstream_wikipedia_count": 3,
-            "institutional_primary_count": 0,
-            "independent_other_count": 7,
-            "mainstream_wikipedia_pct": 30.0,
-            "institutional_primary_pct": 0.0,
-            "independent_other_pct": 70.0
           }
         },
         "query_term_match": {
           "google": 1.0,
           "bing": 1.0,
-          "ddg": 1.0,
-          "yahoo": 0.2
+          "ddg": 1.0
         }
       },
       {
@@ -11436,24 +11578,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 5,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -11825,24 +11971,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 8,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -12231,24 +12381,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 5,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -12607,24 +12761,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 8,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -13006,24 +13164,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 8,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 5,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -13383,24 +13545,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 5,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -13784,24 +13950,31 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
-            "status": "ok",
+            "status": "degraded",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
-            "note": "cached"
+            "note": "cached",
+            "degraded_reasons": [
+              "low query-term match (0.200 < 0.25)"
+            ]
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -13817,16 +13990,6 @@
             "ncsl.org",
             "policinginstitute.org",
             "sagepub.com"
-          ],
-          "bing": [
-            "britannica.com",
-            "fox13news.com",
-            "greaterpasco.com",
-            "miami.gov",
-            "pascosheriff.com",
-            "patch.com",
-            "recentlybooked.com",
-            "wikipedia.org"
           ],
           "ddg": [
             "centerforjusticeresearch.org",
@@ -13848,15 +14011,6 @@
           ]
         },
         "exclusive_domains": {
-          "bing": [
-            "britannica.com",
-            "fox13news.com",
-            "greaterpasco.com",
-            "miami.gov",
-            "pascosheriff.com",
-            "patch.com",
-            "recentlybooked.com"
-          ],
           "ddg": [
             "ij.org",
             "policemisconductlitigation.com"
@@ -13938,34 +14092,6 @@
         ],
         "pairwise": [
           {
-            "engine_a": "bing",
-            "engine_b": "ddg",
-            "domain_jaccard": 0.067,
-            "url_jaccard": 0.0,
-            "shared_domains": [
-              "wikipedia.org"
-            ],
-            "shared_urls": 0
-          },
-          {
-            "engine_a": "bing",
-            "engine_b": "google",
-            "domain_jaccard": 0.0,
-            "url_jaccard": 0.0,
-            "shared_domains": [],
-            "shared_urls": 0
-          },
-          {
-            "engine_a": "bing",
-            "engine_b": "yahoo",
-            "domain_jaccard": 0.077,
-            "url_jaccard": 0.0,
-            "shared_domains": [
-              "wikipedia.org"
-            ],
-            "shared_urls": 0
-          },
-          {
             "engine_a": "ddg",
             "engine_b": "google",
             "domain_jaccard": 0.417,
@@ -14007,16 +14133,19 @@
         ],
         "convergence": {
           "engines_compared": [
-            "bing",
             "ddg",
             "google",
             "yahoo"
           ],
-          "shared_by_all": [],
-          "union_domains": 21,
+          "shared_by_all": [
+            "congress.gov",
+            "eji.org",
+            "sagepub.com"
+          ],
+          "union_domains": 14,
           "domains_shared_by_2plus": 6,
-          "convergence_score": 0.0,
-          "mean_pairwise_jaccard": 0.202
+          "convergence_score": 0.214,
+          "mean_pairwise_jaccard": 0.356
         },
         "diversity": {
           "google": {
@@ -14032,20 +14161,6 @@
             "court_pct": 0.0,
             "archive_pct": 0.0,
             "primary_source_any_pct": 11.1
-          },
-          "bing": {
-            "results": 10,
-            "unique_domains": 8,
-            "unique_domain_ratio": 0.8,
-            "top_domain": "pascosheriff.com",
-            "top_domain_share_pct": 20.0,
-            "wikipedia_pct": 20.0,
-            "mainstream_pct": 30.0,
-            "primary_gov_pct": 10.0,
-            "edu_pct": 0.0,
-            "court_pct": 0.0,
-            "archive_pct": 0.0,
-            "primary_source_any_pct": 10.0
           },
           "ddg": {
             "results": 10,
@@ -14086,15 +14201,6 @@
             "institutional_primary_pct": 11.1,
             "independent_other_pct": 88.9
           },
-          "bing": {
-            "results": 10,
-            "mainstream_wikipedia_count": 3,
-            "institutional_primary_count": 1,
-            "independent_other_count": 6,
-            "mainstream_wikipedia_pct": 30.0,
-            "institutional_primary_pct": 10.0,
-            "independent_other_pct": 60.0
-          },
           "ddg": {
             "results": 10,
             "mainstream_wikipedia_count": 1,
@@ -14116,7 +14222,6 @@
         },
         "query_term_match": {
           "google": 0.8,
-          "bing": 0.2,
           "ddg": 1.0,
           "yahoo": 0.8
         }
@@ -14130,24 +14235,31 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 8,
             "note": "cached"
           },
           "bing": {
-            "status": "ok",
+            "status": "degraded",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
-            "note": "cached"
+            "note": "cached",
+            "degraded_reasons": [
+              "low query-term match (0.000 < 0.25)"
+            ]
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -14161,9 +14273,6 @@
             "theintercept.com",
             "wikileaks.org",
             "wikipedia.org"
-          ],
-          "bing": [
-            "cbsnews.com"
           ],
           "ddg": [
             "bbc.co.uk",
@@ -14187,9 +14296,6 @@
           ]
         },
         "exclusive_domains": {
-          "bing": [
-            "cbsnews.com"
-          ],
           "ddg": [
             "bbc.co.uk",
             "businessinsider.com",
@@ -14270,30 +14376,6 @@
         ],
         "pairwise": [
           {
-            "engine_a": "bing",
-            "engine_b": "ddg",
-            "domain_jaccard": 0.0,
-            "url_jaccard": 0.0,
-            "shared_domains": [],
-            "shared_urls": 0
-          },
-          {
-            "engine_a": "bing",
-            "engine_b": "google",
-            "domain_jaccard": 0.0,
-            "url_jaccard": 0.0,
-            "shared_domains": [],
-            "shared_urls": 0
-          },
-          {
-            "engine_a": "bing",
-            "engine_b": "yahoo",
-            "domain_jaccard": 0.0,
-            "url_jaccard": 0.0,
-            "shared_domains": [],
-            "shared_urls": 0
-          },
-          {
             "engine_a": "ddg",
             "engine_b": "google",
             "domain_jaccard": 0.133,
@@ -14333,16 +14415,18 @@
         ],
         "convergence": {
           "engines_compared": [
-            "bing",
             "ddg",
             "google",
             "yahoo"
           ],
-          "shared_by_all": [],
-          "union_domains": 16,
+          "shared_by_all": [
+            "britannica.com",
+            "justice.gov"
+          ],
+          "union_domains": 15,
           "domains_shared_by_2plus": 6,
-          "convergence_score": 0.0,
-          "mean_pairwise_jaccard": 0.148
+          "convergence_score": 0.133,
+          "mean_pairwise_jaccard": 0.296
         },
         "diversity": {
           "google": {
@@ -14358,20 +14442,6 @@
             "court_pct": 0.0,
             "archive_pct": 0.0,
             "primary_source_any_pct": 12.5
-          },
-          "bing": {
-            "results": 10,
-            "unique_domains": 1,
-            "unique_domain_ratio": 0.1,
-            "top_domain": "cbsnews.com",
-            "top_domain_share_pct": 100.0,
-            "wikipedia_pct": 0.0,
-            "mainstream_pct": 100.0,
-            "primary_gov_pct": 0.0,
-            "edu_pct": 0.0,
-            "court_pct": 0.0,
-            "archive_pct": 0.0,
-            "primary_source_any_pct": 0.0
           },
           "ddg": {
             "results": 10,
@@ -14412,15 +14482,6 @@
             "institutional_primary_pct": 12.5,
             "independent_other_pct": 50.0
           },
-          "bing": {
-            "results": 10,
-            "mainstream_wikipedia_count": 10,
-            "institutional_primary_count": 0,
-            "independent_other_count": 0,
-            "mainstream_wikipedia_pct": 100.0,
-            "institutional_primary_pct": 0.0,
-            "independent_other_pct": 0.0
-          },
           "ddg": {
             "results": 10,
             "mainstream_wikipedia_count": 5,
@@ -14442,7 +14503,6 @@
         },
         "query_term_match": {
           "google": 1.0,
-          "bing": 0.0,
           "ddg": 1.0,
           "yahoo": 1.0
         }
@@ -14456,24 +14516,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -14858,24 +14922,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -15228,24 +15296,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -15615,24 +15687,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 6,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -15991,24 +16067,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 8,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -16389,24 +16469,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 8,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -16771,24 +16855,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 8,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -17113,24 +17201,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": "cached"
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": "cached"
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": "cached"
           }
@@ -17517,24 +17609,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": ""
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": ""
           }
@@ -17932,24 +18028,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": ""
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": ""
           }
@@ -18336,24 +18436,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": ""
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": ""
           }
@@ -18762,24 +18866,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 8,
             "note": ""
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": ""
           }
@@ -19165,24 +19273,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": ""
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": ""
           }
@@ -19582,24 +19694,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": ""
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 9,
             "note": ""
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": ""
           }
@@ -20012,24 +20128,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 8,
             "note": ""
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": ""
           }
@@ -20434,24 +20554,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": ""
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 2,
             "note": ""
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": ""
           }
@@ -20801,24 +20925,28 @@
           "google": {
             "status": "ok",
             "method": "serpapi:google",
+            "capture_method": "serpapi",
             "results": 9,
             "note": ""
           },
           "bing": {
             "status": "ok",
             "method": "serpapi:bing",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "ddg": {
             "status": "ok",
             "method": "serpapi:duckduckgo",
+            "capture_method": "serpapi",
             "results": 10,
             "note": ""
           },
           "yahoo": {
             "status": "ok",
             "method": "serpapi:yahoo",
+            "capture_method": "serpapi",
             "results": 7,
             "note": ""
           }

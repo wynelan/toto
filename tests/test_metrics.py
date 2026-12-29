@@ -63,11 +63,15 @@ def test_analyze_query_excludes_blocked_engines():
 
 
 def test_analyze_run_coverage():
-    def cap(status, urls=()):
-        return {"status": status, "method": "html", "results": _res("e", list(urls)), "note": ""}
+    def cap(status, urls=(), title=""):
+        rs = _res("e", list(urls))
+        for r in rs:
+            r["title"] = title or r["title"]
+        return {"status": status, "method": "html", "results": rs, "note": ""}
+    # titles repeat the query terms so these captures are not set aside as degraded
     run = {"engines": ["bing", "ddg"], "queries": [
-        {"id": "q1", "query": "one", "captures": {"bing": cap("ok", ["https://a.com"]), "ddg": cap("captcha")}},
-        {"id": "q2", "query": "two", "captures": {"bing": cap("ok", ["https://b.com"]), "ddg": cap("rate_limited")}},
+        {"id": "q1", "query": "apple pie", "captures": {"bing": cap("ok", ["https://a.com"], "apple pie"), "ddg": cap("captcha")}},
+        {"id": "q2", "query": "banana bread", "captures": {"bing": cap("ok", ["https://b.com"], "banana bread"), "ddg": cap("rate_limited")}},
     ]}
     a = analyze_run(run, 10)
     assert a["coverage"]["ddg"]["block_rate_pct"] == 100.0

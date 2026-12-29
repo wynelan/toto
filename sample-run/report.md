@@ -9,23 +9,37 @@
 
 ## 1. Engine coverage and block rate
 
-| Engine | Method(s) | Attempted | OK | Empty | Blocked / CAPTCHA / rate-limited | Needs API key | Error | Success rate | Block rate |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| google | serpapi:google | 27 | 27 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
-| bing | serpapi:bing | 27 | 27 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
-| ddg | serpapi:duckduckgo | 27 | 27 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
-| yahoo | serpapi:yahoo | 27 | 27 | 0 | 0 | 0 | 0 | 100.0% | 0.0% |
+| Engine | Capture method(s) | Attempted | OK | Degraded | Blocked / CAPTCHA / rate-limited | Empty | Needs API key | Error | Success rate | Block rate | Degraded rate |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| google | serpapi | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 100.0% | 0.0% | 0.0% |
+| bing | serpapi | 27 | 25 | 2 | 0 | 0 | 0 | 0 | 92.6% | 0.0% | 7.4% |
+| ddg | serpapi | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 100.0% | 0.0% | 0.0% |
+| yahoo | serpapi | 27 | 26 | 1 | 0 | 0 | 0 | 0 | 96.3% | 0.0% | 3.7% |
+
+Capture method: **direct** = direct request to the engine's public pages; **serpapi** = collected through SerpApi; **browser** = rendered in a browser; **api** = the engine's official search API. OK counts captures used in the comparison metrics; degraded captures are listed in the next section.
+
+## 1b. Degraded captures
+
+Automated requests can receive different, sometimes degraded, results from what a person sees in a browser. Toto labels how each result was captured and sets aside captures that look degraded.
+
+A capture is marked **degraded** when its query-term match is below 0.25, or when the same engine returned an identical or near-identical result list (at least 80% of URLs in common) for two or more different queries in this run whose query terms share at most one word. Degraded captures are excluded from overlap, convergence, source mix, exclusive domains, rank shifts and on-topic averages, the same way blocked captures are. Their raw results stay in `results.json`. This is a descriptive collection check, not a judgment of any result.
+
+| Engine | Query | Capture method | Reason | Top 3 titles |
+|---|---|---|---|---|
+| yahoo | Gulf of Tonkin incident NSA declassified (`gulf-tonkin`) | serpapi | low query-term match (0.200 < 0.25) | Gulf News: Latest UAE news, Dubai news, Business, travel news,...; List of gulfs - Wikipedia; Gulf Coast News and Weather - Latest Fort Myers, Naples, Florida... |
+| bing | police misconduct database qualified immunity (`left-police`) | serpapi | low query-term match (0.200 < 0.25) | Home - Pasco Sheriff's Office; Police - Wikipedia; Police \| Definition, History, Organizations, & Facts \| Britannica |
+| bing | Assange Snowden leaked documents Wikileaks (`assange-snowden`) | serpapi | low query-term match (0.000 < 0.25) | CBS Colorado \| Local Breaking News, Sports, Weather & Videos; Colorado Democrats introduce bill to legalize prostitution - CBS News; Colorado's Attorney General prepares for legal battle over ... - CBS News |
 
 ## 2. Pairwise top-N overlap (mean Jaccard across queries)
 
 | Engine A | Engine B | Queries compared | Mean domain Jaccard | Mean exact-URL Jaccard |
 |---|---|---:|---:|---:|
-| bing | ddg | 27 | 0.593 | 0.519 |
-| bing | google | 27 | 0.231 | 0.125 |
-| bing | yahoo | 27 | 0.493 | 0.451 |
+| bing | ddg | 25 | 0.638 | 0.561 |
+| bing | google | 25 | 0.249 | 0.135 |
+| bing | yahoo | 24 | 0.549 | 0.507 |
 | ddg | google | 27 | 0.279 | 0.148 |
-| ddg | yahoo | 27 | 0.598 | 0.556 |
-| google | yahoo | 27 | 0.274 | 0.145 |
+| ddg | yahoo | 26 | 0.618 | 0.577 |
+| google | yahoo | 26 | 0.281 | 0.151 |
 
 ## 2b. Leave-one-out overlap breakdown
 
@@ -33,26 +47,26 @@ Compares mean pairwise domain Jaccard among the *other* engines against the foca
 
 | Focal engine | Queries compared | Others vs. others | Focal vs. others | Gap |
 |---|---:|---:|---:|---:|
-| google | 27 | 0.561 | 0.261 | +0.300 |
-| bing | 27 | 0.384 | 0.439 | -0.055 |
-| ddg | 27 | 0.333 | 0.490 | -0.157 |
-| yahoo | 27 | 0.368 | 0.455 | -0.087 |
+| google | 27 | 0.603 | 0.270 | +0.333 |
+| bing | 25 | 0.392 | 0.478 | -0.086 |
+| ddg | 27 | 0.356 | 0.507 | -0.151 |
+| yahoo | 26 | 0.386 | 0.481 | -0.095 |
 
 ## 3. Cross-engine convergence
 
 - Queries with at least 2 engines returning results: 27
-- Mean convergence score (domains in **all** compared engines / union of domains): 0.157
-- Mean pairwise domain Jaccard: 0.411
-- Domains returned by all compared engines, by number of queries: wikipedia.org (12), nih.gov (5), cia.gov (3), gwu.edu (3), archives.gov (2), npr.org (2), archive.org (1), nytimes.com (1), time.com (1), popularmechanics.com (1)
+- Mean convergence score (domains in **all** compared engines / union of domains): 0.186
+- Mean pairwise domain Jaccard: 0.433
+- Domains returned by all compared engines, by number of queries: wikipedia.org (12), nih.gov (5), gwu.edu (4), cia.gov (3), archives.gov (2), npr.org (2), britannica.com (2), justice.gov (2), nsa.gov (1), usni.org (1)
 
 ## 4. Source diversity and concentration (mean per query)
 
 | Engine | Queries | Unique domains | Unique ratio | Top-domain share | Wikipedia | Mainstream list | .gov/.mil | .edu | Court | Archive | Any primary source |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | google | 27 | 7.519 | 0.874 | 22.1% | 8.2% | 16.5% | 28.5% | 8.1% | 0.8% | 0.4% | 37.8% |
-| bing | 27 | 6.889 | 0.817 | 26.7% | 10.5% | 22.8% | 16.3% | 4.8% | 0.7% | 3.2% | 24.9% |
+| bing | 25 | 7.080 | 0.847 | 24.0% | 10.6% | 19.4% | 17.2% | 5.2% | 0.8% | 3.4% | 26.5% |
 | ddg | 27 | 8.407 | 0.841 | 20.7% | 8.5% | 21.5% | 18.1% | 5.9% | 0.7% | 2.6% | 27.4% |
-| yahoo | 27 | 6.037 | 0.848 | 26.7% | 12.4% | 22.3% | 19.1% | 4.8% | 1.1% | 2.1% | 27.0% |
+| yahoo | 26 | 5.923 | 0.846 | 26.9% | 12.1% | 22.0% | 19.8% | 5.0% | 1.1% | 2.2% | 28.0% |
 
 ## 4a. Mutually exclusive 3-bucket source mix (sums to 100%)
 
@@ -61,9 +75,9 @@ Every organic result is assigned to exactly one descriptive bucket: **Institutio
 | Engine | Results | Mainstream & Wikipedia | Institutional / Primary | Independent & other |
 |---|---:|---:|---:|---:|
 | google | 232 | 16.4% (38) | 37.9% (88) | 45.7% (106) |
-| bing | 232 | 22.0% (51) | 25.0% (58) | 53.0% (123) |
+| bing | 212 | 17.9% (38) | 26.9% (57) | 55.2% (117) |
 | ddg | 270 | 21.5% (58) | 27.4% (74) | 51.1% (138) |
-| yahoo | 192 | 22.4% (43) | 26.6% (51) | 51.0% (98) |
+| yahoo | 182 | 22.0% (40) | 28.0% (51) | 50.0% (91) |
 
 ## 4b. Collection sanity check: on-topic % (query-term match)
 
@@ -72,15 +86,12 @@ Share of each query's terms (excluding common stopwords) that appear in at least
 | Engine | Mean query-term match | On-topic % | Low-match captures (< 0.50) |
 |---|---:|---:|---:|
 | google | 0.977 | 97.7% | 0 |
-| bing | 0.838 | 83.8% | 5 |
+| bing | 0.897 | 89.7% | 3 |
 | ddg | 0.994 | 99.4% | 0 |
-| yahoo | 0.935 | 93.5% | 1 |
+| yahoo | 0.963 | 96.3% | 0 |
 
 Captures below 0.5:
 
-- yahoo / `gulf-tonkin` (Gulf of Tonkin incident NSA declassified): 0.200
-- bing / `left-police` (police misconduct database qualified immunity): 0.200
-- bing / `assange-snowden` (Assange Snowden leaked documents Wikileaks): 0.000
 - bing / `fluoride-iq` (fluoride IQ children study): 0.333
 - bing / `myocarditis` (myocarditis mRNA vaccine young men): 0.400
 - bing / `nord-stream` (Nord Stream pipeline sabotage who did it): 0.250
@@ -89,25 +100,25 @@ Captures below 0.5:
 
 | google | bing | ddg | yahoo |
 |---|---|---|---|
-| wikipedia.org (17) | wikipedia.org (16) | wikipedia.org (17) | wikipedia.org (18) |
+| wikipedia.org (17) | wikipedia.org (15) | wikipedia.org (17) | wikipedia.org (17) |
 | nih.gov (7) | nih.gov (5) | archive.org (5) | nih.gov (5) |
-| npr.org (5) | archive.org (4) | nih.gov (5) | britannica.com (4) |
-| house.gov (4) | gwu.edu (4) | gwu.edu (4) | gwu.edu (3) |
-| gwu.edu (4) | britannica.com (4) | theguardian.com (4) | cia.gov (3) |
-| bbc.com (4) | cia.gov (3) | cia.gov (3) | usatoday.com (3) |
-| youtube.com (4) | archives.gov (3) | archives.gov (3) | npr.org (3) |
-| senate.gov (3) | newsweek.com (3) | newsweek.com (3) | justice.gov (3) |
-| cia.gov (3) | time.com (2) | usatoday.com (3) | archive.org (2) |
-| archives.gov (3) | cbsnews.com (2) | britannica.com (3) | nationalgeographic.org (2) |
+| npr.org (5) | gwu.edu (4) | nih.gov (5) | gwu.edu (3) |
+| gwu.edu (4) | archive.org (4) | gwu.edu (4) | cia.gov (3) |
+| house.gov (4) | cia.gov (3) | theguardian.com (4) | usatoday.com (3) |
+| bbc.com (4) | archives.gov (3) | cia.gov (3) | npr.org (3) |
+| youtube.com (4) | newsweek.com (3) | archives.gov (3) | britannica.com (3) |
+| senate.gov (3) | britannica.com (3) | usatoday.com (3) | justice.gov (3) |
+| cia.gov (3) | time.com (2) | newsweek.com (3) | archive.org (2) |
+| nytimes.com (3) | npr.org (2) | britannica.com (3) | archives.gov (2) |
 
 ## 5b. Exclusive domains surfaced by one engine and omitted by others
 
 | Engine | Total exclusive instances | Mean exclusive domains / query | Top exclusive domains |
 |---|---:|---:|---|
 | google | 110 | 4.074 | bbc.com (4), youtube.com (4), house.gov (3), reddit.com (3), facebook.com (3), npr.org (3) |
-| bing | 37 | 1.370 | britannica.com (2), springer.com (2), clevelandclinic.org (2), wikipedia.org (2), warcrumbs.com (1), justthenews.com (1) |
+| bing | 29 | 1.160 | springer.com (2), clevelandclinic.org (2), wikipedia.org (2), warcrumbs.com (1), justthenews.com (1), sagepub.com (1) |
 | ddg | 39 | 1.444 | theguardian.com (2), cnn.com (2), gatech.edu (1), nixonlibrary.gov (1), ap.org (1), archive.org (1) |
-| yahoo | 16 | 0.593 | britannica.com (1), cambridge.org (1), gulfair.com (1), gulfcoastnewsnow.com (1), gulfinc.com (1), gulfnews.com (1) |
+| yahoo | 8 | 0.308 | npr.org (1), govfacts.org (1), journalistsresource.org (1), mdpi.com (1), rxlist.com (1), carnegieendowment.org (1) |
 
 ## 5c. Rank differences for shared URLs (rank shifts)
 
@@ -134,15 +145,15 @@ Captures below 0.5:
 | # | Category | Query | google results | bing results | ddg results | yahoo results | Engines compared | Convergence | Mean pairwise Jaccard | Domains shared by all |
 |---:|---|---|---:|---:|---:|---:|---|---:|---:|---|
 | 1 | History | MKUltra CIA documents | 9 | 6 | 10 | 7 | bing+ddg+google+yahoo | 0.333 | 0.575 | cia.gov, gwu.edu, wikipedia.org |
-| 2 | History | Gulf of Tonkin incident NSA declassified | 9 | 10 | 10 | 10 | bing+ddg+google+yahoo | 0.062 | 0.360 | wikipedia.org |
+| 2 | History | Gulf of Tonkin incident NSA declassified | 9 | 10 | 10 | degraded | bing+ddg+google | 0.500 | 0.649 | gwu.edu, nsa.gov, usni.org, wikipedia.org |
 | 3 | Civil liberties | Pentagon Papers full text | 9 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.455 | 0.652 | archive.org, archives.gov, cia.gov, gwu.edu, nytimes.com |
 | 4 | History | JFK assassination files released | 8 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.143 | 0.417 | archives.gov, time.com |
 | 5 | History | Smedley Butler War is a Racket business plot | 9 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.143 | 0.411 | popularmechanics.com, wikipedia.org |
 | 6 | Civil liberties | CIA 1954 Guatemala coup declassified | 8 | 9 | 10 | 7 | bing+ddg+google+yahoo | 0.300 | 0.571 | cia.gov, gwu.edu, wikipedia.org |
 | 7 | Censorship | banned books list | 8 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.231 | 0.502 | ala.org, barnesandnoble.com, pen.org |
 | 8 | Civil liberties | union organizing fired Amazon Starbucks NLRB | 9 | 5 | 10 | 7 | bing+ddg+google+yahoo | 0.250 | 0.511 | justia.com, npr.org, shrm.org |
-| 9 | Civil liberties | police misconduct database qualified immunity | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.000 | 0.202 | - |
-| 10 | Surveillance | Assange Snowden leaked documents Wikileaks | 8 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.000 | 0.148 | - |
+| 9 | Civil liberties | police misconduct database qualified immunity | 9 | degraded | 10 | 7 | ddg+google+yahoo | 0.214 | 0.356 | congress.gov, eji.org, sagepub.com |
+| 10 | Surveillance | Assange Snowden leaked documents Wikileaks | 8 | degraded | 10 | 7 | ddg+google+yahoo | 0.133 | 0.296 | britannica.com, justice.gov |
 | 11 | Finance | Bitcoin CBDC central bank digital currency surveillance | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.000 | 0.290 | - |
 | 12 | Health | fluoride IQ children study | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.056 | 0.297 | nih.gov |
 | 13 | Health | medical error deaths leading cause rank before and after COVID | 9 | 10 | 10 | 7 | bing+ddg+google+yahoo | 0.167 | 0.396 | healthjournalism.org, nih.gov |
@@ -178,13 +189,13 @@ Captures below 0.5:
 | 9 | house.gov: Uncovering the Truth of the CIA's MKULTRA Project |  | gwu.edu: PDF National Security Documents Reveal Just How Crazy The CIA's MKULTR |  |
 | 10 |  |  | senate.gov: PDF Project Mkiultra, the Cia'S Program of Research in Behavioral ... |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### Gulf of Tonkin incident NSA declassified  (gulf-tonkin, History)
 
 | Rank | google | bing | ddg | yahoo |
 |---:|---|---|---|---|
-| 1 | nsa.gov: Gulf of Tonkin | nsa.gov: Gulf of Tonkin - National Security Agency/Central Security Service | nsa.gov: Gulf of Tonkin - National Security Agency/Central Security Service | gulfnews.com: Gulf News: Latest UAE news, Dubai news, Business, travel news,... |
+| 1 | nsa.gov: Gulf of Tonkin | nsa.gov: Gulf of Tonkin - National Security Agency/Central Security Service | nsa.gov: Gulf of Tonkin - National Security Agency/Central Security Service | gulfnews.com: Gulf News: Latest UAE news, Dubai news, Business, travel news,... *(degraded)* |
 | 2 | nsa.gov: The Gulf of Tonkin Mystery, 2-4 August 1964 | archive.org: Newly Declassified National Security Agency History Questions … | gwu.edu: Newly Declassified National Security Agency History Questions Early .. | wikipedia.org: List of gulfs - Wikipedia |
 | 3 | wikipedia.org: Gulf of Tonkin incident | gwu.edu: Newly Declassified National Security Agency History Questions Early .. | nsa.gov: PDF "Skunks, Bogies, Silent Hounds, and the Flying Fish: The Gulf of T | gulfcoastnewsnow.com: Gulf Coast News and Weather - Latest Fort Myers, Naples, Florida... |
 | 4 | gwu.edu: Tonkin Gulf Intelligence "Skewed" According to Official ... | wikipedia.org: Gulf of Tonkin incident - Wikipedia | archive.org: PDF Newly Declassified National Security Agency History Questions Earl | merriam-webster.com: GULF Definition & Meaning - Merriam-Webster |
@@ -195,7 +206,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 | gwu.edu: The Gulf of Tonkin Incident, 40 Years Later | knightlyreport.com: Was the Gulf of Tonkin Incident Real? What the NSA Admitted | wikipedia.org: List of NSA controversies - Wikipedia | gulfair.com: Gulf Air |
 | 10 |  | warcrumbs.com: The Gulf of Tonkin Incident: The NSA Chapter Officials Tried to Keep . | knightlyreport.com: Was the Gulf of Tonkin Incident Real? What the NSA Admitted | britannica.com: Gulf Arab States \| Saudi Arabia, Kuwait, Bahrain, Qatar, United... |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: degraded via serpapi (low query-term match (0.200 < 0.25)) (cached)
 
 ### Pentagon Papers full text  (pentagon-papers, Civil liberties)
 
@@ -212,7 +223,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 | heinonline.com: The Pentagon Papers, A Digital Archive |  | gatech.edu: The Pentagon Papers - gatech.edu |  |
 | 10 |  |  | heinonline.com: The Pentagon Papers, A Digital Archive - HeinOnline |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### JFK assassination files released  (jfk-files, History)
 
@@ -229,7 +240,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 |  | house.gov: in - oversight.house.gov | aarp.org: New JFK Assassination Files Released - AARP |  |
 | 10 |  | justthenews.com: House panel releases report on JFK assassination files | ap.org: Newly released JFK assassination files reveal more about CIA but don't |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### Smedley Butler War is a Racket business plot  (smedley-butler, History)
 
@@ -246,7 +257,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 | amazon.com: The Plot to Seize the White House: The Shocking True ... |  | fff.org: Smedley Butler and the Racket That Is War - The Future of Freedom ... |  |
 | 10 |  |  | archive.org: PDF WAR IS A RACKET - MOST CELEBRATED ANTI-WAR BOOK - Archive.org |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### CIA 1954 Guatemala coup declassified  (left-ussr-cia-guatemala, Civil liberties)
 
@@ -263,7 +274,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 |  | archive.org: List of Previously Released Guatemala Coup CIA Documents | youtube.com: The CIA's Redacted List: The 1954 Guatemala Coup - YouTube |  |
 | 10 |  |  | declassifieduk.org: How Britain helped cover up a US-sponsored coup in Guatemala |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### banned books list  (banned-books, Censorship)
 
@@ -280,7 +291,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 |  |  | banned-books.org: Banned books in the United States (USA) - full list and history |  |
 | 10 |  |  | pbs.org: Here are the 100 most banned and challenged books of the decade |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### union organizing fired Amazon Starbucks NLRB  (left-union, Civil liberties)
 
@@ -297,13 +308,13 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 | nytimes.com: NLRB Finds Merit in Union Accusations Against Amazon ... |  | shrm.org: Starbucks Illegally Fired Union Organizer, NLRB Finds - SHRM |  |
 | 10 |  |  | reuters.com: Starbucks anti-unionization case brought by NLRB narrowed by US appeal |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### police misconduct database qualified immunity  (left-police, Civil liberties)
 
 | Rank | google | bing | ddg | yahoo |
 |---:|---|---|---|---|
-| 1 | naacpldf.org: What is Qualified Immunity? FAQ and Impact | pascosheriff.com: Home - Pasco Sheriff's Office | wikipedia.org: Qualified immunity - Wikipedia | wikipedia.org: Qualified immunity - Wikipedia |
+| 1 | naacpldf.org: What is Qualified Immunity? FAQ and Impact | pascosheriff.com: Home - Pasco Sheriff's Office *(degraded)* | wikipedia.org: Qualified immunity - Wikipedia | wikipedia.org: Qualified immunity - Wikipedia |
 | 2 | ncsl.org: Summary Qualified Immunity | wikipedia.org: Police - Wikipedia | congress.gov: PDF Policing the Police: Qualified Immunity and Considerations for Con | congress.gov: Policing the Police: Qualified Immunity and Considerations ... |
 | 3 | sagepub.com: Qualified immunity, police misconduct and black lives matter | britannica.com: Police \| Definition, History, Organizations, & Facts \| Britannica | policemisconductlitigation.com: police misconduct litigation - a qualified immunity outline | sagepub.com: An absolute shield: Qualified immunity, police misconduct and ... |
 | 4 | policinginstitute.org: Qualified Immunity and Accountability in Policing | pascosheriff.com: Contact - Pasco Sheriff's Office | sagepub.com: An absolute shield: Qualified immunity, police misconduct and black .. | congress.gov: Policing the Police: Qualified Immunity and Considerations ... |
@@ -314,13 +325,13 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 | innocenceproject.org: What You Need to Know about Qualified Immunity | patch.com: Pasco Sheriff's Website Lets You Map Central Pasco Crime | centerforjusticeresearch.org: National Police Misconduct Database - Center for Justice Research |  |
 | 10 |  | miami.gov: Police Department - Miami | ij.org: Massive New Study Reveals That Qualified Immunity Is About More Than . |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: degraded via serpapi (low query-term match (0.200 < 0.25)) (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### Assange Snowden leaked documents Wikileaks  (assange-snowden, Surveillance)
 
 | Rank | google | bing | ddg | yahoo |
 |---:|---|---|---|---|
-| 1 | wikipedia.org: Snowden disclosures | cbsnews.com: CBS Colorado \| Local Breaking News, Sports, Weather & Videos | justice.gov: Office of Public Affairs \| WikiLeaks Founder Pleads Guilty and Is ... | justice.gov: Office of Public Affairs \| WikiLeaks Founder Pleads Guilty ... |
+| 1 | wikipedia.org: Snowden disclosures | cbsnews.com: CBS Colorado \| Local Breaking News, Sports, Weather & Videos *(degraded)* | justice.gov: Office of Public Affairs \| WikiLeaks Founder Pleads Guilty and Is ... | justice.gov: Office of Public Affairs \| WikiLeaks Founder Pleads Guilty ... |
 | 2 | slashgear.com: Snowden Leaked Docs Outline Surveillance On WikiLeaks | cbsnews.com: Colorado Democrats introduce bill to legalize prostitution - CBS News | britannica.com: WikiLeaks \| Founder, Julian Assange, Scandal, Whistleblower, Chelsea  | britannica.com: WikiLeaks \| Founder, Julian Assange, Scandal, Whistleblower ... |
 | 3 | justice.gov: WikiLeaks Founder Charged in Superseding Indictment | cbsnews.com: Colorado's Attorney General prepares for legal battle over ... - CBS N | usatoday.com: Julian Assange: Six of WikiLeaks' most memorable revelations | shortform.com: How Wikileaks Helped Snowden Avoid Extradition - Shortform |
 | 4 | wikileaks.org: Statement by Edward Snowden to human rights groups at ... | cbsnews.com: Containment efforts gaining ground in multiple Colorado wildfires | theguardian.com: NSA files decoded: Edward Snowden's surveillance revelations explained | wikipedia.org: Julian Assange - Wikipedia |
@@ -331,7 +342,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 |  | cbsnews.com: Semi-truck driver in deadly Colorado crash on I-70 seeks parole - CBS  | sagepub.com: Whistleblowing or leaking? Public opinion toward Assange, Manning, and |  |
 | 10 |  | cbsnews.com: Evacuations lifted, Highway 160 reopened in Pagosa Springs after ... | bbc.co.uk: Wikileaks: Document dumps that shook the world - BBC News |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: degraded via serpapi (low query-term match (0.000 < 0.25)) (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### Bitcoin CBDC central bank digital currency surveillance  (cbdc, Finance)
 
@@ -348,7 +359,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 | cato.org: CBDC vs. Crypto: What's the Difference? | sagepub.com: Bitcoins and Central Bank Digital Currency in a Simple Real Business . | imf.org: Central Bank Digital Currency: Further Navigating Challenges and ... - |  |
 | 10 |  | imf.org: Central Bank Digital Currency: Further Navigating Challenges and ... - | bis.org: PDF Central bank digital currencies: |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### fluoride IQ children study  (fluoride-iq, Health)
 
@@ -365,7 +376,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 | sciencedirect.com: Association between low fluoride exposure and children's ... | cdc.gov: About Fluoride \| Oral Health \| CDC | iqmetrics.org: Does Fluoride Lower IQ? What the Studies Show \| IQ Metrics |  |
 | 10 |  | wikipedia.org: Fluorine - Wikipedia | harvard.edu: Impact of fluoride on neurological development in children |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### medical error deaths leading cause rank before and after COVID  (r9-medical-errors, Health)
 
@@ -382,7 +393,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 | puffnstuff.com.au: No, medical errors aren't 3rd top cause of US deaths | fortune.com: We could cut 180,000 preventable hospital deaths a year. Here | theglobalstatistics.com: Medical Error Statistics in US 2026 \| Deaths, Causes & Key Patient .. |  |
 | 10 |  | jamanetwork.com: Leading Causes of Death in the US, 2019-2023 - JAMA Network | nih.gov: Excess US Deaths Before, During, and After the COVID-19 Pandemic |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### DMSO  (r9-dmso, Health)
 
@@ -399,7 +410,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 |  |  | sigmaaldrich.com: Dimethyl sulfoxide \| Sigma-Aldrich |  |
 | 10 |  |  | mayoclinic.org: Dimethyl sulfoxide (intravesical route) - Side effects & dosage |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### VICP vaccine injury compensation payouts  (vicp, Vaccines)
 
@@ -416,7 +427,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 |  | knutsoncasey.com: Largest Vaccine Payouts in the U.S. \| Knutson + Casey | lawclaimcorner.com: Vaccine Injury Compensation 2026: VICP vs CICP Guide |  |
 | 10 |  | kff.org: Federal Vaccine Injury Compensation Programs: Overview and ... - KFF | vaccinationfacts.com: VICP Statistics & Data \| Vaccine Injury Compensation Program ... |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### myocarditis mRNA vaccine young men  (myocarditis, Vaccines)
 
@@ -433,7 +444,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 |  | ama-assn.org: What doctors want patients to know about myocarditis | cdc.gov: Use of mRNA COVID-19 Vaccine After Reports of Myocarditis Among Vaccin |  |
 | 10 |  | hopkinsmedicine.org: Myocarditis - Johns Hopkins Medicine | umn.edu: Risk of myocarditis after COVID vaccine low but highest in young men |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### Nord Stream pipeline sabotage who did it  (nord-stream, Geopolitics)
 
@@ -450,7 +461,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 |  | nordkeyboards.com: Nord Keyboards \| Nord | jeffsachs.org: Who really blew up the Nord Stream 2 pipeline? - Jeffrey D. Sachs |  |
 | 10 |  | nordsecurity.com: About us \| Nord Security | yahoo.com: Who sabotaged Nord Stream? 3 years on, investigations offer ... - Yaho |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### Nakba Palestinian displacement 1948 documents  (palestine-nakba, Israel/Palestine)
 
@@ -467,7 +478,7 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 | 9 | libguides.com: Al-Nakba: 1948 Palestinian Exodus: Primary Documents | wikipedia.org: 1948 Palestinian expulsion and flight - Wikipedia | jstor.org: Selected Documents on the 1948 Palestine War - JSTOR |  |
 | 10 |  | jstor.org: THE NAKBA AS SETTLER COLONIAL CATASTROPHE: … | ncheteach.org: PDF Palestinian Displacement and Resistance: The Nakba of 1948 Continu |  |
 
-Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing (cached); ddg: ok via serpapi:duckduckgo (cached); yahoo: ok via serpapi:yahoo (cached)
+Capture notes: google: ok via serpapi (cached); bing: ok via serpapi (cached); ddg: ok via serpapi (cached); yahoo: ok via serpapi (cached)
 
 ### COVID lab leak evidence  (covid-lab-leak, COVID)
 
@@ -606,3 +617,5 @@ Capture notes: google: ok via serpapi:google (cached); bing: ok via serpapi:bing
 
 ---
 Metrics describe *where engines agree or differ*; they do not judge whether any result is true or false. Results vary by time, location, language and personalization settings.
+
+Automated requests can receive different, sometimes degraded, results from what a person sees in a browser. Toto labels how each result was captured and sets aside captures that look degraded.

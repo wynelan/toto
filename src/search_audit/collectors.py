@@ -73,7 +73,9 @@ class Capture:
     results: list[Result] = field(default_factory=list)
 
     def to_dict(self) -> dict:
+        from .degraded import capture_method_label
         d = asdict(self)
+        d["capture_method"] = capture_method_label(self.method)
         return d
 
 

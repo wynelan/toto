@@ -66,10 +66,11 @@ def cmd_run(args) -> int:
         (out / "results.json").write_text(json.dumps(run, indent=2, ensure_ascii=False), encoding="utf-8")
     run["finished_at"] = utc_now()
     (out / "results.json").write_text(json.dumps(run, indent=2, ensure_ascii=False), encoding="utf-8")
-    analysis = write_report(out, args.top_n)
+    analysis = write_report(out, args.top_n, args.degraded_match_threshold)
     print(f"\nWrote {out / 'results.json'}, {out / 'summary.csv'}, {out / 'report.md'}")
     for e, c in analysis["coverage"].items():
-        print(f"  {e:<7} ok {c['ok']}/{c['attempted']}  blocked {c['blocked_or_captcha_or_rate_limited']}  "
+        print(f"  {e:<7} ok {c['ok']}/{c['attempted']}  degraded {c.get('degraded', 0)}  "
+              f"blocked {c['blocked_or_captcha_or_rate_limited']}  "
               f"needs_api_key {c['needs_api_key']}  error {c['error']}")
     return 0
 
@@ -78,7 +79,7 @@ def cmd_report(args) -> int:
     d = Path(args.run_dir)
     if not d.is_dir():
         d = d.parent
-    analysis = write_report(d, args.top_n)
+    analysis = write_report(d, args.top_n, args.degraded_match_threshold)
     print(f"Wrote {d / 'summary.csv'} and {d / 'report.md'}")
     c = analysis["convergence"]
     print(f"  queries: {analysis['queries']}; mean convergence score: {c['mean_convergence_score']}; "
@@ -105,12 +106,16 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--no-headless", action="store_true", help="disable the headless Chrome fallback for Google")
     r.add_argument("--cache-dir", default="", help="directory to cache raw SerpApi JSON (default: <out>/../.serpapi_cache)")
     r.add_argument("--no-cache", action="store_true", help="disable disk caching of raw SerpApi JSON")
+    r.add_argument("--degraded-match-threshold", type=float, default=0.25,
+                   help="mark ok captures whose query-term match is below this as degraded (default 0.25)")
     r.add_argument("--out", default="./run", help="output directory")
     r.set_defaults(func=cmd_run)
 
     rp = sub.add_parser("report", help="(re)generate summary.csv and report.md from a run directory")
     rp.add_argument("run_dir", help="directory containing results.json")
     rp.add_argument("--top-n", type=int, default=None, help="override comparison depth")
+    rp.add_argument("--degraded-match-threshold", type=float, default=0.25,
+                    help="mark ok captures whose query-term match is below this as degraded (default 0.25)")
     rp.set_defaults(func=cmd_report)
     return p
 

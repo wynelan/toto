@@ -20,6 +20,8 @@ It answers descriptive questions such as:
 - How do results split across a mutually exclusive 3-bucket source mix (Mainstream & Wikipedia, Institutional / Primary, Independent & other)?
 - How often do top results actually match the query's terms (on-topic % collection sanity check)?
 - How often does each engine block, rate-limit or fail automated collection?
+- Which captures look degraded (results that barely match the query, or the same result
+  list returned for unrelated queries) and should be set aside?
 
 The metrics describe agreement and composition. They do **not** judge whether any result
 is true, false, biased or censored.
@@ -57,6 +59,9 @@ search-audit run --queries queries/benchmark_68.json --ids mkultra,banned-books 
 
 # Re-generate the report from saved results (no new requests)
 search-audit report ./sample-run
+
+# Re-generate a report with a different degraded-capture threshold
+search-audit report ./sample-run --degraded-match-threshold 0.2
 ```
 
 Useful options for `run`:
@@ -73,12 +78,13 @@ Useful options for `run`:
 | `--no-headless` | off | disable the headless Chrome fallback for Google |
 | `--cache-dir DIR` | `<out>/../.serpapi_cache` | directory for cached raw SerpApi JSON |
 | `--no-cache` | off | disable disk caching of raw SerpApi JSON |
+| `--degraded-match-threshold T` | 0.25 | mark ok captures whose query-term match is below T as degraded (`run` and `report`) |
 | `--out DIR` | `./run` | output directory |
 
 Each run writes to the output directory:
 
-- `results.json` – every capture (status, method, timestamp, normalized results) plus computed analysis
-- `summary.csv` – one row per query with per-engine status and metrics
+- `results.json` – every capture (status, method, capture method, timestamp, normalized results) plus computed analysis
+- `summary.csv` – one row per query with per-engine status, capture method, degraded reason and metrics
 - `report.md` – readable tables comparing engines side by side
 - `raw/<engine>/<query-id>.json` – raw SerpApi responses for that run (only when SerpApi is used)
 
@@ -137,6 +143,28 @@ fragments, tracking parameters and trailing slashes removed, and http/https trea
 - **Coverage / block rate** – per engine: attempted, ok, empty, blocked/CAPTCHA/rate-limited,
   needs API key, error. Engines that did not return results are excluded from overlap math
   and shown with their status instead, so a block is never silently counted as disagreement.
+- **Capture method** – every capture records how it was obtained: `direct` (a direct request
+  to the engine's public pages), `serpapi` (through SerpApi), `browser` (rendered in a
+  headless browser) or `api` (an engine's official search API). The raw collector method
+  (e.g. `html`, `serpapi:bing`, `headless_chrome`) stays in `results.json`; the report's
+  coverage table and `summary.csv` show the label per engine.
+- **Degraded captures** – automated requests can receive different, sometimes degraded,
+  results from what a person sees in a browser. Toto labels how each result was captured
+  and sets aside captures that look degraded. An `ok` capture is marked `degraded` when:
+  - its query-term match is **below** `--degraded-match-threshold` (default `0.25`); or
+  - the same engine returned an identical or near-identical result list (at least 80% of
+    the top-N URLs in common) for two or more **different** queries in the same run whose
+    query terms share at most one word (for example three unrelated queries starting with
+    "Gulf" that all receive the same list of pages about the word "gulf").
+
+  Degraded captures get status `degraded` plus the reason, and are excluded from overlap,
+  convergence, source mix, exclusive domains, rank shifts and on-topic averages, the same
+  way blocked captures are. They are counted in their own coverage column, with a degraded
+  rate per engine, and listed in report section 1b with engine, query, reason and top 3
+  titles. The collected status is kept in `collected_status` and the raw results stay in
+  `results.json`, so nothing is lost; re-running `report` with another threshold recomputes
+  the marks. Like the other metrics, this is a descriptive collection check, not a judgment
+  of any result or of why an engine returned it.
 
 Only organic web results are compared. Ads, knowledge panels, AI summaries/overviews and
 vertical results (news, video) are not included in v0.1.
@@ -182,21 +210,25 @@ Explore the interactive 27-query audit in your browser at **[wynelan.github.io/t
 
 [`sample-run/`](sample-run/) holds a **27-query** subset spanning **all 17 categories** of the
 bundled benchmark, collected across four engines (Google, Bing, DuckDuckGo and Yahoo) through
-the SerpApi adapter. All 108 engine/query captures succeeded (926 organic results in total,
-0 blocks or rate limits):
+the SerpApi adapter (capture method `serpapi`). All 108 engine/query captures succeeded
+(926 organic results in total, 0 blocks or rate limits). The degraded-capture check set aside
+3 captures whose query-term match was below 0.25 (Bing: "police misconduct database qualified
+immunity" and "Assange Snowden leaked documents Wikileaks"; Yahoo: "Gulf of Tonkin incident
+NSA declassified"), leaving 105 captures in the comparison metrics:
 
-- **Overlap & leave-one-out:** Mean pairwise domain Jaccard was **0.411** and mean convergence
-  score (domains returned by all four engines / union of domains) was **0.157**. DuckDuckGo and
-  Yahoo overlapped most (**0.598**) and Bing and Google least (**0.231**). Leave-one-out gap was
-  **+0.300** for Google (`Others vs. others` 0.561 vs. `Focal vs. others` 0.261), versus
-  negative gaps for Bing (-0.055), Yahoo (-0.087), and DuckDuckGo (-0.157).
+- **Overlap & leave-one-out:** Mean pairwise domain Jaccard was **0.433** and mean convergence
+  score (domains returned by all four engines / union of domains) was **0.186**. DuckDuckGo and
+  Yahoo overlapped most (**0.618**) and Bing and Google least (**0.249**). Leave-one-out gap was
+  **+0.333** for Google (`Others vs. others` 0.603 vs. `Focal vs. others` 0.270), versus
+  negative gaps for Bing (-0.086), Yahoo (-0.095), and DuckDuckGo (-0.151).
 - **3-bucket source mix:** Google surfaced the highest share of Institutional / Primary sources
   (**37.9%**) and lowest Mainstream & Wikipedia (**16.4%**, Independent & other **45.7%**); Bing,
-  DuckDuckGo, and Yahoo clustered around 21.5%–22.4% Mainstream & Wikipedia, 25.0%–27.4%
-  Institutional / Primary, and 51.0%–53.0% Independent & other.
+  DuckDuckGo, and Yahoo had 17.9%–22.0% Mainstream & Wikipedia, 26.9%–28.0%
+  Institutional / Primary, and 50.0%–55.2% Independent & other.
 - **On-topic % (query-term match):** DuckDuckGo **99.4%** (0 low-match), Google **97.7%**
-  (0 low-match), Yahoo **93.5%** (1 low-match), and Bing **83.8%** (5 low-match captures below
+  (0 low-match), Yahoo **96.3%** (0 low-match), and Bing **89.7%** (3 low-match captures below
   0.50).
+- **Degraded captures:** 3 of 108 (Bing 2, 7.4%; Yahoo 1, 3.7%; Google and DuckDuckGo 0).
 
 `results.json` holds the captures and analysis, `summary.csv` one row per query, and
 `report.md` the full side-by-side tables.
